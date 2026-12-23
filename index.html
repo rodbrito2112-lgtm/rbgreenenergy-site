@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RB Green Energy · Rodrigo Brito, licenciado iGreen (ID 203309)</title>
-<meta name="claude:search" content="Protótipo de site nacional de um licenciado independente iGreen Energy: página para economizar na conta de luz com calculadora por cidade e simulação que abre o WhatsApp, e página para quem quer ser parceiro, com simulador de comissão e plano de carreira. Logo e fontes oficiais, fundo preto e verde.">
 <link rel="icon" type="image/png" href="favicon.png">
+<meta name="claude:search" content="Protótipo de site nacional de um licenciado independente iGreen Energy: página para economizar na conta de luz com calculadora por cidade e simulação que abre o WhatsApp, e página para quem quer ser parceiro, com simulador de comissão e plano de carreira. Logo e fontes oficiais, fundo preto e verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Poppins:wght@500;600;700&display=swap">
 <style>
@@ -346,6 +346,40 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 @media(max-width:760px){.hero.lic{padding-top:24px}.hero.lic>.wrap{padding-bottom:20px!important}#simulador{padding-top:28px}#simulador h2+p{margin-bottom:12px}#simulador .sim{display:flex;flex-direction:column;padding:12px}#simulador .out{order:-1;padding:12px 16px}}
 /* topo curto no celular: o botão "Calcular minha economia" cabe na primeira tela (375 × 812) */
 @media(max-width:560px){#calculadora{padding-top:22px}#calculadora .wrap{gap:16px}#calculadora h1{font-size:30px;line-height:1.08}#calculadora .hsub{font-size:16px;margin-top:8px}#calculadora .seal{font-size:10.6px;white-space:nowrap;margin-top:10px;letter-spacing:0}#calc{padding-top:14px;padding-bottom:14px}#calc .upt{display:none}#calc .up .upn{font-size:12px;margin:4px 0 0}#calc .up .btn{min-height:44px}#calc .ou{margin:6px 0}#calc .out{padding-top:8px;padding-bottom:8px;margin-top:6px}#calc .out .num1{font-size:28px;line-height:1.15;margin:0}#calc #conta{margin:0}#calc .simsrc{font-size:11.5px;line-height:1.3}}
+
+/* v23/12: botões de adesão em destaque */
+.btn.adp{background:var(--sol);color:var(--usina)}.calc .adn,.final .adn{margin:6px 0 0;font-size:13px;text-align:center}.calc .adn a,.final .adn a{color:#cfe3d6}
+.hduo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}@media(max-width:480px){.hduo{grid-template-columns:minmax(0,1fr)}}.hduo .btn{font-size:15.5px;padding:10px 12px;min-height:46px}
+.fduo{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}.fduo .btn{min-width:240px}
+/* simulador no topo do Seja parceiro */
+.hsim{background:rgba(6,18,10,.55);border:1px solid var(--edge);border-radius:28px;padding:22px}
+.hsimt{font:800 clamp(22px,2.2vw,28px)/1.15 Poppins,sans-serif;color:#fff;margin:0 0 4px}.hsims{color:#dff5e8;margin:0 0 14px;font-size:15px}
+.hsim .sim{grid-template-columns:minmax(0,1fr);gap:16px;padding:18px;background:transparent;border:0}
+.hsim .sim .out .num{font-size:clamp(44px,4.6vw,64px)}
+.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(0,168,89,.22),transparent 70%),var(--usina)}
+/* layout próprio para computador (a partir de 1000 px): duas colunas, vídeo ao lado do texto */
+@media(min-width:1000px){
+ .hero.lic .htopo{grid-template-columns:minmax(0,1fr) minmax(0,500px);align-items:start;gap:56px}
+ .hero.lic .htopo>div{max-width:none}
+ #como-funciona .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:48px;align-items:start}
+ #como-funciona .wrap>*{grid-column:1/-1}
+ #como-funciona #usina{grid-column:1;grid-row:2/span 2;max-width:none;margin-top:6px}
+ #como-funciona .pass4{grid-column:2;grid-row:2;grid-template-columns:minmax(0,1fr);margin-top:6px;gap:10px}
+ #como-funciona .p4c li{grid-template-columns:44px 36px 1fr;grid-template-areas:"ic n t";padding:14px 16px;gap:0 12px}
+ #como-funciona .p4c svg{width:36px;height:36px}#como-funciona .p4c .pn{font-size:36px}#como-funciona .p4c .pt{font-size:16px}
+ #como-funciona .p3n{grid-column:2;grid-row:3}
+ #na-pratica .wrap,#historia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:56px;align-items:center}
+ #na-pratica .wrap>*,#historia .wrap>*{grid-column:1}
+ #na-pratica .vids{grid-column:2;grid-row:1/span 4;margin:0;grid-template-columns:minmax(0,1fr)}
+ #historia .hvid{grid-column:2;grid-row:1/span 3;margin:0;max-width:none}
+ #confianca .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:48px;align-items:start}
+ #confianca .wrap>*{grid-column:2}
+ #confianca .wrap>h2,#confianca .wrap>.lede{grid-column:1/-1}
+ #confianca .usina.fotos{grid-column:1;grid-row:3/span 4;max-width:none}
+ #confianca .awl{margin-top:22px}
+ #confianca .vgrid.one-v{grid-template-columns:minmax(0,1fr)}
+ #confianca .assin{flex-direction:column;align-items:flex-start;gap:12px}
+}
 </style>
 </head>
 <body>
@@ -397,16 +431,6 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <main id="economize" data-page>
 
 <section class="hero" id="calculadora">
-<svg class="farm" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<circle cx="1010" cy="70" r="160" fill="#00A859" opacity=".16"/><circle cx="1010" cy="70" r="96" fill="#B4F16E" opacity=".85"/>
-<path d="M0 170 Q300 120 600 160 T1200 140 V420 H0Z" fill="#0c1a12"/>
-<path d="M0 230 Q400 190 800 225 T1200 210 V420 H0Z" fill="#08110c"/>
-<use href="#row"/>
-<use href="#row" transform="translate(-30 56) scale(1.08 1.12)"/>
-<use href="#row" transform="translate(-70 126) scale(1.16 1.24)"/>
-<g stroke="#a7c9b8" stroke-width="3" fill="none" opacity=".6"><path d="M960 140v120M940 160h40M945 180h30"/><path d="M1100 120v140M1078 142h44M1084 164h32"/><path d="M960 160Q1030 150 1100 142"/></g>
-<rect y="0" width="1200" height="420" fill="url(#fade)"/>
-</svg>
 <div class="wrap">
 <div>
 <h1>Conta de luz mais barata todo mês? <span class="y">Sem obra e sem placa.</span></h1>
@@ -432,8 +456,8 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <small id="faixa" hidden></small>
 </div>
 <div class="warn" id="low" hidden>Abaixo de R$ 300, a conta pode não ter o consumo mínimo. Faça a simulação mesmo assim que eu confiro.</div>
-<a class="btn" href="#teste">Calcular minha economia</a>
-<p class="upn">1 minuto, sem cadastro</p>
+<a class="btn adp" href="https://green.igreenenergy.com.br/?id=203309" target="_blank" rel="noopener">Aderir agora</a><p class="adn"><a href="#saber">*Leia os 6 avisos</a></p>
+<div class="hduo"><a class="btn sec wa" href="#">Falar no WhatsApp</a><a class="btn sec" href="#teste">Simulação completa</a></div>
 </div>
 </div>
 </section>
@@ -511,9 +535,8 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <p style="font-weight:600;margin:0">Com a sua conta de <span id="fConta">R$ 600</span>, são cerca de</p>
 <p class="num" id="fAno">R$ 900</p>
 <p style="font-weight:600">por ano<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a> de volta pro seu bolso.</p>
-<a class="btn" href="#teste">Calcular minha economia</a>
-<a class="btn ad" href="https://green.igreenenergy.com.br/?id=203309" target="_blank" rel="noopener">Aderir agora</a><p class="adn"><a href="#saber">*Leia os 6 avisos</a></p>
-<p class="alt">Prefere conversar antes? <a class="wa" href="#">Falar no WhatsApp</a></p>
+<div class="fduo"><a class="btn adp" href="https://green.igreenenergy.com.br/?id=203309" target="_blank" rel="noopener">Aderir agora</a><a class="btn sec wa" href="#">Falar no WhatsApp</a></div><p class="adn"><a href="#saber">*Leia os 6 avisos</a></p>
+<p class="alt">Quer ver a conta antes? <a href="#teste">Fazer a simulação completa</a></p>
 </div>
 <p class="fine center">Empresa com conta alta (alta tensão)? A iGreen tem o Mercado Livre de Energia. <a href="#solucoes">Ver outras soluções →</a></p>
 </div></section>
@@ -522,7 +545,6 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <!-- ========== /seja-licenciado ========== -->
 <main id="seja-licenciado" data-page hidden>
 <section class="hero lic" style="padding-bottom:0">
-<svg class="farm" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1010" cy="70" r="160" fill="#00A859" opacity=".16"/><circle cx="1010" cy="70" r="96" fill="#B4F16E" opacity=".85"/><path d="M0 170 Q300 120 600 160 T1200 140 V420 H0Z" fill="#0c1a12"/><path d="M0 230 Q400 190 800 225 T1200 210 V420 H0Z" fill="#08110c"/><use href="#row"/><use href="#row" transform="translate(-30 56) scale(1.08 1.12)"/><rect width="1200" height="420" fill="url(#fade)"/></svg>
 <div class="wrap htopo">
 <div>
 <span class="kick ktopo">Empreendedorismo e negócios</span>
@@ -532,6 +554,28 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <p class="upn hupn">7 perguntas · cerca de 2 minutos</p>
 <p class="hlinks"><a href="#comissao">Conheça o modelo →</a> <span>·</span> <a class="cnx" href="#">Quero ser parceiro agora</a></p>
 <div class="nums"><div><b>+45 mil</b><span>licenciados</span></div><div><b>+1 milhão</b><span>clientes conectados</span></div></div>
+</div>
+<div class="hsim" id="simulador">
+<p class="hsimt">Quanto você pode ganhar <span class="v">por mês</span></p>
+<p class="hsims">Cada cliente ativo paga comissão todo mês. Mexe nos números:</p>
+<div class="sim">
+<div class="sl">
+<label for="sEn">Clientes de energia por mês <b id="tEn">20</b></label>
+<input type="range" id="sEn" min="0" max="40" value="20">
+<label for="sTe">Linhas de telefone por mês <b id="tTe">5</b></label>
+<input type="range" id="sTe" min="0" max="40" value="5">
+<label for="sEq">Parceiros seus que vendem 5 clientes por mês <b id="tEq">5</b></label>
+<input type="range" id="sEq" min="0" max="10" value="5">
+</div>
+<div class="out" style="margin-top:0">
+<small>Em 12 meses, sua carteira pode chegar a</small>
+<p class="num" id="cMes">R$ 0</p>
+<small>por mês<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a></small>
+<div class="mix" aria-hidden="true"><i class="en" id="bEn"></i><i class="te" id="bTe"></i><i class="eq" id="bEq"></i></div>
+<ul class="mixl"><li><i class="en"></i>Energia <b id="vEn">R$ 0</b></li><li><i class="te"></i>Telefonia <b id="vTe">R$ 0</b></li><li><i class="eq"></i>Equipe <b id="vEq">R$ 0</b></li></ul>
+<p class="plus"><span>+ royalties pela sua graduação</span><span>+ campanhas do mês</span></p>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -559,28 +603,6 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <div><svg class="sico" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5a3 3 0 1 0 1-2.2M9 12.5v1.6h1.6"/></svg><p class="num">Todo mês</p><p>Você vende uma vez e recebe todo mês, enquanto o cliente continuar ativo e em dia; se ele sair, a comissão para.</p></div>
 </div>
 <div class="forall"><p>Para se associar, há uma licença anual de licenciado. O valor e os termos aparecem no site oficial da iGreen antes de você confirmar. A renda vem da venda de energia.</p></div>
-</div></section>
-<section class="dark" id="simulador"><div class="wrap">
-<h2>Quanto você pode ganhar <span class="v">por mês</span></h2>
-<p style="color:#dff5e8">Cada cliente que você conecta paga comissão todo mês, enquanto estiver ativo. Mexe nos números:</p>
-<div class="sim">
-<div class="sl">
-<label for="sEn">Clientes de energia por mês <b id="tEn">20</b></label>
-<input type="range" id="sEn" min="0" max="40" value="20">
-<label for="sTe">Linhas de telefone por mês <b id="tTe">5</b></label>
-<input type="range" id="sTe" min="0" max="40" value="5">
-<label for="sEq">Parceiros seus que vendem 5 clientes por mês <b id="tEq">5</b></label>
-<input type="range" id="sEq" min="0" max="10" value="5">
-</div>
-<div class="out" style="margin-top:0">
-<small>Em 12 meses, sua carteira pode chegar a</small>
-<p class="num" id="cMes">R$ 0</p>
-<small>por mês<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a></small>
-<div class="mix" aria-hidden="true"><i class="en" id="bEn"></i><i class="te" id="bTe"></i><i class="eq" id="bEq"></i></div>
-<ul class="mixl"><li><i class="en"></i>Energia <b id="vEn">R$ 0</b></li><li><i class="te"></i>Telefonia <b id="vTe">R$ 0</b></li><li><i class="eq"></i>Equipe <b id="vEq">R$ 0</b></li></ul>
-<p class="plus"><span>+ royalties pela sua graduação</span><span>+ campanhas do mês</span></p>
-</div>
-</div>
 </div></section>
 <section class="soft" id="carteira-equipe"><div class="wrap">
 <h2>Sua carteira <span class="v">e sua equipe</span></h2>
@@ -631,8 +653,8 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <p class="stepl">Duas formas de começar:</p>
 <div style="text-align:center;margin-top:18px">
 <div class="duo">
-<div><a class="btn apn" href="#">Falar com o Rodrigo no WhatsApp</a><p class="upn">Tiro suas dúvidas e te mostro como funciona</p></div>
-<div><a class="btn sec cnx" href="#">Quero ser parceiro agora</a><p class="upn">Você se associa no site oficial da iGreen</p></div>
+<div><a class="btn cnx" href="#">Quero ser parceiro agora</a><p class="upn">Você se associa no site oficial da iGreen</p></div>
+<div><a class="btn sec apn" href="#">Falar com o Rodrigo no WhatsApp</a><p class="upn">Tiro suas dúvidas e te mostro como funciona</p></div>
 </div>
 <p style="margin-top:12px">Rodrigo Brito · Licenciado Autorizado iGreen Energy (ID nº 203309). Eu te explico como funciona.</p>
 </div>
@@ -968,9 +990,8 @@ function qCta(link){   // briefing v2: o botão principal segue a intenção da 
   const z = qz(), lw = link.replace('class="btn"', 'class="btn sec"'), cad2 = QCAD.replace('class="btn ad"', 'class="btn sec ad"');
   const pay = '<button class="btn' + (z.urg === 2 ? '' : ' sec') + '" data-qpay aria-expanded="' + (z.pay ? 'true' : 'false') + '">' + (z.urg === 2 ? 'Entender como funciona' : 'Entender como vou pagar') + '</button>'
     + (z.pay ? '<ol class="pass4 q3"><li><b>A energia é gerada</b>em usinas solares parceiras (não no seu imóvel).</li><li><b>Ela vira crédito</b>na sua conta de luz.</li><li><b>Você paga menos</b>na energia compensada.</li></ol>' + qPagar() : '');
-  if (z.urg === 0) return QCAD.replace('>Aderir agora<', '>Iniciar adesão<') + lw + 'Falar com o Rodrigo</a>' + pay;
-  if (z.urg === 2) return pay + (z.pay ? link + 'Conversar pelo WhatsApp</a>' + cad2.replace('>Aderir agora<', '>Iniciar adesão<') : lw + 'Falar com o Rodrigo</a>');
-  return link + 'Conversar pelo WhatsApp</a><p class="upn">Quero confirmar a economia e os próximos passos para minha conta.</p>' + cad2.replace('>Aderir agora<', '>Iniciar adesão<') + pay;
+  // pedido do Rodrigo (23/12/2026): a adesão é sempre o botão em destaque; o WhatsApp é a alternativa
+  return QCAD.replace('class="btn ad"', 'class="btn adp"').replace('>Aderir agora<', '>Iniciar adesão<') + lw + 'Prefiro falar no WhatsApp</a>' + pay.replace('class="btn"', 'class="btn sec"');
 }
 function quiz(){
   const b = $('#qBody'); if (!b) return;
@@ -1231,14 +1252,14 @@ function nquiz(){
     }
   } else {
     const P = PPERF[nPerfil()], q7 = nA(6) != null ? nA(6) : 0, r = q => NQ[NI.indexOf(q)].o[nA(q)] || 'não respondi';
-    const zap = '<a class="btn' + (q7 === 3 ? ' sec' : '') + '" href="' + wa(nMsg()) + '" target="_blank" rel="noopener">' + (q7 === 3 ? 'Falar com o Rodrigo no WhatsApp' : NCTA[q7]) + '</a><p class="upn">Vai um resumo das suas respostas; você vê o texto antes de enviar.</p>';
-    const cnx = '<a class="btn' + (q7 === 3 ? '' : ' sec') + ' cnx" href="' + CONNECT + '" target="_blank" rel="noopener">' + (q7 === 3 ? NCTA[3] : 'Quero ser parceiro agora') + '</a><p class="upn">Você se associa no site oficial da iGreen</p>';
+    const zap = '<a class="btn sec" href="' + wa(nMsg()) + '" target="_blank" rel="noopener">' + 'Prefiro falar no WhatsApp' + '</a><p class="upn">Vai um resumo das suas respostas; você vê o texto antes de enviar.</p>';
+    const cnx = '<a class="btn cnx" href="' + CONNECT + '" target="_blank" rel="noopener">' + 'Quero ser parceiro agora' + '</a><p class="upn">Você se associa no site oficial da iGreen</p>';
     h = '<div class="qbar"><i style="width:100%"></i></div><p class="qkick">Seu perfil: ' + P[0] + '</p><h3 class="qh">' + P[1] + '</h3><p>' + P[2] + '</p>'
       + '<ul class="nres"><li><b>Objetivo</b>' + r(0) + (nA(1) != null ? ' · renda que faria diferença: ' + lc(r(1)) : '') + '</li><li><b>Disponibilidade</b>' + r(2) + '</li><li><b>Atividade</b>' + r(4) + '</li></ul>'
       + '<h3 class="qh">Quanto você pode ganhar por mês</h3>'
       + '<div class="qsim">' + NSL.map(([k, l, mx]) => '<label>' + l + ' <b data-qv="' + k + '"></b><input type="range" data-qs="' + k + '" min="0" max="' + mx + '" value="' + nSimV(k) + '" aria-label="' + l + '"></label>').join('')
       + '<small>Em 12 meses, sua carteira pode chegar a</small><p class="num"></p><small>por mês' + AST + '</small><ul class="mixl"></ul><p class="plus"><span>+ royalties pela sua graduação</span><span>+ campanhas do mês</span></p></div>'
-      + (q7 === 3 ? cnx + zap : zap + cnx)
+      + cnx + zap
       + '<button class="back" data-ne>Editar respostas</button><button class="back" data-nr>Refazer</button>';
   }
   b.innerHTML = h + PROD();
