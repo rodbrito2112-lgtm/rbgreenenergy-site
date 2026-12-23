@@ -416,6 +416,13 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 .hsim .sl input{height:26px!important}
 .hsim .out .num{font-size:40px!important}
 }
+
+/* Aviso de cookies: só aparece com a medição ativa (ID real da conta Google) */
+.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:560px;margin:0 auto;padding:16px 18px;border-radius:18px;background:#0f1712;border:1px solid var(--edge);box-shadow:0 12px 40px rgba(0,0,0,.5);color:#e3f3ea;font-size:15px;line-height:1.45}
+.ckb p{margin:0 0 12px}.ckb a{color:var(--sol)}
+.ckb div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ckb button{font:700 15px Poppins,sans-serif;padding:11px 14px;border-radius:999px;border:1.5px solid var(--sol);background:transparent;color:#fff;cursor:pointer}
+#rbCk{margin-right:8px}
 </style>
 <title>Desconto na conta de luz sem placa solar · RB Green Energy</title>
 <meta name="description" content="Energia solar por assinatura: desconto na conta de luz sem placa, sem obra e sem custo para aderir. Simule em 1 minuto e faça a adesão online.">
@@ -773,7 +780,7 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <li><b>Não há garantia de renda.</b> O ganho do licenciado vem da venda de energia e depende das vendas, da distribuidora, do tipo de bônus e de ser PRO.</li>
 <li>A iGreen Energy é uma empresa privada, sem ligação com a sua distribuidora nem com programa do governo. Vídeos marcados como oficiais são da iGreen Energy, sem edição. Este site não guarda os seus dados.</li>
 </ul></details>
-<p class="fcopy">Atualizado em <time datetime="2026-12-17">17/12/2026</time>.</p>
+<p class="fcopy"><a href="#" id="rbCk" hidden>Cookies</a> Atualizado em <time datetime="2026-12-17">17/12/2026</time>.</p>
 </div></footer>
 <a class="fab wa" href="#">WhatsApp</a>
 
@@ -1440,6 +1447,88 @@ addEventListener('hashchange', () => { if (document.getElementById('economize')?
 addEventListener('pagehide', () => { D = null; });
 }
 
+</script>
+<script>
+/* Medição de conversão (Google Ads e GA4), preparada em 23/12/2026 para o teste da Linha 1.
+   Para ligar: troque os marcadores abaixo pelos IDs reais. Sem ID real, nada carrega, não há aviso e o site fica igual.
+   A tag do Google só carrega depois que a pessoa toca em "Aceitar" (LGPD). Recusar é tão fácil quanto aceitar. */
+(() => {
+const CFG = {
+  ads: '[ID-DA-CONTA-ADS]',   // ex.: AW-123456789 (ID de conversão do Google Ads)
+  ga4: '[ID-DO-GA4]',         // ex.: G-ABC123XYZ (opcional)
+  rotulos: {                  // rótulo de cada conversão criada no Google Ads (AW-.../rótulo)
+    aderir_agora: '[ROTULO-ADERIR]',
+    whatsapp: '[ROTULO-WHATSAPP]',
+    simulacao_resultado: '[ROTULO-SIMULACAO]'
+  }
+};
+const ADS = /^AW-\d+$/.test(CFG.ads) ? CFG.ads : '', GA4 = /^G-[A-Z0-9]+$/.test(CFG.ga4) ? CFG.ga4 : '';
+if (!ADS && !GA4) return;
+const KEY = 'rb_cookies_v1';
+const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+const put = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+let on = false;
+function load(){
+  if (on) return; on = true;
+  gtag('js', new Date());
+  if (ADS) gtag('config', ADS, { allow_ad_personalization_signals: false });   // só medição, sem remarketing (revisor-jurídico, 23/12/2026)
+  if (GA4) gtag('config', GA4, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const sc = document.createElement('script'); sc.async = true;
+  sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + (ADS || GA4);
+  document.head.appendChild(sc);
+}
+const track = (ev, extra) => {
+  if (!on) return;
+  gtag('event', ev, Object.assign({ pagina: location.pathname }, extra || {}));
+  const r = CFG.rotulos[ev];
+  if (ADS && r && r[0] !== '[') gtag('event', 'conversion', { send_to: ADS + '/' + r });
+};
+function limpa(){   // ao recusar, apaga os cookies do Google (_ga, _gcl_, _gac_) neste domínio e no principal
+  const dom = location.hostname.replace(/^www\./, '');
+  document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^(_ga|_gid|_gcl_|_gac_)/.test(n)).forEach(n => {
+    ['', '; domain=' + dom, '; domain=.' + dom].forEach(d => { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+  });
+}
+function banner(){
+  if (document.getElementById('ckb')) return;
+  const b = document.createElement('div'); b.className = 'ckb'; b.id = 'ckb';
+  b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Aviso de cookies');
+  b.innerHTML = '<p>Posso usar cookies do Google (Ads e Analytics) para medir se os meus anúncios funcionam? Nada de nome, telefone ou conta de luz. <a href="/privacidade/#cookies">Saiba mais</a></p><div><button type="button" data-ck="nao">Recusar</button><button type="button" data-ck="sim">Aceitar</button></div>';
+  b.addEventListener('click', e => {
+    const k = e.target.closest('[data-ck]'); if (!k) return;
+    const v = k.dataset.ck; put(v); b.remove();
+    if (v === 'sim') load(); else { limpa(); if (on) location.reload(); }
+  });
+  document.body.appendChild(b);
+}
+const ck = document.getElementById('rbCk');
+if (ck) { ck.hidden = false; ck.addEventListener('click', e => { e.preventDefault(); banner(); }); }
+if (get() === 'sim') load(); else if (get() !== 'nao') banner();
+
+// Cliques que contam
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (h.includes('green.igreenenergy.com.br')) track('aderir_agora');
+  else if (h.includes('wa.me/') || a.classList.contains('wa') || a.hasAttribute('data-cli')) track('whatsapp');
+  else if (h.includes('expansao.igreenenergy.com.br')) track('parceiro_checkout');
+  else if (h === '#teste') track('simulacao_inicio');
+}, true);
+// Uso da calculadora do topo (uma vez por visita)
+const calc = document.getElementById('calc');
+if (calc) calc.addEventListener('change', () => { if (!calc.dataset.ckd) { calc.dataset.ckd = 1; track('calculadora_uso'); } });
+// Resultado da simulação completa e do teste de parceiro (uma vez por abertura)
+[['qBody', 'simulacao_resultado', /Resultado:/], ['pBody', 'parceiro_resultado', /Simulação ilustrativa|Próximo passo|Quero ser parceiro agora/]].forEach(([id, ev, re]) => {
+  const el = document.getElementById(id); if (!el) return;
+  let dado = false;
+  new MutationObserver(() => {
+    const t = el.textContent;
+    if (re.test(t)) { if (!dado) { dado = true; track(ev); } } else dado = false;
+  }).observe(el, { childList: true, subtree: true });
+});
+})();
 </script>
 </body>
 </html>

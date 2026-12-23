@@ -416,6 +416,13 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 .hsim .sl input{height:26px!important}
 .hsim .out .num{font-size:40px!important}
 }
+
+/* Aviso de cookies: só aparece com a medição ativa (ID real da conta Google) */
+.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:560px;margin:0 auto;padding:16px 18px;border-radius:18px;background:#0f1712;border:1px solid var(--edge);box-shadow:0 12px 40px rgba(0,0,0,.5);color:#e3f3ea;font-size:15px;line-height:1.45}
+.ckb p{margin:0 0 12px}.ckb a{color:var(--sol)}
+.ckb div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ckb button{font:700 15px Poppins,sans-serif;padding:11px 14px;border-radius:999px;border:1.5px solid var(--sol);background:transparent;color:#fff;cursor:pointer}
+#rbCk{margin-right:8px}
 </style>
 <title>Privacidade · RB Green Energy</title>
 <meta name="description" content="Como o site de Rodrigo Brito, licenciado independente iGreen, trata os seus dados: a calculadora e a simulação rodam no seu navegador.">
@@ -511,13 +518,14 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <section><div class="wrap" style="max-width:760px">
 <h2 style="margin-top:12px">Privacidade</h2>
 <p><b>Quem cuida dos dados:</b> Rodrigo Brito, licenciado independente iGreen Energy (ID nº 203309). Contato: WhatsApp (21) 98113-3669.</p>
-<p><b>O que este site guarda:</b> nada. A calculadora e a simulação rodam no seu navegador e não enviam nada. Usamos o Cloudflare Web Analytics, que conta visitas de forma agregada, sem cookies e sem identificar você. Os vídeos do YouTube só carregam quando você toca no play; a partir daí vale a política do YouTube. As fontes de texto e os programas de leitura da conta são servidos pelo próprio site: nenhum servidor de terceiros participa da leitura.</p>
+<p><b>O que este site guarda:</b> nenhum dado que identifique você. Guardo a sua escolha sobre cookies no seu navegador e, se você aceitar, o Google grava cookies de medição (veja "Cookies de medição", abaixo). A calculadora e a simulação rodam no seu navegador e não enviam nada. Os vídeos do YouTube só carregam quando você toca no play; a partir daí vale a política do YouTube. As fontes de texto e os programas de leitura da conta são servidos pelo próprio site: nenhum servidor de terceiros participa da leitura.</p>
 <p><b>Leitura da conta:</b> a leitura da conta de luz acontece no seu aparelho. O arquivo, o nome, o CPF e o endereço não são enviados nem guardados por mim. Os programas de leitura ficam no próprio site. Só o resumo (distribuidora, consumo e economia estimada) vai ao WhatsApp, se você tocar no botão.</p>
 <p><b>Aderir agora:</b> o botão leva ao cadastro no site oficial da iGreen Energy, já ligado ao meu ID. O que você preencher lá vai direto para a iGreen (nome, CPF e conta de luz, entre outros), conforme a política de privacidade dela; este site não vê nem guarda esses dados.</p>
 <p><b>Simulação:</b> esta simulação roda no seu navegador. As respostas (imóvel, valor da conta, cidade, situação da conta, o que mais pesa e quando quer começar) servem para calcular a economia e saber se você entra. Não são enviadas nem guardadas por este site; só aparecem no texto do WhatsApp, se você clicar no botão. "Guardar a simulação" gera a página no seu aparelho, para imprimir ou salvar em PDF; nada é enviado.</p>
 <p><b>WhatsApp:</b> o botão abre o WhatsApp com as suas respostas escritas. Você decide se manda.</p>
 <p><b>A sua conta de luz:</b> a conta lida na simulação não sai do seu aparelho. Se você mandar a foto da conta pelo WhatsApp, ela fica na nossa conversa e eu uso só para a simulação e o cadastro. Você pode pedir para eu apagar. Se você contratar, os dados vão para a iGreen Energy, que faz o cadastro.</p>
-<p><b>Os seus direitos (LGPD):</b> pedir acesso, correção ou exclusão do que você me mandou, pelo próprio WhatsApp.</p>
+<p id="cookies"><b>Cookies de medição (Google):</b> quando ativos, o site mostra um aviso de cookies. Se você tocar em "Aceitar", o site carrega a tag do Google (Google Ads e Google Analytics) para saber se os anúncios funcionam: de qual anúncio você veio e se tocou em "Aderir agora", no WhatsApp ou chegou ao resultado da simulação. Isso usa cookies, e o Google recebe dados técnicos da navegação (endereço IP, aparelho, navegador e páginas vistas), conforme a política de privacidade do Google (policies.google.com/privacy). Não enviamos ao Google o seu nome, telefone, CPF, conta de luz nem as respostas da simulação. A base legal é o seu consentimento. Se você tocar em "Recusar" ou não escolher, nada disso carrega. O Google pode tratar esses dados nos EUA e em outros países, com as garantias que informa na política dele. Os cookies duram até 2 anos (Google Analytics) e 90 dias (Google Ads). Para revogar o consentimento, toque em "Cookies" no rodapé e depois em "Recusar": os cookies do Google são apagados e nada mais carrega.</p>
+<p><b>Os seus direitos (LGPD):</b> pedir acesso, correção ou exclusão do que você me mandou, saber com quem os dados são compartilhados e revogar o consentimento, pelo próprio WhatsApp.</p>
 </div></section>
 </main>
 
@@ -564,7 +572,7 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <li><b>Não há garantia de renda.</b> O ganho do licenciado vem da venda de energia e depende das vendas, da distribuidora, do tipo de bônus e de ser PRO.</li>
 <li>A iGreen Energy é uma empresa privada, sem ligação com a sua distribuidora nem com programa do governo. Vídeos marcados como oficiais são da iGreen Energy, sem edição. Este site não guarda os seus dados.</li>
 </ul></details>
-<p class="fcopy">Atualizado em <time datetime="2026-12-17">17/12/2026</time>.</p>
+<p class="fcopy"><a href="#" id="rbCk" hidden>Cookies</a> Atualizado em <time datetime="2026-12-17">17/12/2026</time>.</p>
 </div></footer>
 <a class="fab wa" href="#">WhatsApp</a>
 
@@ -1231,6 +1239,88 @@ addEventListener('hashchange', () => { if (document.getElementById('economize')?
 addEventListener('pagehide', () => { D = null; });
 }
 
+</script>
+<script>
+/* Medição de conversão (Google Ads e GA4), preparada em 23/12/2026 para o teste da Linha 1.
+   Para ligar: troque os marcadores abaixo pelos IDs reais. Sem ID real, nada carrega, não há aviso e o site fica igual.
+   A tag do Google só carrega depois que a pessoa toca em "Aceitar" (LGPD). Recusar é tão fácil quanto aceitar. */
+(() => {
+const CFG = {
+  ads: '[ID-DA-CONTA-ADS]',   // ex.: AW-123456789 (ID de conversão do Google Ads)
+  ga4: '[ID-DO-GA4]',         // ex.: G-ABC123XYZ (opcional)
+  rotulos: {                  // rótulo de cada conversão criada no Google Ads (AW-.../rótulo)
+    aderir_agora: '[ROTULO-ADERIR]',
+    whatsapp: '[ROTULO-WHATSAPP]',
+    simulacao_resultado: '[ROTULO-SIMULACAO]'
+  }
+};
+const ADS = /^AW-\d+$/.test(CFG.ads) ? CFG.ads : '', GA4 = /^G-[A-Z0-9]+$/.test(CFG.ga4) ? CFG.ga4 : '';
+if (!ADS && !GA4) return;
+const KEY = 'rb_cookies_v1';
+const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+const put = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+let on = false;
+function load(){
+  if (on) return; on = true;
+  gtag('js', new Date());
+  if (ADS) gtag('config', ADS, { allow_ad_personalization_signals: false });   // só medição, sem remarketing (revisor-jurídico, 23/12/2026)
+  if (GA4) gtag('config', GA4, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const sc = document.createElement('script'); sc.async = true;
+  sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + (ADS || GA4);
+  document.head.appendChild(sc);
+}
+const track = (ev, extra) => {
+  if (!on) return;
+  gtag('event', ev, Object.assign({ pagina: location.pathname }, extra || {}));
+  const r = CFG.rotulos[ev];
+  if (ADS && r && r[0] !== '[') gtag('event', 'conversion', { send_to: ADS + '/' + r });
+};
+function limpa(){   // ao recusar, apaga os cookies do Google (_ga, _gcl_, _gac_) neste domínio e no principal
+  const dom = location.hostname.replace(/^www\./, '');
+  document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^(_ga|_gid|_gcl_|_gac_)/.test(n)).forEach(n => {
+    ['', '; domain=' + dom, '; domain=.' + dom].forEach(d => { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+  });
+}
+function banner(){
+  if (document.getElementById('ckb')) return;
+  const b = document.createElement('div'); b.className = 'ckb'; b.id = 'ckb';
+  b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Aviso de cookies');
+  b.innerHTML = '<p>Posso usar cookies do Google (Ads e Analytics) para medir se os meus anúncios funcionam? Nada de nome, telefone ou conta de luz. <a href="/privacidade/#cookies">Saiba mais</a></p><div><button type="button" data-ck="nao">Recusar</button><button type="button" data-ck="sim">Aceitar</button></div>';
+  b.addEventListener('click', e => {
+    const k = e.target.closest('[data-ck]'); if (!k) return;
+    const v = k.dataset.ck; put(v); b.remove();
+    if (v === 'sim') load(); else { limpa(); if (on) location.reload(); }
+  });
+  document.body.appendChild(b);
+}
+const ck = document.getElementById('rbCk');
+if (ck) { ck.hidden = false; ck.addEventListener('click', e => { e.preventDefault(); banner(); }); }
+if (get() === 'sim') load(); else if (get() !== 'nao') banner();
+
+// Cliques que contam
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (h.includes('green.igreenenergy.com.br')) track('aderir_agora');
+  else if (h.includes('wa.me/') || a.classList.contains('wa') || a.hasAttribute('data-cli')) track('whatsapp');
+  else if (h.includes('expansao.igreenenergy.com.br')) track('parceiro_checkout');
+  else if (h === '#teste') track('simulacao_inicio');
+}, true);
+// Uso da calculadora do topo (uma vez por visita)
+const calc = document.getElementById('calc');
+if (calc) calc.addEventListener('change', () => { if (!calc.dataset.ckd) { calc.dataset.ckd = 1; track('calculadora_uso'); } });
+// Resultado da simulação completa e do teste de parceiro (uma vez por abertura)
+[['qBody', 'simulacao_resultado', /Resultado:/], ['pBody', 'parceiro_resultado', /Simulação ilustrativa|Próximo passo|Quero ser parceiro agora/]].forEach(([id, ev, re]) => {
+  const el = document.getElementById(id); if (!el) return;
+  let dado = false;
+  new MutationObserver(() => {
+    const t = el.textContent;
+    if (re.test(t)) { if (!dado) { dado = true; track(ev); } } else dado = false;
+  }).observe(el, { childList: true, subtree: true });
+});
+})();
 </script>
 </body>
 </html>
