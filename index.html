@@ -370,20 +370,28 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
  #na-pratica .wrap>*,#historia .wrap>*{grid-column:1}
  #na-pratica .vids{grid-column:2;grid-row:1/span 4;margin:0;grid-template-columns:minmax(0,1fr)}
  #historia .hvid{grid-column:2;grid-row:1/span 3;margin:0;max-width:none}
- /* Desconfiou (v3.1): fotos grandes na largura toda; selos, reportagem e Rodrigo em 3 cartões iguais */
- #confianca .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;align-items:stretch}
- #confianca .wrap>*{grid-column:1/-1}
- #confianca .wrap>.lede{max-width:44em;margin-bottom:0}
- #confianca .usina.fotos{max-width:none;margin:28px 0 18px;border-radius:24px;overflow:hidden}
- #confianca .usina.fotos div{gap:8px}
- #confianca .awl,#confianca .vgrid,#confianca .assin{grid-column:auto;margin:0!important;min-height:170px}
- #confianca .awl{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 22px;border-radius:18px;border:1px solid rgba(180,241,110,.3);font-size:17px;line-height:1.45}
- #confianca .awl>span+span::before{content:none}
- #confianca .vgrid.one-v{grid-template-columns:minmax(0,1fr)}
- #confianca .vgrid .vcard{height:100%}
- #confianca .assin{flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:20px 22px}
- #confianca .wrap>p:last-child{margin-top:22px!important}
 }
+
+/* Desconfiou v2 (23/12): banner com números, selos oficiais e atalho para Quem é a iGreen */
+#confianca .cfhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px}
+#confianca .cfhead>div{flex:1 1 520px}#confianca .cfhead .lede{max-width:40em;margin:0}
+#confianca .cfcta{flex:none}
+.cfban{position:relative;margin:28px 0 0;border-radius:26px;overflow:hidden;border:1px solid var(--edge);min-height:340px;display:flex;align-items:flex-end}
+.cfban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cfban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,6,0) 20%,rgba(5,8,6,.88) 78%)}
+.cfnum{position:relative;z-index:1;list-style:none;margin:0;padding:26px 28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:100%}
+.cfnum li{display:grid;gap:4px}.cfnum b{font:700 clamp(30px,3.4vw,44px)/1 Poppins,sans-serif;color:var(--sol)}.cfnum span{font-size:15px;color:#e3f3ea}
+.cfselos{margin-top:22px;padding:24px;border-radius:22px;background:linear-gradient(180deg,#101a14,#0b110d);border:1px solid var(--edge)}
+.cfst{margin:0 0 18px;font:700 14px Inter,sans-serif;letter-spacing:.06em;color:var(--sol);text-transform:uppercase}
+.cfselos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:end}
+.cfselos li{display:grid;justify-items:center;gap:10px;text-align:center}
+.cfselos img{height:108px;width:auto;max-width:100%;object-fit:contain}
+.cfselos span{font:600 14px/1.3 Inter,sans-serif;color:#dcebe2}
+.cfrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.cfrow .vgrid{display:block}.cfrow .vcard{height:100%}.cfrow .assin{margin:0;flex-direction:column;align-items:flex-start;justify-content:center;padding:22px}.cfme{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--sol)}
+@media(max-width:900px){.cfnum{grid-template-columns:repeat(2,minmax(0,1fr))}.cfselos ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.cfban{min-height:380px}.cfnum{padding:18px;gap:16px 12px}.cfnum b{font-size:27px}.cfnum span{font-size:13.5px}.cfrow{grid-template-columns:minmax(0,1fr)}#confianca .cfcta{width:100%}.cfselos{padding:18px 14px}.cfselos img{height:80px}}
+@media(max-width:480px){.cfselos ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <title>Desconto na conta de luz sem placa solar · RB Green Energy</title>
 <meta name="description" content="Energia solar por assinatura: desconto na conta de luz sem placa, sem obra e sem custo para aderir. Simule em 1 minuto e faça a adesão online.">
@@ -637,15 +645,36 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 </div></section>
 
 <section class="deep" id="confianca"><div class="wrap">
-<h2>Desconfiou? <span class="v">Ótimo.</span></h2>
-<p class="lede">Quem está por trás é a iGreen Energy, empresa privada de energia solar compartilhada. Se não valer a pena para você, eu falo.</p>
-<!-- fotos reais: quadros do vídeo institucional do site oficial igreenenergy.com.br (consultado em 22/12/2026), uso aprovado pelo Rodrigo em 22/12/2026 -->
-<figure class="usina fotos"><div><img src="/media/usina_placas_1280.webp" srcset="/media/usina_placas_640.webp 640w, /media/usina_placas_1280.webp 1280w" sizes="(max-width:760px) 100vw, 450px" width="1280" height="720" loading="lazy" decoding="async" alt="Placas de uma usina solar iGreen Energy"><img src="/media/usina_equipe_1280.webp" srcset="/media/usina_equipe_640.webp 640w, /media/usina_equipe_1280.webp 1280w" sizes="(max-width:760px) 100vw, 450px" width="1280" height="720" loading="lazy" decoding="async" alt="Equipe iGreen Energy em campo, na usina solar"></div></figure>
-
-<p class="awl"><span><b>Reclame Aqui 2026</b> (empresa campeã)</span><span><b>Selo RA1000</b></span><span>Associada à <b>ABGD</b></span></p>
-<div class="vgrid one-v" style="margin-top:22px"><a class="vcard yt" href="https://www.youtube.com/watch?v=fQTie2mMtFA" target="_blank" rel="noopener" data-yt="fQTie2mMtFA"><span class="play" aria-hidden="true">▶</span><b>Na TV: reportagem da Band sobre a iGreen</b><small>Como economizar na conta de luz com energia solar, sem investir.</small></a></div>
-<div class="assin"><p><b>Rodrigo Brito</b><span>Licenciado Autorizado iGreen Energy (ID nº 203309) · atendo em todo o Brasil</span></p><a class="btn sec" data-cli href="#">Falar com o Rodrigo</a></div>
-<p style="margin:22px 0 0"><a href="/quem-somos/" class="more">Conheça a iGreen por dentro →</a></p>
+<div class="cfhead">
+<div><h2>Desconfiou? <span class="v">Ótimo.</span></h2>
+<p class="lede">Quem está por trás é a iGreen Energy, empresa privada de energia solar compartilhada, que segue a Lei 14.300/2022. Se não valer a pena para você, eu falo.</p></div>
+<a class="btn cfcta" href="/quem-somos/">Conheça a iGreen por dentro →</a>
+</div>
+<!-- foto real: quadro do vídeo institucional do site oficial igreenenergy.com.br (consultado em 22/12/2026), uso aprovado pelo Rodrigo em 22/12/2026 -->
+<div class="cfban">
+<img src="/media/usina_placas_1280.webp" srcset="/media/usina_placas_640.webp 640w, /media/usina_placas_1280.webp 1280w" sizes="(max-width:760px) 100vw, 1160px" width="1280" height="720" loading="lazy" decoding="async" alt="Usina solar da iGreen Energy">
+<ul class="cfnum">
+<li><b>+1 milhão</b><span>clientes conectados<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a></span></li>
+<li><b>+1.000</b><span>usinas solares em operação<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a></span></li>
+<li><b>+R$ 150 mi</b><span>de economia para os clientes<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a></span></li>
+<li><b>Vibra</b><span>sócia do grupo iGreen<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a></span></li>
+</ul>
+</div>
+<!-- selos oficiais: imagens do site oficial igreenenergy.com.br (seção de prêmios, consultado em 23/12/2026), pedido do Rodrigo em 23/12/2026 -->
+<div class="cfselos">
+<p class="cfst">Prêmios e certificações da iGreen<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a></p>
+<ul>
+<li><img src="/media/selo_premio-reclame-aqui-2026-campea.webp" width="350" height="420" loading="lazy" alt="Selo Prêmio Reclame Aqui 2026, Melhor Empresa para o consumidor"><span>Campeã do Prêmio Reclame Aqui 2026</span></li>
+<li><img src="/media/selo_ra1000.webp" width="420" height="218" loading="lazy" alt="Selo RA1000 do Reclame Aqui"><span>Selo RA1000 no Reclame Aqui</span></li>
+<li><img src="/media/selo_total-quality-2026.webp" width="420" height="420" loading="lazy" alt="Selo Total Quality 2026, Latin American Quality Institute"><span>Total Quality 2026</span></li>
+<li><img src="/media/selo_gptw.webp" width="220" height="311" loading="lazy" alt="Selo Great Place to Work Certificada Brasil"><span>Great Place to Work</span></li>
+<li><img src="/media/selo_abgd.webp" width="420" height="144" loading="lazy" alt="Logo ABGD, Associação Brasileira de Geração Distribuída"><span>Associada à ABGD</span></li>
+</ul>
+</div>
+<div class="cfrow">
+<div class="vgrid one-v"><a class="vcard yt" href="https://www.youtube.com/watch?v=fQTie2mMtFA" target="_blank" rel="noopener" data-yt="fQTie2mMtFA"><span class="play" aria-hidden="true">▶</span><b>Na TV: reportagem da Band sobre a iGreen</b><small>Como economizar na conta de luz com energia solar, sem investir.</small></a></div>
+<div class="assin"><img class="cfme" src="/media/rodrigo_360.webp" width="360" height="360" loading="lazy" alt="Rodrigo Brito"><p><b>Rodrigo Brito</b><span>Licenciado Autorizado iGreen Energy (ID nº 203309) · atendo em todo o Brasil</span></p><a class="btn sec" data-cli href="#">Falar com o Rodrigo</a></div>
+</div>
 </div></section>
 
 <section id="duvidas"><div class="wrap narrow">
@@ -714,7 +743,7 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <li>Licença do parceiro: você se associa no site oficial da iGreen, e a iGreen emite a licença de licenciado no site oficial; lá você vê o valor, a forma de pagamento e os termos antes de confirmar, e eu explico na conversa se você quiser. Uma campanha oficial da iGreen pode devolver parte do investimento, com condições. A renda vem da venda de energia, não de cadastrar gente. Sem garantia de ganho.</li>
 <li>Vibra como sócia do grupo iGreen: a Comerc tem 50% da iGreen e a Vibra é sócia indireta, conforme a reportagem do InvestNews de 20/01/2026 ("Herbalife da energia solar"); a compra de 50% da iGreen aparece em 2023 no site oficial igreenenergy.com.br; a Vibra concluiu a aquisição do controle da Comerc em 16/01/2025, segundo comunicado da própria Vibra (vibraenergia.com.br). Consultas em 22/12/2026.</li>
 <li>Página "Quem é a iGreen": números (clientes conectados, usinas em operação, economia para os clientes, sede de 3.000 m² em Uberlândia, colaboradores), trajetória, endereço, soluções e prêmios do site oficial igreenenergy.com.br, consultado em 22/12/2026. Faturamento previsto de R$ 1,4 bilhão em 2026: reportagem da revista Exame (nov/2026) citada no mesmo site. São números informados pela empresa. Papel da usina, troca de usina com desconto preservado, cobrança só depois da injeção e cancelamento: Termos e Condições iGreen Energy (Academy, 07/2026). Regras da geração distribuída: Lei 14.300/2022 e ANEEL.</li>
-<li>Números da iGreen (licenciados, clientes conectados, economia gerada, usinas): site oficial igreenenergy.com.br, consultado em 17/12/2026. Reclame Aqui 2026 (empresa campeã), Selo RA1000 e associação à ABGD: apresentação institucional do Grupo iGreen (12/2026).</li>
+<li>Números da iGreen (licenciados, clientes conectados, economia gerada, usinas): site oficial igreenenergy.com.br, consultado em 17/12/2026. Prêmios e certificações da iGreen Energy (não do licenciado): Prêmio Reclame Aqui 2026 (empresa campeã), Selo RA1000, Total Quality 2026 (Latin American Quality Institute), Great Place to Work e associação à ABGD. Fonte: apresentação institucional do Grupo iGreen (12/2026) e site oficial igreenenergy.com.br, seção de prêmios, de onde as imagens dos selos foram baixadas em 23/12/2026.</li>
 <li>Plano de carreira (Sênior, Gestor, Executivo, Diretor): plano de carreira oficial, iGreen Academy, 12/2026.</li>
 <li>Ganhos médios por nível: fala de Thiago Alexander, presidente da iGreen, na live "APN Apresentação Plano de Negócio" (canal iGreen Energy no YouTube, fevereiro de 2026, aos 53:46, 57:49 e 1:00:05), consultada em 22/12/2026. São médias informadas pela empresa, não promessa nem garantia de ganho: o resultado de cada um depende das próprias vendas e da carteira. Gestor e Diretor não tiveram média citada. O valor do Gestor é uma simulação ilustrativa com a mesma premissa do simulador desta página: 50 mil kWh por mês na carteira × R$ 0,808/kWh × 90% (10% de desconto ao cliente) × 4% de comissão (bônus A, licenciado PRO) ≈ R$ 1.454 por mês, sem royalties, campanhas nem bônus.</li>
 <li><b>Não há garantia de renda.</b> O ganho do licenciado vem da venda de energia e depende das vendas, da distribuidora, do tipo de bônus e de ser PRO.</li>
