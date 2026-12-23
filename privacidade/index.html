@@ -518,13 +518,13 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <section><div class="wrap" style="max-width:760px">
 <h2 style="margin-top:12px">Privacidade</h2>
 <p><b>Quem cuida dos dados:</b> Rodrigo Brito, licenciado independente iGreen Energy (ID nº 203309). Contato: WhatsApp (21) 98113-3669.</p>
-<p><b>O que este site guarda:</b> nenhum dado que identifique você. Guardo a sua escolha sobre cookies no seu navegador e, se você aceitar, o Google grava cookies de medição (veja "Cookies de medição", abaixo). A calculadora e a simulação rodam no seu navegador e não enviam nada. Os vídeos do YouTube só carregam quando você toca no play; a partir daí vale a política do YouTube. As fontes de texto e os programas de leitura da conta são servidos pelo próprio site: nenhum servidor de terceiros participa da leitura.</p>
+<p><b>O que este site guarda:</b> nenhum dado que identifique você. Guardo a sua escolha sobre cookies no seu navegador e, se você aceitar, o Google grava cookies de medição (veja "Cookies de medição", abaixo). A calculadora e a simulação rodam no seu navegador e não enviam as suas respostas nem a sua conta de luz. Os vídeos do YouTube só carregam quando você toca no play; a partir daí vale a política do YouTube. As fontes de texto e os programas de leitura da conta são servidos pelo próprio site: nenhum servidor de terceiros participa da leitura.</p>
 <p><b>Leitura da conta:</b> a leitura da conta de luz acontece no seu aparelho. O arquivo, o nome, o CPF e o endereço não são enviados nem guardados por mim. Os programas de leitura ficam no próprio site. Só o resumo (distribuidora, consumo e economia estimada) vai ao WhatsApp, se você tocar no botão.</p>
 <p><b>Aderir agora:</b> o botão leva ao cadastro no site oficial da iGreen Energy, já ligado ao meu ID. O que você preencher lá vai direto para a iGreen (nome, CPF e conta de luz, entre outros), conforme a política de privacidade dela; este site não vê nem guarda esses dados.</p>
 <p><b>Simulação:</b> esta simulação roda no seu navegador. As respostas (imóvel, valor da conta, cidade, situação da conta, o que mais pesa e quando quer começar) servem para calcular a economia e saber se você entra. Não são enviadas nem guardadas por este site; só aparecem no texto do WhatsApp, se você clicar no botão. "Guardar a simulação" gera a página no seu aparelho, para imprimir ou salvar em PDF; nada é enviado.</p>
 <p><b>WhatsApp:</b> o botão abre o WhatsApp com as suas respostas escritas. Você decide se manda.</p>
 <p><b>A sua conta de luz:</b> a conta lida na simulação não sai do seu aparelho. Se você mandar a foto da conta pelo WhatsApp, ela fica na nossa conversa e eu uso só para a simulação e o cadastro. Você pode pedir para eu apagar. Se você contratar, os dados vão para a iGreen Energy, que faz o cadastro.</p>
-<p id="cookies"><b>Cookies de medição (Google):</b> quando ativos, o site mostra um aviso de cookies. Se você tocar em "Aceitar", o site carrega a tag do Google (Google Ads e Google Analytics) para saber se os anúncios funcionam: de qual anúncio você veio e se tocou em "Aderir agora", no WhatsApp ou chegou ao resultado da simulação. Isso usa cookies, e o Google recebe dados técnicos da navegação (endereço IP, aparelho, navegador e páginas vistas), conforme a política de privacidade do Google (policies.google.com/privacy). Não enviamos ao Google o seu nome, telefone, CPF, conta de luz nem as respostas da simulação. A base legal é o seu consentimento. Se você tocar em "Recusar" ou não escolher, nada disso carrega. O Google pode tratar esses dados nos EUA e em outros países, com as garantias que informa na política dele. Os cookies duram até 2 anos (Google Analytics) e 90 dias (Google Ads). Para revogar o consentimento, toque em "Cookies" no rodapé e depois em "Recusar": os cookies do Google são apagados e nada mais carrega.</p>
+<p id="cookies"><b>Cookies de medição (Google):</b> quando ativos, o site mostra um aviso de cookies. Se você tocar em "Aceitar", o site carrega o Google Tag Manager e as tags do Google (Google Ads e, se ativo, Google Analytics) para saber se os anúncios funcionam: de qual anúncio você veio e se tocou em "Aderir agora", no WhatsApp ou chegou ao resultado da simulação. Isso usa cookies, e o Google recebe dados técnicos da navegação (endereço IP, aparelho, navegador e páginas vistas), conforme a política de privacidade do Google (policies.google.com/privacy). Não enviamos ao Google o seu nome, telefone, CPF, conta de luz nem as respostas da simulação. A base legal é o seu consentimento. Se você tocar em "Recusar" ou não escolher, nada disso carrega. O Google pode tratar esses dados nos EUA e em outros países, com as garantias que informa na política dele. Os cookies duram até 2 anos (Google Analytics) e 90 dias (Google Ads). Para revogar o consentimento, toque em "Cookies" no rodapé e depois em "Recusar": os cookies do Google são apagados e nada mais carrega.</p>
 <p><b>Os seus direitos (LGPD):</b> pedir acesso, correção ou exclusão do que você me mandou, saber com quem os dados são compartilhados e revogar o consentimento, pelo próprio WhatsApp.</p>
 </div></section>
 </main>
@@ -761,7 +761,7 @@ function quiz(){
       + '<h3 class="qh">Essa conta já tem algum destes?</h3>'
       + (lab ? '<p class="qbox">Pela sua conta, parece que: <b>' + lab + '</b>. Confira e toque na opção certa.</p>' : '')
       + '<div class="opts">' + QS.map((o, i) => qOpt(i, o[0], o[2], lab ? o[0] === lab : z.sit === o[1] && !z.lida)).join('') + '</div>'
-      + '<p class="adn">Pergunto isso só para saber se a sua conta entra. Nada é guardado neste site. <a href="/privacidade/">Política de privacidade</a></p>' + qNav;
+      + '<p class="adn">Pergunto isso só para saber se a sua conta entra. As suas respostas não são guardadas nem enviadas por este site. <a href="/privacidade/">Política de privacidade</a></p>' + qNav;
   } else if (s === 6){
     const sel = qObjs();
     h = qHead(5) + '<h3 class="qh">O que você gostaria de esclarecer antes de começar a economizar?</h3><p class="qsub">Marque quantas quiser.</p><div class="opts">' + QO.map((o, i) => '<button class="opt chk' + (sel.includes(i) ? ' on' : '') + '" data-qo="' + i + '" aria-pressed="' + sel.includes(i) + '">' + o[0] + '</button>').join('')
@@ -975,7 +975,7 @@ function nquiz(){
   const b = $('#pBody'); if (!b) return;
   const z = nz(), s = z.step; let h = '';
   if (s === 0){
-    h = '<p class="qkick">' + NPERG + ' perguntas · cerca de 2 minutos</p><h3 class="qh">Descubra qual caminho combina com você</h3><p class="qsub">Responda ' + NPERG + ' perguntas e veja o seu perfil. Nada é guardado.</p><button class="btn" data-ng>Começar</button>';
+    h = '<p class="qkick">' + NPERG + ' perguntas · cerca de 2 minutos</p><h3 class="qh">Descubra qual caminho combina com você</h3><p class="qsub">Responda ' + NPERG + ' perguntas e veja o seu perfil. As respostas não são guardadas.</p><button class="btn" data-ng>Começar</button>';
   } else if (s <= NSTEPS){
     const q = NQ[s - 1], bar = '<div class="qbar"><i style="width:' + (s / NSTEPS * 100) + '%"></i></div>';
     if (q.edu){
@@ -1246,6 +1246,7 @@ addEventListener('pagehide', () => { D = null; });
    A tag do Google só carrega depois que a pessoa toca em "Aceitar" (LGPD). Recusar é tão fácil quanto aceitar. */
 (() => {
 const CFG = {
+  gtm: 'GTM-MWX53JPP',         // contêiner do Google Tag Manager da conta Google Ads RB Green Energy (Redes, 23/12/2026)
   ads: '[ID-DA-CONTA-ADS]',   // ex.: AW-123456789 (ID de conversão do Google Ads)
   ga4: '[ID-DO-GA4]',         // ex.: G-ABC123XYZ (opcional)
   rotulos: {                  // rótulo de cada conversão criada no Google Ads (AW-.../rótulo)
@@ -1254,8 +1255,9 @@ const CFG = {
     simulacao_resultado: '[ROTULO-SIMULACAO]'
   }
 };
+const GTM = /^GTM-[A-Z0-9]+$/.test(CFG.gtm) ? CFG.gtm : '';
 const ADS = /^AW-\d+$/.test(CFG.ads) ? CFG.ads : '', GA4 = /^G-[A-Z0-9]+$/.test(CFG.ga4) ? CFG.ga4 : '';
-if (!ADS && !GA4) return;
+if (!GTM && !ADS && !GA4) return;
 const KEY = 'rb_cookies_v1';
 const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
 const put = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
@@ -1264,6 +1266,13 @@ function gtag(){ dataLayer.push(arguments); }
 let on = false;
 function load(){
   if (on) return; on = true;
+  gtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });   // só depois do Aceitar; sem remarketing
+  if (GTM) {   // o GTM só carrega depois do Aceitar (LGPD); as tags de conversão ficam configuradas dentro do contêiner
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.appendChild(g);
+  }
+  if (!ADS && !GA4) return;
   gtag('js', new Date());
   if (ADS) gtag('config', ADS, { allow_ad_personalization_signals: false });   // só medição, sem remarketing (revisor-jurídico, 23/12/2026)
   if (GA4) gtag('config', GA4, { allow_google_signals: false, allow_ad_personalization_signals: false });
@@ -1273,6 +1282,8 @@ function load(){
 }
 const track = (ev, extra) => {
   if (!on) return;
+  dataLayer.push(Object.assign({ event: ev, pagina: location.pathname }, extra || {}));   // gatilho "Evento personalizado" no GTM
+  if (!ADS && !GA4) return;
   gtag('event', ev, Object.assign({ pagina: location.pathname }, extra || {}));
   const r = CFG.rotulos[ev];
   if (ADS && r && r[0] !== '[') gtag('event', 'conversion', { send_to: ADS + '/' + r });
