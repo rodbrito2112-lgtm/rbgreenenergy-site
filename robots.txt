@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /privacidade
+
+# Buscas por IA liberadas
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://rbgreenenergy.com.br/sitemap.xml
