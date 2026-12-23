@@ -1454,12 +1454,12 @@ addEventListener('pagehide', () => { D = null; });
    A tag do Google só carrega depois que a pessoa toca em "Aceitar" (LGPD). Recusar é tão fácil quanto aceitar. */
 (() => {
 const CFG = {
-  gtm: 'GTM-MWX53JPP',         // contêiner do Google Tag Manager da conta Google Ads RB Green Energy (Redes, 23/12/2026)
-  ads: '[ID-DA-CONTA-ADS]',   // ex.: AW-123456789 (ID de conversão do Google Ads)
+  gtm: 'GTM-MWX53JPP',         // tag do Google da conta Google Ads RB Green Energy (Redes, 23/12/2026)
+  ads: 'AW-18653159914',      // conta Google Ads RB Green Energy 344-506-8137 (Redes, 23/12/2026)   // ex.: AW-123456789 (ID de conversão do Google Ads)
   ga4: '[ID-DO-GA4]',         // ex.: G-ABC123XYZ (opcional)
   rotulos: {                  // rótulo de cada conversão criada no Google Ads (AW-.../rótulo)
-    aderir_agora: '[ROTULO-ADERIR]',
-    whatsapp: '[ROTULO-WHATSAPP]',
+    aderir_agora: 'dXLbCL2qqtMdEOrDwr5F',
+    whatsapp: 'C45yCMCqqtMdEOrDwr5F',
     simulacao_resultado: '[ROTULO-SIMULACAO]'
   }
 };
@@ -1475,26 +1475,21 @@ let on = false;
 function load(){
   if (on) return; on = true;
   gtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });   // só depois do Aceitar; sem remarketing
-  if (GTM) {   // o GTM só carrega depois do Aceitar (LGPD); as tags de conversão ficam configuradas dentro do contêiner
-    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-    const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
-    document.head.appendChild(g);
-  }
-  if (!ADS && !GA4) return;
   gtag('js', new Date());
+  // GTM-MWX53JPP é a tag do Google da conta Google Ads (não é contêiner do Tag Manager): carrega no formato gtag (diretoria, 23/12/2026)
+  if (GTM) gtag('config', GTM, { allow_ad_personalization_signals: false });
   if (ADS) gtag('config', ADS, { allow_ad_personalization_signals: false });   // só medição, sem remarketing (revisor-jurídico, 23/12/2026)
   if (GA4) gtag('config', GA4, { allow_google_signals: false, allow_ad_personalization_signals: false });
   const sc = document.createElement('script'); sc.async = true;
-  sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + (ADS || GA4);
+  sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + (GTM || ADS || GA4);
   document.head.appendChild(sc);
 }
 const track = (ev, extra) => {
   if (!on) return;
-  dataLayer.push(Object.assign({ event: ev, pagina: location.pathname }, extra || {}));   // gatilho "Evento personalizado" no GTM
-  if (!ADS && !GA4) return;
+  dataLayer.push(Object.assign({ event: ev, pagina: location.pathname }, extra || {}));
   gtag('event', ev, Object.assign({ pagina: location.pathname }, extra || {}));
   const r = CFG.rotulos[ev];
-  if (ADS && r && r[0] !== '[') gtag('event', 'conversion', { send_to: ADS + '/' + r });
+  if (ADS && r && r[0] !== '[') gtag('event', 'conversion', { send_to: ADS + '/' + r, transport_type: 'beacon' });   // beacon: o clique sai para outro site
 };
 function limpa(){   // ao recusar, apaga os cookies do Google (_ga, _gcl_, _gac_) neste domínio e no principal
   const dom = location.hostname.replace(/^www\./, '');

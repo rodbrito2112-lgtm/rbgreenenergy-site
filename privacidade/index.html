@@ -524,7 +524,7 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 <p><b>Simulação:</b> esta simulação roda no seu navegador. As respostas (imóvel, valor da conta, cidade, situação da conta, o que mais pesa e quando quer começar) servem para calcular a economia e saber se você entra. Não são enviadas nem guardadas por este site; só aparecem no texto do WhatsApp, se você clicar no botão. "Guardar a simulação" gera a página no seu aparelho, para imprimir ou salvar em PDF; nada é enviado.</p>
 <p><b>WhatsApp:</b> o botão abre o WhatsApp com as suas respostas escritas. Você decide se manda.</p>
 <p><b>A sua conta de luz:</b> a conta lida na simulação não sai do seu aparelho. Se você mandar a foto da conta pelo WhatsApp, ela fica na nossa conversa e eu uso só para a simulação e o cadastro. Você pode pedir para eu apagar. Se você contratar, os dados vão para a iGreen Energy, que faz o cadastro.</p>
-<p id="cookies"><b>Cookies de medição (Google):</b> quando ativos, o site mostra um aviso de cookies. Se você tocar em "Aceitar", o site carrega o Google Tag Manager e as tags do Google (Google Ads e, se ativo, Google Analytics) para saber se os anúncios funcionam: de qual anúncio você veio e se tocou em "Aderir agora", no WhatsApp ou chegou ao resultado da simulação. Isso usa cookies, e o Google recebe dados técnicos da navegação (endereço IP, aparelho, navegador e páginas vistas), conforme a política de privacidade do Google (policies.google.com/privacy). Não enviamos ao Google o seu nome, telefone, CPF, conta de luz nem as respostas da simulação. A base legal é o seu consentimento. Se você tocar em "Recusar" ou não escolher, nada disso carrega. O Google pode tratar esses dados nos EUA e em outros países, com as garantias que informa na política dele. Os cookies duram até 2 anos (Google Analytics) e 90 dias (Google Ads). Para revogar o consentimento, toque em "Cookies" no rodapé e depois em "Recusar": os cookies do Google são apagados e nada mais carrega.</p>
+<p id="cookies"><b>Cookies de medição (Google):</b> quando ativos, o site mostra um aviso de cookies. Se você tocar em "Aceitar", o site carrega a tag do Google (Google Ads) para saber se os anúncios funcionam: de qual anúncio você veio e se tocou em "Aderir agora", no WhatsApp ou chegou ao resultado da simulação. Isso usa cookies, e o Google recebe dados técnicos da navegação (endereço IP, aparelho, navegador e páginas vistas), conforme a política de privacidade do Google (policies.google.com/privacy). Não enviamos ao Google o seu nome, telefone, CPF, conta de luz nem as respostas da simulação. A base legal é o seu consentimento. Se você tocar em "Recusar" ou não escolher, nada disso carrega. O Google pode tratar esses dados nos EUA e em outros países, com as garantias que informa na política dele. Os cookies duram até 2 anos (Google Analytics) e 90 dias (Google Ads). Para revogar o consentimento, toque em "Cookies" no rodapé e depois em "Recusar": os cookies do Google são apagados e nada mais carrega.</p>
 <p><b>Os seus direitos (LGPD):</b> pedir acesso, correção ou exclusão do que você me mandou, saber com quem os dados são compartilhados e revogar o consentimento, pelo próprio WhatsApp.</p>
 </div></section>
 </main>
@@ -1246,12 +1246,12 @@ addEventListener('pagehide', () => { D = null; });
    A tag do Google só carrega depois que a pessoa toca em "Aceitar" (LGPD). Recusar é tão fácil quanto aceitar. */
 (() => {
 const CFG = {
-  gtm: 'GTM-MWX53JPP',         // contêiner do Google Tag Manager da conta Google Ads RB Green Energy (Redes, 23/12/2026)
-  ads: '[ID-DA-CONTA-ADS]',   // ex.: AW-123456789 (ID de conversão do Google Ads)
+  gtm: 'GTM-MWX53JPP',         // tag do Google da conta Google Ads RB Green Energy (Redes, 23/12/2026)
+  ads: 'AW-18653159914',      // conta Google Ads RB Green Energy 344-506-8137 (Redes, 23/12/2026)   // ex.: AW-123456789 (ID de conversão do Google Ads)
   ga4: '[ID-DO-GA4]',         // ex.: G-ABC123XYZ (opcional)
   rotulos: {                  // rótulo de cada conversão criada no Google Ads (AW-.../rótulo)
-    aderir_agora: '[ROTULO-ADERIR]',
-    whatsapp: '[ROTULO-WHATSAPP]',
+    aderir_agora: 'dXLbCL2qqtMdEOrDwr5F',
+    whatsapp: 'C45yCMCqqtMdEOrDwr5F',
     simulacao_resultado: '[ROTULO-SIMULACAO]'
   }
 };
@@ -1267,26 +1267,21 @@ let on = false;
 function load(){
   if (on) return; on = true;
   gtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });   // só depois do Aceitar; sem remarketing
-  if (GTM) {   // o GTM só carrega depois do Aceitar (LGPD); as tags de conversão ficam configuradas dentro do contêiner
-    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-    const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
-    document.head.appendChild(g);
-  }
-  if (!ADS && !GA4) return;
   gtag('js', new Date());
+  // GTM-MWX53JPP é a tag do Google da conta Google Ads (não é contêiner do Tag Manager): carrega no formato gtag (diretoria, 23/12/2026)
+  if (GTM) gtag('config', GTM, { allow_ad_personalization_signals: false });
   if (ADS) gtag('config', ADS, { allow_ad_personalization_signals: false });   // só medição, sem remarketing (revisor-jurídico, 23/12/2026)
   if (GA4) gtag('config', GA4, { allow_google_signals: false, allow_ad_personalization_signals: false });
   const sc = document.createElement('script'); sc.async = true;
-  sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + (ADS || GA4);
+  sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + (GTM || ADS || GA4);
   document.head.appendChild(sc);
 }
 const track = (ev, extra) => {
   if (!on) return;
-  dataLayer.push(Object.assign({ event: ev, pagina: location.pathname }, extra || {}));   // gatilho "Evento personalizado" no GTM
-  if (!ADS && !GA4) return;
+  dataLayer.push(Object.assign({ event: ev, pagina: location.pathname }, extra || {}));
   gtag('event', ev, Object.assign({ pagina: location.pathname }, extra || {}));
   const r = CFG.rotulos[ev];
-  if (ADS && r && r[0] !== '[') gtag('event', 'conversion', { send_to: ADS + '/' + r });
+  if (ADS && r && r[0] !== '[') gtag('event', 'conversion', { send_to: ADS + '/' + r, transport_type: 'beacon' });   // beacon: o clique sai para outro site
 };
 function limpa(){   // ao recusar, apaga os cookies do Google (_ga, _gcl_, _gac_) neste domínio e no principal
   const dom = location.hostname.replace(/^www\./, '');
