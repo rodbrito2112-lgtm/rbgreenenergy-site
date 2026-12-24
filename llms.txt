@@ -5,6 +5,10 @@
 ## Para quem quer economizar na conta de luz
 - [Desconto na conta de luz](https://rbgreenenergy.com.br/): energia solar por assinatura (geração compartilhada, Lei 14.300/2022), sem placa e sem obra. Simulação com 12,5% de desconto sobre o valor da conta, a mesma do simulador oficial da iGreen (consulta em 21/12/2026); o valor exato sai na conta de luz, depois da leitura do consumo. O percentual contratado depende da distribuidora, de 8% a 28% conforme a região (Tabela de Desconto iGreen, 11/2026), e é o do Termo de Aceite. Na maioria, dois boletos (na Cemig, boleto único). Primeira economia de 90 a 180 dias após o cadastro. Não atende baixa renda (tarifa social), quem já tem placa (com exceções) nem alta tensão (Grupo A).
 
+## Por estado
+- [Energia solar por assinatura no Rio de Janeiro](https://rbgreenenergy.com.br/energia-solar-por-assinatura-rj/): de 8% a 10% de desconto na energia compensada, até 14% acima de 1.000 kWh; sem fidelidade e sem multa, exceto no plano de 360 dias; consumo mínimo de 100 a 300 kWh conforme a região (iGreen Academy, 10 e 11/2026).
+- [Energia solar por assinatura em São Paulo](https://rbgreenenergy.com.br/energia-solar-por-assinatura-sp/): parte do interior paulista, faixas de 8% a 14% na tabela da fornecedora iGreen (iGreen Academy, 11/2026); a capital não aparece nessa tabela.
+
 ## Para quem quer ser licenciado (parceiro)
 - [Como ser licenciado iGreen](https://rbgreenenergy.com.br/seja-licenciado/): Comissão de 0,2% a 4% da conta de luz de cada cliente ativo, conforme a distribuidora e a condição PRO (5 conexões no mês anterior). Não há garantia de renda.
 
