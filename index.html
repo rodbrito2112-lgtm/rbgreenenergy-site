@@ -681,7 +681,6 @@ header{backdrop-filter:none;background:var(--deep)}
 <p class="num1">cerca de <b id="ano" data-n>R$ 900</b> por ano<a class="ast" href="#notas-lista" aria-label="Ver as notas">*</a> <small>(<span id="mes">R$ 75</span> por mês)</small></p>
 <small id="faixa" hidden></small>
 </div>
-<div class="warn" id="low" hidden>Abaixo de R$ 300, a conta pode não ter o consumo mínimo. Faça a simulação mesmo assim que eu confiro.</div>
 <a class="btn adp" href="https://green.igreenenergy.com.br/?id=203309" target="_blank" rel="noopener">Aderir agora</a><p class="adn"><a href="#saber">*Leia os 6 avisos</a></p>
 <div class="hduo"><a class="btn sec wa" href="#">Falar no WhatsApp</a><a class="btn sec" href="#teste">Simulação completa</a></div>
 </div>
@@ -884,7 +883,6 @@ function calc(){
   $('#ano').textContent = brl(y); $('#mes').textContent = brl(m); $('#hAno').textContent = brl(y);
   $('#fAno').textContent = brl(y); $('#fConta').textContent = brl(c);
   if ($('#prCom')){ $('#prHoje').textContent = brl(c); $('#prCom').textContent = 'cerca de ' + brl(c - m); $('#prBar').style.width = (100 * (c - m) / c).toFixed(1) + '%'; }   // "Veja na prática": mesmo motor da calculadora
-  $('#low').hidden = c >= 300;
   $$('#chips button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === c));
   const d = Math.min(FIXO, c), cr = c - d - m;
   if ($('#bHoje')){ $('#bHoje').textContent = brl(c);

@@ -676,7 +676,6 @@ function calc(){
   $('#ano').textContent = brl(y); $('#mes').textContent = brl(m); $('#hAno').textContent = brl(y);
   $('#fAno').textContent = brl(y); $('#fConta').textContent = brl(c);
   if ($('#prCom')){ $('#prHoje').textContent = brl(c); $('#prCom').textContent = 'cerca de ' + brl(c - m); $('#prBar').style.width = (100 * (c - m) / c).toFixed(1) + '%'; }   // "Veja na prática": mesmo motor da calculadora
-  $('#low').hidden = c >= 300;
   $$('#chips button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === c));
   const d = Math.min(FIXO, c), cr = c - d - m;
   if ($('#bHoje')){ $('#bHoje').textContent = brl(c);
