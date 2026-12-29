@@ -170,6 +170,13 @@ header .top{flex-wrap:nowrap}
 .tabs a{font-family:var(--fb)!important;display:flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;text-decoration:none;font:800 15.5px var(--fb);letter-spacing:-.02em;color:#cfe3d6;white-space:nowrap}
 .tabs a:hover{color:#fff}.tabs .mb{display:none}.tabs a>span{flex-shrink:0;white-space:pre}
 .tabs a[aria-current=page]{background:var(--sol);color:#06120a}
+.tabs a.tev:not([aria-current]){color:var(--sol);box-shadow:inset 0 0 0 1.5px rgba(180,241,110,.45)}
+@media(max-width:560px){header .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}header .tabs a{min-width:0;padding:0 2px;font-size:13px;letter-spacing:-.03em;font-stretch:87.5%;justify-content:center}}
+@media(max-width:360px){header .tabs a{font-size:12px}}
+.evband{padding:56px 0}.evband .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;border:1px solid var(--edge);border-radius:28px;background:linear-gradient(135deg,#0d1a12,#070B09 70%);padding-top:40px;padding-bottom:40px}
+.evband h2{margin:0;overflow-wrap:break-word;min-width:0}.evband p{margin:14px 0 22px;max-width:520px}.evband .evimg{display:flex;justify-content:center;align-items:flex-end;gap:12px;min-width:0}.evband .evimg img{width:auto;max-width:31%;object-fit:contain}
+.evband .evimg img:nth-child(1){height:150px}.evband .evimg img:nth-child(2){height:195px}.evband .evimg img:nth-child(3){height:220px}
+@media(max-width:760px){.evband .wrap{grid-template-columns:minmax(0,1fr);margin:0 16px;padding:28px 20px}.evband .evimg img:nth-child(1){height:110px}.evband .evimg img:nth-child(2){height:140px}.evband .evimg img:nth-child(3){height:160px}.evband .btn{width:100%;justify-content:center}}
 .sub{border-top:1px solid var(--edge)}
 .sub ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .sub ul::-webkit-scrollbar{display:none}
@@ -287,7 +294,7 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 @media(max-width:560px){nav.sub{display:none}header .wrap{padding-top:8px;padding-bottom:8px;gap:8px}.logo{height:24px}.brand{gap:8px}.brand .lic{padding-left:8px}.brand .lic small{font-size:10.5px}.brand .lic b{font-size:14px}.tabs{padding:3px}.tabs a{min-height:34px;font-size:13.5px}html{scroll-padding-top:104px}.stats.three{grid-template-columns:minmax(0,1fr);gap:12px}.stats.three div{border-left:0;padding:0;display:flex;align-items:baseline;gap:12px}.stats.three .num{font-size:30px;min-width:4.2em}.seal{font-size:13px}#fale .btn,.btn.ad{width:100%;justify-content:center}.btn.ad{font-size:15.5px;padding-left:12px;padding-right:12px;letter-spacing:-.02em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* abas do topo: rótulos curtos até 1180 px, para não encostar no botão do WhatsApp */
-@media(max-width:1180px){.tabs .dk{display:none}.tabs .mb{display:inline}}
+@media(max-width:1360px){.tabs .dk{display:none}.tabs .mb{display:inline}}
 /* lista de benefícios e 4 passos em cartões */
 .bensec{padding:30px 0}.bens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}.bens li{display:flex;align-items:center;gap:14px;font:600 19px/1.3 var(--fb);color:#fff}.bens svg,.p4c svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.bens svg{width:40px;height:40px;color:var(--volt)}.bensub{margin:16px 0 0;font:600 13px var(--fb);color:var(--sol)}.p4c li:before{content:none}.p4c li{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic ic" "n t";align-items:center;gap:10px 12px;background:#0c2014;border:1px solid rgba(180,241,110,.22);border-radius:18px;padding:18px 16px;color:#fff}.p4c .pic{grid-area:ic;justify-self:center;color:var(--sol);filter:drop-shadow(0 0 8px rgba(180,241,110,.55))}.p4c svg{width:52px;height:52px}.p4c .pn{grid-area:n;font:800 46px/1 var(--fb);color:var(--sol)}.p4c .pt{grid-area:t;font-size:15px;line-height:1.3}@media(max-width:760px){.bensec{padding:20px 0}.bens{grid-template-columns:1fr;gap:12px}.bens li{font-size:16.5px;gap:12px}.bens svg{width:30px;height:30px}.pass4.p4c{grid-template-columns:1fr;gap:8px}.p4c li{grid-template-columns:40px 34px 1fr;grid-template-areas:"ic n t";padding:12px 14px;gap:0 10px}.p4c svg{width:34px;height:34px}.p4c .pn{font-size:34px}.p4c .pt{font-size:15px}}
 #simulador h2{margin-top:0}
@@ -652,8 +659,9 @@ header{backdrop-filter:none;background:var(--deep)}
 </a>
 <nav class="tabs" aria-label="Escolha o site">
 <a href="/" data-tab="economize"><span class="dk">Quero e</span><span class="mb">E</span>conomizar</a>
-<a href="/seja-licenciado/" data-tab="seja-licenciado">Seja parceiro</a>
+<a href="/seja-licenciado/" data-tab="seja-licenciado"><span class="dk">Seja p</span><span class="mb">P</span>arceiro</a>
 <a href="/quem-somos/" data-tab="quem-somos"><span class="dk">Quem é a </span>iGreen</a>
+<a class="tev" href="/eletroposto/" data-tab="eletroposto">Eletroposto</a>
 </nav>
 <a class="btn g hbtn wa" href="#">Falar no WhatsApp</a>
 </div>
@@ -784,6 +792,13 @@ header{backdrop-filter:none;background:var(--deep)}
 <div class="vgrid one-v"><a class="vcard yt" href="https://www.youtube.com/watch?v=fQTie2mMtFA" target="_blank" rel="noopener" data-yt="fQTie2mMtFA"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="45%" height="45%"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><b>Na TV: reportagem da Band sobre a iGreen</b><small>Como economizar na conta de luz com energia solar, sem investir.</small></a></div>
 <div class="assin"><img class="cfme" src="/media/rodrigo_360.webp" width="360" height="360" loading="lazy" alt="Rodrigo Brito"><p><b>Rodrigo Brito</b><span>Licenciado Autorizado iGreen Energy (ID nº 203309) · atendo em todo o Brasil</span></p><a class="btn sec" data-cli href="#">Falar com o Rodrigo</a></div>
 </div>
+</div></section>
+
+<section class="evband" id="eletroposto-chamada" aria-label="Eletroposto para empresas"><div class="wrap">
+<div><h2>Tem um negócio com estacionamento? <span class="v">Coloque um eletroposto.</span></h2>
+<p>Recarga de carro elétrico com a iGreen Mob, para empresa com CNPJ. Veja os modelos, o preço e como cada recarga é dividida.</p>
+<a class="btn sec" href="/eletroposto/">Conhecer o eletroposto</a></div>
+<div class="evimg" aria-hidden="true"><img src="/media/mob_eq_7.webp" alt="" loading="lazy" decoding="async"><img src="/media/mob_eq_fast.webp" alt="" loading="lazy" decoding="async"><img src="/media/mob_eq_ultra.webp" alt="" loading="lazy" decoding="async"></div>
 </div></section>
 
 <section id="duvidas"><div class="wrap narrow">
