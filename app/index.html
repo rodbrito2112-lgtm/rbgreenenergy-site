@@ -204,6 +204,13 @@ button,.btn{font-weight:700}
 .msgs .row{font-weight:600}
 .poster.off span{background:rgba(15,22,18,.92)}
 .poster{margin-top:14px}.poster img{opacity:1}
+nav button{font-size:10.5px}nav button[aria-current] svg{width:44px;padding:3px 10px}
+.warn{display:block;width:100%;text-align:left;justify-content:flex-start;background:var(--red-bg);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:14px;margin-top:14px;line-height:1.35;font-weight:500}
+.warn:hover{background:var(--red-bg)}.warn b{display:block}
+.pick{max-height:38vh;overflow:auto;margin:8px 0}.pick label{display:flex;gap:12px;align-items:center;margin:0;padding:10px 12px;font-weight:500}
+.pick label+label{border-top:1px solid var(--line)}.pick small{display:block;color:var(--mut);font-weight:400}
+.pick label[hidden]{display:none}
+.num{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.num input{padding:8px}
 </style>
 </head>
 <body>
@@ -216,7 +223,7 @@ button,.btn{font-weight:700}
 "use strict";
 const sb=window.supabase.createClient("https://yewzvbsgvfywnaoncsdm.supabase.co","sb_publishable_zLzFtEy75l_bHeg56Feewg_5SdM_kbM");
 const STAGES=["Novo","Conversando","Simulou","Cadastrou","Ativado","Parado"];
-let openP="",kind="Cliente",user=null,db=null,tab="inicio",page="",filter="Todos",query="",fq="",cat="Todas",logged=false;
+let me={role:"licenciado"},owner=null,openP="",kind="Cliente",user=null,db=null,tab="inicio",page="",filter="Todos",query="",fq="",cat="Todas",logged=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
@@ -224,7 +231,8 @@ const addDays=n=>{const d=new Date(today()+"T12:00:00");d.setDate(d.getDate()+n)
 const br=d=>d.split("-").reverse().slice(0,2).join("/");
 const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const I={produtos:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+const I={novos:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>',
+produtos:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
 inicio:'<path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/>',
 hoje:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',
 doc:'<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h7M9 17h7"/>',
@@ -235,9 +243,15 @@ duvidas:'<path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-6.500A8 8 0 1 1 21 12
 mais:'<path d="M4 6h16M4 12h16M4 18h16"/>',
 wa:'<path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-6.500A8 8 0 1 1 21 12z"/><path d="M8.500 12h.01M12 12h.01M15.500 12h.01"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',go:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
-const TABS=[["inicio","Início"],["hoje","Agenda"],["contatos","Contatos"],["produtos","Produtos"],["mais","Mais"]];
+const TABS=[["inicio","Início"],["hoje","Agenda"],["contatos","Contatos"],["produtos","Produtos"],["novos","Licenciados"],["mais","Mais"]];
 function firstName(n){return n.replace(/^Exemplo /,"").split(" ")[0]}
-function sign(){return user.name+" · Licenciado Autorizado iGreen Energy (ID nº "+user.idn+")"}
+const seller=()=>me.role==="vendedor";
+const role_line=()=>seller()?"indicador autônomo (não licenciado) · equipe de "+(owner?owner.name:"")+", Licenciado Autorizado iGreen Energy (ID nº "+(owner?owner.idn:"")+")":"Licenciado Autorizado iGreen Energy (ID nº "+user.idn+")";
+function sign(){return user.name+" · "+role_line()}
+const links=()=>(seller()?owner&&owner.links:user&&user.links)||{};
+const licLink=()=>links().lic||"";
+const ready=()=>!!(user&&user.name&&(seller()?owner&&owner.idn:user.idn)&&links().sim);
+function goSetup(){sheet.close();tab="mais";page="cadastro";render();scrollTo(0,0);say(seller()?"O dono do time ainda não cadastrou os links.":"Cadastre o seu nome, ID e link antes de enviar.")}
 function message(c){const t=text(c);return t.includes(sign())?t:t+"\n\n"+sign()}
 function text(c){
 const n=firstName(c.name),me=sign();
@@ -279,17 +293,17 @@ const FAQ=[
 const PRIV=`<p style="margin-bottom:10px"><b>Quem responde:</b> Rodrigo Brito, Licenciado Autorizado iGreen Energy (ID nº 203309). rodrigo.brito@rbgreenenergy.com.br</p>
 <p style="margin-bottom:10px"><b>O que guarda:</b> seu e-mail, nome, ID e progresso. Dos contatos: nome, telefone, tipo, etapa, data e anotação.</p>
 <p style="margin-bottom:10px"><b>Para quê:</b> só para o seu atendimento. Não vendemos os dados nem disparamos mensagens.</p>
-<p style="margin-bottom:10px"><b>Onde fica:</b> no Supabase (empresa estrangeira), em servidor em São Paulo. Cada login vê só os próprios contatos. O Rodrigo tem acesso técnico.</p>
+<p style="margin-bottom:10px"><b>Onde fica:</b> no Supabase (empresa estrangeira), em servidor em São Paulo. Cada login vê só os próprios contatos. O Rodrigo tem acesso técnico e vê quantos você marcou como ativados. Ao trazer a agenda, só é salvo quem você marcar.</p>
 <p style="margin-bottom:10px"><b>Sua parte:</b> anote só quem aceitou conversar, e avise que vai anotar. Nada de CPF, conta de luz, senha ou documento. Pediu para sair, apague. Não repasse a cópia baixada. Em aparelho dos outros, toque em Sair.</p>
 <p style="margin-bottom:10px"><b>Por quanto tempo:</b> até você apagar ou sair do time. Na saída, apagamos tudo em até 15 dias.</p>
 <p style="margin-bottom:10px"><b>Direitos:</b> você ou seu contato pode ver, corrigir, apagar ou saber com quem o dado foi compartilhado. É só pedir no e-mail acima.</p>`;
 
 const LABEL={Cliente:{Novo:"Novo",Conversando:"Conversando",Simulou:"Simulou",Cadastrou:"Cadastrou",Ativado:"Ativado",Parado:"Parado"},Licenciado:{Novo:"Novo",Conversando:"Conversando",Simulou:"Apresentei",Cadastrou:"Entrou",Ativado:"Ativo",Parado:"Parado"}};
 const lab=c=>LABEL[c.type][c.stage];
-const link=()=>"https://green.igreenenergy.com.br/?id="+encodeURIComponent(user.idn);
+const link=()=>links().sim||"";
 const wa=(c,t)=>{let p=(c.phone||"").replace(/\D/g,"");if(p&&p.length<=11)p="55"+p;return"https://wa.me/"+p+"?text="+encodeURIComponent(t)};
 function models(c){const n=firstName(c.name),sig=t=>t+"\n\n"+sign(),m=[["Do momento",message(c)]];
-if(c.type==="Cliente")m.push(["Link de simulação",sig("Oi, "+n+"! Segue o meu link para você simular o desconto: "+link())],["Pedir indicação",sig("Oi, "+n+"! Conhece alguém que também quer desconto na conta de luz? Se puder, avisa a pessoa e me passa o contato.")]);
+if(c.type==="Cliente")m.push(...(link()?[["Link de simulação",sig("Oi, "+n+"! Segue o meu link para você simular o desconto: "+link())]]:[]),["Pedir indicação",sig("Oi, "+n+"! Conhece alguém que também quer desconto na conta de luz? Se puder, avisa a pessoa e me passa o contato.")]);
 m.push(["Lembrete",sig("Oi, "+n+"! Conseguiu ver o que te mandei? Se não fizer sentido, é só me dizer.")]);return m}
 async function touch(c,text,patch={}){const log=[{d:today(),x:text},...(c.log||[])].slice(0,60);await run(sb.from("contacts").update({log,...patch}).eq("id",c.id));Object.assign(c,{log},patch)}
 function score(){const week=addDays(-6),month=today().slice(0,7),cs=db.contacts;
@@ -297,9 +311,12 @@ return{talk:cs.filter(c=>(c.log||[]).some(l=>l.d>=week&&/^(Mensagem|Falei)/.test
 con:cs.filter(c=>c.type==="Cliente"&&(c.log||[]).some(l=>l.d.startsWith(month)&&l.x==="Etapa: Cadastrou")).length}}
 function say(t){$("#toast").textContent=t;clearTimeout(say.h);say.h=setTimeout(()=>$("#toast").textContent="",3500)}
 async function run(q){const{data,error}=await q;if(error){say("Não deu para salvar. Confira a internet e tente de novo.");throw error}return data}
-async function load(){const p=await run(sb.from("profiles").select("name,idn,days").maybeSingle());
+async function load(){const p=await run(sb.from("profiles").select("name,idn,days,links").maybeSingle());
+const{data:{session}}=await sb.auth.getSession();
+me=await run(sb.from("members").select("*").eq("user_id",session.user.id).maybeSingle())||{role:"licenciado",admin:false,pay_client:20,pay_lic:200,ok_clients:0,ok_lics:0,paid:0};
+owner=me.role==="vendedor"?(await run(sb.rpc("owner_profile"))||[])[0]||null:null;
 db={contacts:await run(sb.from("contacts").select("id,name,phone,type,stage,next,hora,note,log").order("id")),days:(p&&p.days)||{}};
-user=p&&p.name?{name:p.name,idn:p.idn}:null}
+user=p&&p.name?{name:p.name,idn:p.idn||"",links:p.links||{}}:null}
 const find=id=>db.contacts.find(c=>c.id===+id);
 const active=c=>c.stage!=="Ativado"&&c.stage!=="Parado";
 const due=()=>db.contacts.filter(c=>active(c)&&c.next&&c.next<=today()).sort((a,b)=>(a.next+(a.hora||"99")).localeCompare(b.next+(b.hora||"99")));
@@ -337,49 +354,71 @@ const wrap=(t,y,size,color,lh)=>{g.fillStyle=color;g.font="800 "+size+"px Archiv
 let y=wrap(p[1].toUpperCase(),800,38,"#B4F16E",46);y=wrap(GUIA[id][1],y+100,80,"#FFFFFF",88);
 wrap("Me chama que eu te explico.",y+90,40,"#A9C9B8",48);
 g.fillStyle="#22342A";g.fillRect(80,1214,920,2);g.fillStyle="#EEF7F1";g.font="700 30px Archivo, system-ui, sans-serif";g.fillText(user.name,80,1262);
-g.fillStyle="#A9C9B8";g.font="500 26px Archivo, system-ui, sans-serif";g.fillText("Licenciado Autorizado iGreen Energy (ID nº "+user.idn+")",80,1302);
+g.fillStyle="#A9C9B8";g.font="500 26px Archivo, system-ui, sans-serif";if(seller())g.font="500 22px Archivo, system-ui, sans-serif";g.fillText(role_line(),80,1302);
 el.src=c.toDataURL("image/png");el.file=await new Promise(r=>c.toBlob(r,"image/png"))}
 async function shareCard(id){const el=$(".card");if(!el||!el.file)return;const f=new File([el.file],"rbgreen-"+id+".png",{type:"image/png"});
 if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
 const u=URL.createObjectURL(f),l=document.createElement("a");l.href=u;l.download=f.name;l.click();URL.revokeObjectURL(u)}
+const LQ=["Você está buscando uma renda extra ou um negócio próprio?","Quantas horas por semana você consegue dedicar?","Você conhece gente e comércios que pagam conta de luz todo mês?","Posso te mostrar como funciona, quanto custa a licença e como se ganha?"];
+const LPRICE="R$ 1.997 à vista ou 12x de R$ 197,41, por ano (renovação a confirmar na iGreen)";
+const LOBJ=[["É pirâmide?","A renda recorrente vem só da energia vendida por você e pela sua equipe. Há bônus por licença nova. Sem cliente ativo, não há comissão recorrente. Nada é garantido."],["Quanto custa?",LPRICE+" (Academy, 17/12/2026)."],["Não sei vender","Você começa com quem já conhece, e o app mostra o passo de cada dia."]];
+function earn(){const mc=db.contacts.filter(c=>c.stage==="Ativado"),c=mc.filter(x=>x.type==="Cliente").length,l=mc.length-c,ok=me.ok_clients*me.pay_client+me.ok_lics*me.pay_lic;
+return`<div class="score" style="margin-top:0"><div><b>${money(Math.max(0,ok-me.paid))}</b>confirmado a receber</div><div><b>${money(Math.max(0,c-me.ok_clients)*me.pay_client+Math.max(0,l-me.ok_lics)*me.pay_lic)}</b>em análise</div></div>`}
+const msgRow=(t,text)=>`<a class="row" target="_blank" rel="noopener" href="${zap(text)}"><span>${t}</span>${ic(I.wa)}</a>`;
 const V={
+novos(){const a=db.contacts.filter(c=>c.type==="Licenciado"),l=licLink();
+return head("Novos licenciados","Quem entra no seu time")+`<div class="body">
+<button class="full" data-newlic>${ic(I.plus)}Novo candidato</button>
+<h2>Seus candidatos</h2>${list(a,'<div class="empty"><b>Nenhum candidato ainda</b><p class="mut">Anote quem aceitou conversar sobre o negócio.</p></div>')}
+<h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 14px"><ol class="qs">${LQ.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
+<h2>Se travar</h2>${LOBJ.map(o=>`<div class="how"><b>${o[0]}</b>${o[1]}</div>`).join("")}
+<h2>Mensagens</h2><div class="list msgs">${msgRow("Primeiro contato","Oi! Aqui é "+sign()+". Estou montando meu time para levar desconto na conta de luz. A licença é paga e o ganho depende das vendas. Quer ver como funciona? Se não quiser receber, responda SAIR.")}
+${l?msgRow("Enviar o link da licença","Segue o link para ver a licença e se cadastrar: "+l+"\n\nLicença anual: "+LPRICE+". Para sacar: CNPJ e 5 conexões. Comissão cheia e de rede exigem PRO no mês anterior.\n\n"+sign()):`<button class="row" data-page="cadastro"><span>Enviar o link da licença<small>Cadastre o seu link primeiro</small></span>${ic(I.go)}</button>`}
+${msgRow("Retorno","Oi! Ficou alguma dúvida sobre o que te mostrei? Se não for o momento, tudo bem.")}</div>
+${seller()?`<p class="mut" style="margin-top:14px">Você ganha ${money(me.pay_lic)} por novo licenciado, depois de confirmado.</p>`:""}</div>`},
 inicio(){const due_=due(),n=due_.length,done=DAYS.filter((_,i)=>db.days[i]).length,i=DAYS.findIndex((_,k)=>!db.days[k]),sc=score(),
 arrow=ic(I.go),line=(attr,t,sub)=>`<button class="row" ${attr}><span>${t}<small>${sub}</small></span>${arrow}</button>`;
 return head("Hoje",esc(user.name))+`<div class="body">
 <div class="hi"><div>${n?`<b>${n}</b><span>${n===1?"pessoa":"pessoas"} para chamar</span>`:`<strong>Ninguém atrasado. Chame uma pessoa nova</strong>`}</div></div>
+${ready()?"":`<button class="warn" data-page="cadastro"><span><b>${seller()?"Envios travados":"Complete o seu cadastro"}</b>${seller()?"O dono do time ainda não cadastrou os links.":"Sem o seu nome, ID e link, nada é enviado. É assim que o cliente fica no seu nome."}</span></button>`}
 <div class="go"><button data-new>${ic(I.plus)}Novo contato</button><button class="ghost" data-link>${ic(I.send)}Meu link</button></div>
 ${n?`<h2>Chame agora</h2>${list(due_.slice(0,3))}`:""}
 <h2>Produtos</h2><div class="rail">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="/media/con_${p[0]}.webp" alt=""><b>${p[1].replace("Conexão ","")}</b></button>`).join("")}</div>
-<h2>Seu ritmo</h2><div class="score" style="margin-top:0"><div><b>${sc.talk}</b>${sc.talk===1?"conversa":"conversas"} em 7 dias</div><div><b>${sc.con} de 5</b>cadastros no mês, para o PRO</div></div>
-${i>=0?`<button class="next" data-page="dias"><span><b>Dia ${i+1} de 10</b>${DAYS[i]}<div class="bar"><i style="width:${done*10}%"></i></div></span>${arrow}</button>`:""}
-<h2>Apoio</h2><div class="list">${line('data-tab="duvidas"',"Dúvidas","Respostas prontas para copiar")}<a class="row" target="_blank" href="guia.pdf"><span>Guia de conversão<small>PDF com as perguntas</small></span>${arrow}</a>${line('data-page="calc"',"Calculadora de meta","Quanto a carteira pode render")}${line('data-page="materiais"',"Materiais oficiais","Onde baixar e como usar")}</div></div>`},
+${seller()?`<h2>Seus ganhos</h2>${earn()}<button class="ghost wide" style="margin-top:8px" data-page="ganhos">Ver detalhes</button>`:`<h2>Seu ritmo</h2><div class="score" style="margin-top:0"><div><b>${sc.talk}</b>${sc.talk===1?"conversa":"conversas"} em 7 dias</div><div><b>${sc.con} de 5</b>cadastros no mês, para o PRO</div></div>
+${i>=0?`<button class="next" data-page="dias"><span><b>Dia ${i+1} de 10</b>${DAYS[i]}<div class="bar"><i style="width:${done*10}%"></i></div></span>${arrow}</button>`:""}`}
+<h2>Apoio</h2><div class="list">${line('data-tab="duvidas"',"Dúvidas","Respostas prontas para copiar")}<a class="row" target="_blank" href="guia.pdf"><span>Guia de conversão<small>PDF com as perguntas</small></span>${arrow}</a>${seller()?"":line('data-page="calc"',"Calculadora de meta","Quanto a carteira pode render")}${line('data-page="materiais"',"Materiais oficiais","Onde baixar e como usar")}</div></div>`},
 produtos(){const img=p=>"/media/con_"+p[0]+".webp",seen=p=>db.days["p_"+p[0]],p=PRODUTOS.find(x=>x[0]===openP);
 if(p){const g=GUIA[p[0]],q=PERG[p[0]],v=videoId(p);return head(p[1],p[2],true)+`<div class="body">${v?`<div class="video"><button class="poster" data-play="${v}"><img src="${img(p)}" alt=""><span>Assistir</span></button></div>`:`<div class="poster off"><img src="${img(p)}" alt=""><span>Vídeo em gravação</span></div>`}
 <div class="how"><b>O que é</b>${p[3]}</div><div class="how"><b>Para quem é</b>${g[0]}</div>
-<h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 14px"><ol class="qs">${q.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
-<div class="how"><b>Se travar</b>${g[3]}</div><div class="how"><b>Quando disser sim</b>${g[2]}</div>
+${seller()?'<p class="warn" style="display:block"><b>Não receba conta nem documento</b>Mande o link para o próprio cliente fazer o cadastro.</p>':""}<h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 14px"><ol class="qs">${q.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
+<div class="how"><b>Se travar</b>${g[3]}</div><div class="how"><b>Quando disser sim</b>${seller()?"Mande o link para o próprio cliente fazer o cadastro e anote a etapa aqui. Avise: o primeiro desconto chega entre 90 e 180 dias.":g[2]}</div>
 <h2>Material para prospectar</h2><p class="mut" style="margin-bottom:10px">Mande para quem você conhece ou pediu contato. Retorno: no máximo 3, a cada 2 a 4 dias.</p><img class="card" alt="Card para divulgar ${p[1]} com o seu nome e ID" data-card="${p[0]}"><button class="full" data-share="${p[0]}">${ic(I.send)}Compartilhar imagem</button>
-<div class="list msgs" style="margin-top:8px"><a class="row" target="_blank" rel="noopener" href="${zap("Oi! Aqui é "+user.name+", Licenciado Autorizado iGreen Energy (ID nº "+user.idn+"). "+q[0])}"><span>Mensagem de primeiro contato</span>${ic(I.wa)}</a>
+<div class="list msgs" style="margin-top:8px"><a class="row" target="_blank" rel="noopener" href="${zap("Oi! Aqui é "+sign()+". "+q[0])}"><span>Mensagem de primeiro contato</span>${ic(I.wa)}</a>
 <a class="row" target="_blank" rel="noopener" href="${zap(prodMsg(p))}"><span>Mensagem com a explicação</span>${ic(I.wa)}</a>
 <a class="row" target="_blank" rel="noopener" href="${zap("Oi! Conseguiu ver minha mensagem? Se quiser, te explico em poucas linhas. Se não for o momento, tudo bem.")}"><span>Mensagem de retorno</span>${ic(I.wa)}</a></div>
-${p[5]?`<p class="mut" style="margin-top:14px">Sua comissão: ${p[5]} (Academy, 17/12/2026. Só você vê isto.)</p>`:""}
+${seller()?(p[0]==="green"?`<p class="mut" style="margin-top:14px">Você ganha ${money(me.pay_client)} por cliente ativado, depois de confirmado.</p>`:""):p[5]?`<p class="mut" style="margin-top:14px">Sua comissão: ${p[5]} (Academy, 17/12/2026. Só você vê isto.)</p>`:""}
 <label style="display:flex;gap:10px;align-items:center;margin:14px 0"><input type="checkbox" data-day="p_${p[0]}" ${seen(p)?"checked":""}>Já estudei este</label></div>`}
 return head("Produtos","Toque para aprender e mandar")+`<div class="body"><div class="grid">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="${img(p)}" alt="">${seen(p)?"<i>Estudado</i>":""}<b>${p[1]}</b><small>${p[2]}</small></button>`).join("")}</div>
-<h2>Treinamento rápido</h2><div class="box"><ol style="margin-left:18px;font-size:14px">${FLUXO.map(t=>`<li>${t}</li>`).join("")}</ol><p class="mut" style="margin:8px 0">${PRODUTOS.filter(seen).length} de ${PRODUTOS.length} produtos estudados</p><a class="btn ghost wide" target="_blank" href="guia.pdf">Abrir o guia em PDF</a></div>
-<h2>Como converter pelo app da iGreen</h2><details class="prod" open><summary>Do interesse ao cadastro<small>Vídeo passo a passo em gravação</small></summary><div><ol><li>Mande o seu link de simulação.</li><li>Cadastre pelo app iGreen Connect: Auto Conexão (o cliente preenche) ou Conexão (você preenche e ele valida no WhatsApp).</li><li>Acompanhe o cadastro no Connect e anote a etapa aqui.</li><li>Avise: o primeiro desconto chega entre 90 e 180 dias.</li></ol><button class="btn" data-link>Enviar ou copiar meu link</button></div></details></div>`},
+<h2>Treinamento rápido</h2><div class="box"><ol style="margin-left:18px;font-size:14px">${FLUXO.filter(t=>!seller()||!t.includes("Academy")).map(t=>`<li>${t}</li>`).join("")}</ol><p class="mut" style="margin:8px 0">${PRODUTOS.filter(seen).length} de ${PRODUTOS.length} produtos estudados</p><a class="btn ghost wide" target="_blank" href="guia.pdf">Abrir o guia em PDF</a></div>
+<h2>Como converter pelo app da iGreen</h2><details class="prod" open><summary>Do interesse ao cadastro<small>Vídeo passo a passo em gravação</small></summary><div><ol><li>Mande o seu link de simulação.</li>${seller()?"<li>O próprio cliente faz o cadastro pelo link.</li><li>Anote a etapa aqui.</li>":"<li>Cadastre pelo app iGreen Connect: Auto Conexão (o cliente preenche) ou Conexão (você preenche e ele valida no WhatsApp).</li><li>Acompanhe o cadastro no Connect e anote a etapa aqui.</li>"}<li>Avise: o primeiro desconto chega entre 90 e 180 dias.</li></ol><button class="btn" data-link>Enviar ou copiar meu link</button></div></details></div>`},
 hoje(){const d=due(),later=db.contacts.filter(c=>active(c)&&(!c.next||c.next>today()));
 return head(d.length?`${d.length} ${d.length>1?"pessoas":"pessoa"} para chamar hoje`:"Tudo em dia",`${db.contacts.length} contato${db.contacts.length===1?"":"s"} na sua lista`)+`<div class="body">
 <h2>Para hoje</h2>${list(d,db.contacts.length?'<div class="empty"><b>Ninguém pendente</b><p class="mut">Chame mais alguém ou anote um contato novo.</p><button data-new>Adicionar contato</button></div>':'<div class="empty"><b>Comece a sua lista</b><p class="mut">Anote a primeira pessoa que aceitou conversar. O app te lembra de voltar nela.</p><button data-new>Adicionar primeiro contato</button></div>')}
 ${[...new Set(later.map(c=>c.next||""))].sort((a,b)=>(a||"9").localeCompare(b||"9")).slice(0,6).map(day=>`<h2>${!day?"Sem data":day===addDays(1)?"Amanhã":br(day)}</h2>${list(later.filter(c=>(c.next||"")===day).sort((a,b)=>(a.hora||"99").localeCompare(b.hora||"99")))}`).join("")}</div>`},
 contatos(){return head("Contatos",db.contacts.length?`${db.contacts.length} na lista`:"")+`<div class="body"><input ${db.contacts.length?"":"hidden"} class="search" id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar contato" value="${esc(query)}">
 <div class="kind" role="group" aria-label="Tipo">${[["Cliente","Clientes"],["Licenciado","Licenciados"]].map(k=>`<button data-kind="${k[0]}" aria-pressed="${k[0]===kind}">${k[1]} ${db.contacts.filter(x=>x.type===k[0]).length}</button>`).join("")}</div>
-<div class="chips" role="group" aria-label="Etapa" ${db.contacts.length?"":"hidden"}>${["Todos",...STAGES].map(s=>`<button data-filter="${s}" aria-pressed="${s===filter}">${s==="Todos"?s:LABEL[kind][s]} ${db.contacts.filter(x=>x.type===kind&&(s==="Todos"||x.stage===s)).length}</button>`).join("")}</div><div id="found"></div></div>`},
+<div class="chips" role="group" aria-label="Etapa" ${db.contacts.length?"":"hidden"}>${["Todos",...STAGES].map(s=>`<button data-filter="${s}" aria-pressed="${s===filter}">${s==="Todos"?s:LABEL[kind][s]} ${db.contacts.filter(x=>x.type===kind&&(s==="Todos"||x.stage===s)).length}</button>`).join("")}</div><div id="found"></div><button class="ghost full" data-imp>Trazer contatos do celular ou de uma lista</button></div>`},
 duvidas(){return head("Dúvidas","Toque, copie e mande a resposta.")+`<div class="body"><input class="search" id="fq" type="search" placeholder="Buscar: golpe, placa, saque..." aria-label="Buscar dúvida" value="${esc(fq)}">
 <div class="chips" role="group" aria-label="Assunto">${["Todas",...new Set(FAQ.map(f=>f[0]))].map(s=>`<button data-cat="${s}" aria-pressed="${s===cat}">${s}</button>`).join("")}</div><div id="faq"></div></div>`},
-mais(){if(page)return P[page]();return head("Mais",esc(user.name)+" · ID "+esc(user.idn))+`<div class="body"><h2>Meu link de simulação</h2><div class="list"><button class="row" data-link><span>Enviar ou copiar meu link<small>green.igreenenergy.com.br/?id=${esc(user.idn)}</small></span>${ic(I.go)}</button></div><h2>Crescer</h2><div class="list"><button class="row" data-tab="duvidas"><span>Dúvidas<small>Respostas prontas para copiar</small></span>${ic(I.go)}</button>${row("dias","Meus 10 dias",DAYS.filter((_,i)=>db.days[i]).length+" de 10 feitos")}${row("calc","Calculadora de meta","Quanto a carteira pode render")}${row("materiais","Materiais oficiais","Onde baixar e como usar")}</div>
+mais(){if(page)return P[page]();return head("Mais",esc(user.name)+(seller()?" · Força de vendas":" · ID "+esc(user.idn)))+`<div class="body"><h2>Configuração</h2><div class="list">${row("cadastro","Meu cadastro",ready()?"Nome, código e links":"Falta completar")}<button class="row" data-imp><span>Trazer contatos<small>Agenda, arquivo ou lista</small></span>${ic(I.go)}</button>${me.admin?row("time","Meu time de vendas","Perfis, valores e pagamentos"):""}${seller()?row("ganhos","Meus ganhos","Confirmado e em análise"):""}</div><h2>Meu link de simulação</h2><div class="list"><button class="row" data-link><span>Enviar ou copiar meu link<small>${link()?esc(link()):"Cadastre o seu link"}</small></span>${ic(I.go)}</button></div><h2>Crescer</h2><div class="list"><button class="row" data-tab="duvidas"><span>Dúvidas<small>Respostas prontas para copiar</small></span>${ic(I.go)}</button>${seller()?"":row("dias","Meus 10 dias",DAYS.filter((_,i)=>db.days[i]).length+" de 10 feitos")}${(seller()?"":row("calc","Calculadora de meta","Quanto a carteira pode render"))}${row("materiais","Materiais oficiais","Onde baixar e como usar")}</div>
 <h2>Conta</h2><div class="list">${row("senha","Trocar senha","")}${row("priv","Privacidade e uso dos dados","")}<button class="row" data-export><span>Baixar cópia dos contatos</span></button><button class="row danger" data-out><span>Sair</span></button></div></div>`}};
 const row=(p,t,s)=>`<button class="row" data-page="${p}"><span>${t}${s?`<small>${s}</small>`:""}</span>${ic(I.go)}</button>`;
 const P={
+cadastro(){const l=user.links||{};
+if(seller())return head("Meu cadastro","Você vende para o time",1)+`<div class="body"><h2>Seus dados</h2><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" value="${esc(user.name)}"></label><button class="wide">Salvar</button></form><h2>Como os seus envios saem</h2><div class="box"><p>${esc(sign())}</p><p class="mut" style="margin-top:8px">Os links são os do dono do time. Os cadastros entram no código dele, e você recebe por produção.</p></div></div>`;
+return head("Meu cadastro","Tudo o que você envia sai no seu nome",1)+`<div class="body" style="padding-top:16px"><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" value="${esc(user.name)}"></label><label>ID de licenciado<input name="idn" required inputmode="numeric" maxlength="12" value="${esc(user.idn)}"></label><label>Link de simulação (clientes)<input name="sim" type="url" maxlength="300" placeholder="https://green.igreenenergy.com.br/?id=SEU_ID" value="${esc(l.sim||"")}"></label><label>Link de indicação de licenciado<input name="lic" type="url" maxlength="300" placeholder="Cole o link do seu app iGreen" value="${esc(l.lic||"")}"></label><button class="wide">Salvar cadastro</button></form><p class="mut" style="margin-top:12px">Confira os links abrindo cada um. Com link errado, o cliente entra no código de outra pessoa.</p></div>`},
+ganhos(){return head("Seus ganhos","Conta quando a ativação aparece no app da iGreen e o dono confirma",1)+`<div class="body" style="padding-top:16px">${earn()}<h2>Como é calculado</h2><div class="box"><p>${money(me.pay_client)} por cliente ativado, uma vez.</p><p>${money(me.pay_lic)} por novo licenciado, uma vez.</p><p class="mut" style="margin-top:8px">Confirmados: ${me.ok_clients} clientes e ${me.ok_lics} licenciados. Já pago: ${money(me.paid)}. Não há pagamento recorrente. Uma ativação pode levar meses.</p></div></div>`},
+time(){return head("Meu time de vendas","Perfil, valores e o que cada um tem a receber",1)+`<div class="body" id="team" style="padding-top:16px"><p class="mut">Carregando...</p></div>`},
 dias(){const n=DAYS.filter((_,i)=>db.days[i]).length;return head("Meus 10 dias",`${n} de 10 feitos. Meta de referência: 5 clientes.`,1)+`<div class="body"><h2>Cadastre só quem se enquadra</h2><div class="list">${DAYS.map((t,i)=>`<label class="row" style="margin:0"><input type="checkbox" data-day="${i}" ${db.days[i]?"checked":""}><span>Dia ${i+1}<small>${t}</small></span></label>`).join("")}</div></div>`},
 calc(){return head("Calculadora de meta","Exemplo de conta, não é promessa nem garantia.",1)+`<div class="body"><h2>Sua carteira</h2><div class="box"><label>Casas (450 kWh cada)<input type="number" inputmode="numeric" min="0" id="casas" value="20"></label><label>Comércios (3.000 kWh cada)<input type="number" inputmode="numeric" min="0" id="com" value="3"></label><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="pro" checked>Sou PRO (5 conexões no mês)</label><div id="res"></div></div><p class="mut" style="margin-top:10px">Considera 10% de desconto, R$ 0,808 por kWh e clientes ativos e pagando. A comissão começa depois da ativação.</p></div>`},
 materiais(){return head("Materiais oficiais","Use o material oficial com seu nome e ID.",1)+`<div class="body"><h2>Onde baixar</h2><div class="list">${[["Academy","https://academy.igreenenergy.com.br","Material de Apoio, Pasta de Materiais de Marketing"],["YouTube oficial","https://www.youtube.com/@IgreenEnergy","Institucional e depoimentos"],["Instagram oficial","https://www.instagram.com/igreen.energy/","Artes e novidades"],["Apresentação do grupo (PDF)","https://www.igreenenergy.com.br/assets/docs/grupo-igreen-apresentacao.pdf","Para mandar a quem pedir"],["Site da iGreen","https://www.igreenenergy.com.br","Números e soluções"]].map(m=>`<a class="row" target="_blank" rel="noopener" href="${m[1]}"><span>${m[0]}<small>${m[2]}</small></span>${ic(I.go)}</a>`).join("")}</div><h2>Regra de uso</h2><p class="mut">Não crie arte própria com a marca, não cite distribuidora nem famoso e não mande spam.</p></div>`},
@@ -396,12 +435,42 @@ const got=L.filter(l=>n>=l[1]&&k>=l[2]).pop(),next=L.find(l=>!(n>=l[1]&&k>=l[2])
 const falta=next?[next[1]>n?(next[1]-n)+" clientes":"",next[2]>k?(next[2]-k).toLocaleString("pt-BR")+" kWh":""].filter(Boolean).join(" e "):"";
 $("#res").innerHTML=`<div class="money">${money(v)}</div><p class="mut">por mês · ${n} clientes · ${k.toLocaleString("pt-BR")} kWh</p><p style="margin-top:10px">Degrau pela carteira: <b>${got?got[0]:"antes de Sênior"}</b></p>${next?`<p class="mut">Para ${next[0]} faltam ${falta}.</p>`:'<p class="mut">De Diretor em diante é preciso ter equipe.</p>'}`}
 
+async function team(){const a=await run(sb.rpc("team_summary")),el=$("#team");if(!el)return;
+const n=(f,l,v)=>`<label>${l}<input type="number" min="0" inputmode="numeric" name="${f}" value="${v}"></label>`;
+el.innerHTML=(a||[]).map(m=>{const due=m.ok_clients*m.pay_client+m.ok_lics*m.pay_lic-m.paid;return`<details><summary>${esc(m.name||m.email)}<small style="display:block;font-weight:400" class="mut">${m.role==="vendedor"?"Força de vendas · a pagar "+money(Math.max(0,due)):"Licenciado"}</small></summary><div><p class="mut">${esc(m.email)}</p><form data-member="${m.user_id}"><label>Perfil<select name="role"><option value="licenciado">Licenciado (código próprio)</option><option value="vendedor" ${m.role==="vendedor"?"selected":""}>Força de vendas (vende para mim)</option></select></label><div class="two">${n("pay_client","R$ por cliente ativado",m.pay_client)}${n("pay_lic","R$ por licenciado",m.pay_lic)}</div><p class="mut" style="margin-bottom:8px">Ele marcou ${m.marked_clients} clientes e ${m.marked_lics} licenciados como ativos. Confira no app da iGreen antes de confirmar.</p><div class="num">${n("ok_clients","Clientes ok",m.ok_clients)}${n("ok_lics","Licenc. ok",m.ok_lics)}${n("paid","Já pago R$",m.paid)}</div><button class="wide">Salvar</button></form></div></details>`}).join("")||'<div class="empty"><b>Ninguém no time ainda</b><p class="mut">Crie o login da pessoa no Supabase.</p></div>'}
+
+const digits=p=>String(p||"").replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");
+let found_list=[];
+const qp=t=>{try{return decodeURIComponent(t.replace(/=\r?\n/g,"").replace(/=([0-9A-F]{2})/gi,"%$1"))}catch(_){return t}};
+function parseList(text){const out=[];
+if(/BEGIN:VCARD/i.test(text)){for(const c of text.replace(/=\r?\n/g,"").replace(/\r?\n[ \t]/g,"").split(/BEGIN:VCARD/i).slice(1)){const L=c.split(/\r?\n/),f=L.find(x=>/^FN[;:]/i.test(x)),t=L.find(x=>/^(item\d+\.)?TEL[;:]/i.test(x));if(!f&&!t)continue;
+let n=f?f.slice(f.indexOf(":")+1):"";if(f&&/QUOTED-PRINTABLE/i.test(f))n=qp(n);out.push({name:n.trim(),phone:t?t.slice(t.indexOf(":")+1).trim():""})}}
+else{const rows=text.split(/\r?\n/).filter(x=>x.trim()),cells=r=>(r.match(/("([^"]|"")*"|[^,;\t]*)([,;\t]|$)/g)||[]).map(x=>x.replace(/[,;\t]$/,"").replace(/^"|"$/g,"").replace(/""/g,'"').trim());
+const h=rows.length?cells(rows[0]).map(x=>x.toLowerCase()):[],pi=[/phone.*value/,/telefone|celular|whatsapp/,/^phone(?!.*label)|mobile/].reduce((i,re)=>i>=0?i:h.findIndex(x=>re.test(x)),-1),ni=h.findIndex(x=>/^(name|nome|display name|first name)$/.test(x)),li=h.findIndex(x=>/^(last name|sobrenome|family name)$/.test(x));
+if(pi>=0&&ni>=0)for(const r of rows.slice(1)){const c=cells(r);out.push({name:[c[ni],li>=0?c[li]:""].filter(Boolean).join(" "),phone:(c[pi]||"").split(":::")[0]})}
+else for(const r of rows){const m=r.match(/\+?\d[\d ().-]{6,}\d/);out.push({name:(m?r.replace(m[0],""):r).replace(/[,;:\t-]+\s*$/,"").replace(/^\s*[,;:\t-]+/,"").trim(),phone:m?m[0].trim():""})}}
+return out}
+function importSheet(){show(hd("Trazer contatos")+`<p class="mut" style="margin-bottom:12px">Só entra quem você marcar.</p>
+${navigator.contacts&&navigator.contacts.select?'<button class="full" data-book style="margin-bottom:10px">Escolher na agenda do celular</button>':""}
+<label>Arquivo de contatos (.vcf ou .csv)<input type="file" id="file" accept=".vcf,.csv,.txt,text/vcard,text/csv"></label>
+<label>Ou cole a lista, um por linha<textarea id="paste" placeholder="Maria Silva, 21 99999-0000" style="min-height:96px"></textarea></label><button class="ghost full" data-readpaste>Ler a lista</button>
+<details style="margin-top:14px"><summary>E os contatos do WhatsApp?</summary><div><p>O WhatsApp não deixa outro app ler a lista dele. Os contatos dele são os da agenda do celular.</p><p><b>No iPhone:</b> Contatos, Listas, segure em "Todos os contatos", Exportar. Depois escolha o arquivo aqui.</p><p><b>No Android:</b> use o botão da agenda, ou em Contatos, Corrigir e gerenciar, Exportar para arquivo.</p></div></details>`)}
+function preview(raw){const have=new Set(db.contacts.map(c=>digits(c.phone)).filter(Boolean)),seen=new Set();
+found_list=raw.map(x=>({name:String(x.name||x.phone||"").slice(0,80).trim(),phone:digits(x.phone).slice(0,20)})).filter(x=>{if(!x.name||(x.phone&&(have.has(x.phone)||seen.has(x.phone))))return false;seen.add(x.phone);return true}).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+if(!found_list.length){say("Nenhum contato novo encontrado.");return}
+show(hd("Marque quem entra")+`<p class="mut">${found_list.length} encontrados, sem os que já estão na sua lista.</p><input class="search" id="pq" type="search" placeholder="Buscar por nome" aria-label="Buscar" style="margin:10px 0 0">
+<div class="list pick">${found_list.map((x,i)=>`<label data-n="${esc(x.name.toLowerCase())}"><input type="checkbox" value="${i}"><span>${esc(x.name)}<small>${esc(x.phone||"sem número")}</small></span></label>`).join("")}</div>
+<label>Entram como<select id="ptype"><option value="Cliente">Cliente</option><option value="Licenciado">Candidato a licenciado</option></select></label><button class="full" data-import id="pgo" disabled>Marque pelo menos um</button>`)}
+async function doImport(){const pick=[...sheet.querySelectorAll(".pick input:checked")].map(i=>found_list[+i.value]),type=$("#ptype").value;
+const rows=pick.map(x=>({name:x.name,phone:x.phone,type,stage:"Novo",next:null,hora:"",note:""}));
+const made=await run(sb.from("contacts").insert(rows).select("id,name,phone,type,stage,next,hora,note,log"));db.contacts.push(...made);found_list=[];sheet.close();tab="contatos";kind=type;filter="Todos";page="";render();say(made.length+(made.length===1?" contato entrou.":" contatos entraram."))}
+
 function render(){const n=$("#nav");n.hidden=!(logged&&user);
 if(!logged){$("#app").innerHTML=`<div class="login"><div class="brand">RB Green Energy</div><h1>Quem você precisa chamar hoje</h1><p>Entre com o e-mail e a senha que o Rodrigo criou.</p><form id="login"><label>E-mail<input type="email" name="email" required autocomplete="username"></label><label>Senha<input type="password" name="password" required autocomplete="current-password"></label><button type="button" class="text" data-eye>Mostrar senha</button><button class="wide">Entrar</button><p class="err" id="err" role="alert"></p></form><button class="text" data-priv>Privacidade e uso dos dados</button></div>`;return}
-if(!user){$("#app").innerHTML=`<div class="login"><h1>Falta só assinar</h1><p>Seu nome e ID vão no fim de cada mensagem.</p><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" autocomplete="name"></label><label>ID de licenciado<input name="idn" required inputmode="numeric" maxlength="12"></label><button class="wide">Começar</button></form></div>`;return}
+if(!user){$("#app").innerHTML=`<div class="login"><h1>Falta só assinar</h1><p>${seller()?"O seu nome vai no fim de cada mensagem.":"Seu nome e ID vão no fim de cada mensagem."}</p><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" autocomplete="name"></label>${seller()?"":'<label>ID de licenciado<input name="idn" required inputmode="numeric" maxlength="12"></label>'}<button class="wide">Começar</button></form></div>`;return}
 n.innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${t[0]===tab?'aria-current="page"':""}>${ic(I[t[0]])}${t[1]}</button>`).join("");
 $("#app").innerHTML=V[tab]()+((tab==="hoje"||tab==="contatos")&&db.contacts.length?`<button class="fab" data-new>${ic(I.plus)}Novo</button>`:"");
-if(tab==="contatos")found();if(tab==="duvidas")faq();if(page==="calc")calc();const cd=$(".card");if(cd)card(cd.dataset.card,cd)}
+if(tab==="contatos")found();if(page==="time")team();if(tab==="duvidas")faq();if(page==="calc")calc();const cd=$(".card");if(cd)card(cd.dataset.card,cd)}
 
 const sheet=$("#sheet");
 const hd=t=>`<div class="hd"><h3>${t}</h3><button class="text" data-close aria-label="Fechar">${ic(I.x)}</button></div>`;
@@ -426,12 +495,23 @@ async function enter(){logged=true;await load();tab="inicio";page="";render()}
 document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),b=f.querySelector("button:not([type=button])");b.disabled=true;
 try{if(f.id==="login"){const{error}=await sb.auth.signInWithPassword({email:d.email.trim(),password:d.password});if(error){$("#err").textContent=error.code==="invalid_credentials"?"E-mail ou senha não conferem. Esqueceu? Peça uma nova ao Rodrigo.":"Não deu para entrar. Confira a internet e tente de novo.";return}await enter()}
 else if(f.id==="pass"){const{error}=await sb.auth.updateUser({password:d.password});f.reset();say(error?"Não deu para trocar. Saia, entre de novo e tente.":"Senha trocada.")}
-else if(f.id==="profile"){await run(sb.from("profiles").upsert({name:d.name.trim(),idn:d.idn.trim()}));await load();render()}
+else if(f.id==="profile"){const p={name:d.name.trim(),idn:(d.idn??user?.idn??"").trim()};if("sim"in d){for(const k of["sim","lic"]){d[k]=d[k].trim();if(d[k]&&!d[k].startsWith("https://")){say("O link precisa começar com https://");return}}p.links={sim:d.sim,lic:d.lic}}await run(sb.from("profiles").upsert(p));await load();render();if("sim"in d)say("Cadastro salvo.")}
+else if(f.dataset.member){const v={user_id:f.dataset.member,role:d.role};for(const k of["pay_client","pay_lic","ok_clients","ok_lics","paid"])v[k]=Math.max(0,Math.floor(+d[k]||0));await run(sb.from("members").upsert(v));say("Salvo.")}
 else if(f.id==="note"){const c=find(f.dataset.id);await touch(c,d.x.trim());openContact(c);render()}
 else{d.next=d.next||null;d.hora=d.hora||"";const id=+f.dataset.id;if(id){await run(sb.from("contacts").update(d).eq("id",id));Object.assign(find(id),d)}else db.contacts.push(await run(sb.from("contacts").insert(d).select("id,name,phone,type,stage,next,hora,note,log").single()));sheet.close();render();say("Contato salvo.")}}
 finally{b.disabled=false}});
+// trava: nada sai sem o cadastro de quem envia
+document.addEventListener("click",e=>{if(!user||ready())return;const t=e.target.closest('a[href^="https://wa.me/"],[data-link],[data-share],[data-copy]');if(!t||t.href?.startsWith("https://wa.me/5511920175920"))return;e.preventDefault();e.stopImmediatePropagation();goSetup()},true);
+document.addEventListener("change",async e=>{if(e.target.id==="file"&&e.target.files[0]){const f=e.target.files[0];if(f.size>5e6){say("Arquivo grande demais.");return}preview(parseList(await f.text()))}
+if(e.target.closest(".pick")){const n=sheet.querySelectorAll(".pick input:checked").length,b=$("#pgo");b.disabled=!n;b.textContent=n?"Trazer "+n+(n===1?" contato":" contatos"):"Marque pelo menos um"}});
+document.addEventListener("input",e=>{if(e.target.id==="pq"){const q=e.target.value.toLowerCase();sheet.querySelectorAll(".pick label").forEach(l=>l.hidden=!l.dataset.n.includes(q))}});
 document.addEventListener("click",async e=>{if(e.target===sheet){sheet.close();return}const b=e.target.closest("button");if(!b)return;const a=b.dataset;
-if(a.share){await shareCard(a.share)}
+if("import" in a){await doImport()}
+else if("imp" in a)importSheet();
+else if("book" in a){try{const p=await navigator.contacts.select(["name","tel"],{multiple:true});if(p.length)preview(p.map(x=>({name:x.name&&x.name[0],phone:x.tel&&x.tel[0]})))}catch(_){}}
+else if("readpaste" in a)preview(parseList($("#paste").value));
+else if("newlic" in a)newContact({type:"Licenciado"});
+else if(a.share){await shareCard(a.share)}
 else if(a.prod){openP=a.prod;tab="produtos";page="";render();scrollTo(0,0)}
 else if(a.tab){tab=a.tab;page="";openP="";render();scrollTo(0,0)}
 else if(a.page){tab="mais";page=a.page;render();scrollTo(0,0)}
