@@ -195,6 +195,15 @@ nav{background:#050806}nav button,nav button:hover{background:none;color:var(--m
 .qs p{flex:1;font-weight:600}.qs a{flex:none}
 .card{display:block;width:100%;border-radius:16px;border:1px solid var(--line)}
 .how{margin-top:8px}
+/* unslop: uma cor de ação por tela, raio pelo tamanho, um peso de botão */
+button,.btn{font-weight:700}
+.chips button[aria-pressed=true],.kind button[aria-pressed=true],.fab.quiet{background:var(--tint);color:var(--lime);border-color:var(--green)}
+.chips button{border-radius:10px}.kind{border-radius:12px}.kind button{border-radius:8px}
+.hi{min-height:150px}.hi b{font-size:44px}.hi strong{font-size:22px;line-height:1.15;font-weight:800;font-stretch:88%;text-wrap:balance}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.go button{padding:0 10px}
+.msgs .row{font-weight:600}
+.poster.off span{background:rgba(15,22,18,.92)}
+.poster{margin-top:14px}.poster img{opacity:1}
 </style>
 </head>
 <body>
@@ -334,31 +343,25 @@ async function shareCard(id){const el=$(".card");if(!el||!el.file)return;const f
 if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
 const u=URL.createObjectURL(f),l=document.createElement("a");l.href=u;l.download=f.name;l.click();URL.revokeObjectURL(u)}
 const V={
-inicio(){const due_=due(),n=due_.length,done=DAYS.filter((_,i)=>db.days[i]).length,i=DAYS.findIndex((_,k)=>!db.days[k]),sc=score();
-return head("Olá, "+esc(user.name.split(" ")[0]),n?"Comece por quem está na sua agenda":"Agenda em dia. Bora chamar gente nova")+`<div class="body">
-<div class="hi"><div><b>${n}</b><span>${n===1?"pessoa":"pessoas"} para chamar hoje</span></div></div>
-<h2>Produtos</h2><div class="rail">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="/media/con_${p[0]}.webp" alt=""><b>${p[1].replace("Conexão ","")}</b></button>`).join("")}</div>
-<h2>O que você quer fazer?</h2><div class="acts">
-<button class="main" data-new>${ic(I.plus)}Novo contato</button>
-<button data-tab="hoje">${ic(I.hoje)}Ver agenda${n?" ("+n+")":""}</button>
-<button data-link>${ic(I.send)}Enviar meu link</button>
-<button data-tab="duvidas">${ic(I.duvidas)}Responder dúvida</button>
-<a class="btn" target="_blank" href="guia.pdf">${ic(I.doc)}Guia de conversão</a>
-<button data-page="calc">${ic(I.calc)}Simular meta</button>
-<button data-page="materiais">${ic(I.doc)}Materiais oficiais</button></div>
+inicio(){const due_=due(),n=due_.length,done=DAYS.filter((_,i)=>db.days[i]).length,i=DAYS.findIndex((_,k)=>!db.days[k]),sc=score(),
+arrow=ic(I.go),line=(attr,t,sub)=>`<button class="row" ${attr}><span>${t}<small>${sub}</small></span>${arrow}</button>`;
+return head("Hoje",esc(user.name))+`<div class="body">
+<div class="hi"><div>${n?`<b>${n}</b><span>${n===1?"pessoa":"pessoas"} para chamar</span>`:`<strong>Ninguém atrasado. Chame uma pessoa nova</strong>`}</div></div>
+<div class="go"><button data-new>${ic(I.plus)}Novo contato</button><button class="ghost" data-link>${ic(I.send)}Meu link</button></div>
 ${n?`<h2>Chame agora</h2>${list(due_.slice(0,3))}`:""}
+<h2>Produtos</h2><div class="rail">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="/media/con_${p[0]}.webp" alt=""><b>${p[1].replace("Conexão ","")}</b></button>`).join("")}</div>
 <h2>Seu ritmo</h2><div class="score" style="margin-top:0"><div><b>${sc.talk}</b>${sc.talk===1?"conversa":"conversas"} em 7 dias</div><div><b>${sc.con} de 5</b>cadastros no mês, para o PRO</div></div>
-${i>=0?`<button class="next" data-page="dias"><span><b>Dia ${i+1} de 10</b>${DAYS[i]}<div class="bar"><i style="width:${done*10}%"></i></div></span>${ic(I.go)}</button>`:""}</div>`},
+${i>=0?`<button class="next" data-page="dias"><span><b>Dia ${i+1} de 10</b>${DAYS[i]}<div class="bar"><i style="width:${done*10}%"></i></div></span>${arrow}</button>`:""}
+<h2>Apoio</h2><div class="list">${line('data-tab="duvidas"',"Dúvidas","Respostas prontas para copiar")}<a class="row" target="_blank" href="guia.pdf"><span>Guia de conversão<small>PDF com as perguntas</small></span>${arrow}</a>${line('data-page="calc"',"Calculadora de meta","Quanto a carteira pode render")}${line('data-page="materiais"',"Materiais oficiais","Onde baixar e como usar")}</div></div>`},
 produtos(){const img=p=>"/media/con_"+p[0]+".webp",seen=p=>db.days["p_"+p[0]],p=PRODUTOS.find(x=>x[0]===openP);
-if(p){const g=GUIA[p[0]],q=PERG[p[0]],v=videoId(p);return head(p[1],p[2],true)+`<div class="body"><div class="hero" style="margin-top:14px"><img src="${img(p)}" alt=""></div>
+if(p){const g=GUIA[p[0]],q=PERG[p[0]],v=videoId(p);return head(p[1],p[2],true)+`<div class="body">${v?`<div class="video"><button class="poster" data-play="${v}"><img src="${img(p)}" alt=""><span>Assistir</span></button></div>`:`<div class="poster off"><img src="${img(p)}" alt=""><span>Vídeo em gravação</span></div>`}
 <div class="how"><b>O que é</b>${p[3]}</div><div class="how"><b>Para quem é</b>${g[0]}</div>
-<h2>Vídeo</h2>${v?`<div class="video"><button class="poster" data-play="${v}"><img src="${img(p)}" alt=""><span>Assistir</span></button></div>`:`<div class="poster off"><img src="${img(p)}" alt=""><span>Vídeo em gravação</span></div>`}
 <h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 14px"><ol class="qs">${q.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
 <div class="how"><b>Se travar</b>${g[3]}</div><div class="how"><b>Quando disser sim</b>${g[2]}</div>
 <h2>Material para prospectar</h2><p class="mut" style="margin-bottom:10px">Mande para quem você conhece ou pediu contato. Retorno: no máximo 3, a cada 2 a 4 dias.</p><img class="card" alt="Card para divulgar ${p[1]} com o seu nome e ID" data-card="${p[0]}"><button class="full" data-share="${p[0]}">${ic(I.send)}Compartilhar imagem</button>
-<a class="btn ghost full" target="_blank" rel="noopener" href="${zap("Oi! Aqui é "+user.name+", Licenciado Autorizado iGreen Energy (ID nº "+user.idn+"). "+q[0])}">Mensagem de primeiro contato</a>
-<a class="btn ghost full" target="_blank" rel="noopener" href="${zap(prodMsg(p))}">Mensagem com a explicação</a>
-<a class="btn ghost full" target="_blank" rel="noopener" href="${zap("Oi! Conseguiu ver minha mensagem? Se quiser, te explico em poucas linhas. Se não for o momento, tudo bem.")}">Mensagem de retorno</a>
+<div class="list msgs" style="margin-top:8px"><a class="row" target="_blank" rel="noopener" href="${zap("Oi! Aqui é "+user.name+", Licenciado Autorizado iGreen Energy (ID nº "+user.idn+"). "+q[0])}"><span>Mensagem de primeiro contato</span>${ic(I.wa)}</a>
+<a class="row" target="_blank" rel="noopener" href="${zap(prodMsg(p))}"><span>Mensagem com a explicação</span>${ic(I.wa)}</a>
+<a class="row" target="_blank" rel="noopener" href="${zap("Oi! Conseguiu ver minha mensagem? Se quiser, te explico em poucas linhas. Se não for o momento, tudo bem.")}"><span>Mensagem de retorno</span>${ic(I.wa)}</a></div>
 ${p[5]?`<p class="mut" style="margin-top:14px">Sua comissão: ${p[5]} (Academy, 17/12/2026. Só você vê isto.)</p>`:""}
 <label style="display:flex;gap:10px;align-items:center;margin:14px 0"><input type="checkbox" data-day="p_${p[0]}" ${seen(p)?"checked":""}>Já estudei este</label></div>`}
 return head("Produtos","Toque para aprender e mandar")+`<div class="body"><div class="grid">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="${img(p)}" alt="">${seen(p)?"<i>Estudado</i>":""}<b>${p[1]}</b><small>${p[2]}</small></button>`).join("")}</div>
@@ -368,9 +371,9 @@ hoje(){const d=due(),later=db.contacts.filter(c=>active(c)&&(!c.next||c.next>tod
 return head(d.length?`${d.length} ${d.length>1?"pessoas":"pessoa"} para chamar hoje`:"Tudo em dia",`${db.contacts.length} contato${db.contacts.length===1?"":"s"} na sua lista`)+`<div class="body">
 <h2>Para hoje</h2>${list(d,db.contacts.length?'<div class="empty"><b>Ninguém pendente</b><p class="mut">Chame mais alguém ou anote um contato novo.</p><button data-new>Adicionar contato</button></div>':'<div class="empty"><b>Comece a sua lista</b><p class="mut">Anote a primeira pessoa que aceitou conversar. O app te lembra de voltar nela.</p><button data-new>Adicionar primeiro contato</button></div>')}
 ${[...new Set(later.map(c=>c.next||""))].sort((a,b)=>(a||"9").localeCompare(b||"9")).slice(0,6).map(day=>`<h2>${!day?"Sem data":day===addDays(1)?"Amanhã":br(day)}</h2>${list(later.filter(c=>(c.next||"")===day).sort((a,b)=>(a.hora||"99").localeCompare(b.hora||"99")))}`).join("")}</div>`},
-contatos(){return head("Contatos",`${db.contacts.length} na lista`)+`<div class="body"><input class="search" id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar contato" value="${esc(query)}">
+contatos(){return head("Contatos",db.contacts.length?`${db.contacts.length} na lista`:"")+`<div class="body"><input ${db.contacts.length?"":"hidden"} class="search" id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar contato" value="${esc(query)}">
 <div class="kind" role="group" aria-label="Tipo">${[["Cliente","Clientes"],["Licenciado","Licenciados"]].map(k=>`<button data-kind="${k[0]}" aria-pressed="${k[0]===kind}">${k[1]} ${db.contacts.filter(x=>x.type===k[0]).length}</button>`).join("")}</div>
-<div class="chips" role="group" aria-label="Etapa">${["Todos",...STAGES].map(s=>`<button data-filter="${s}" aria-pressed="${s===filter}">${s==="Todos"?s:LABEL[kind][s]} ${db.contacts.filter(x=>x.type===kind&&(s==="Todos"||x.stage===s)).length}</button>`).join("")}</div><div id="found"></div></div>`},
+<div class="chips" role="group" aria-label="Etapa" ${db.contacts.length?"":"hidden"}>${["Todos",...STAGES].map(s=>`<button data-filter="${s}" aria-pressed="${s===filter}">${s==="Todos"?s:LABEL[kind][s]} ${db.contacts.filter(x=>x.type===kind&&(s==="Todos"||x.stage===s)).length}</button>`).join("")}</div><div id="found"></div></div>`},
 duvidas(){return head("Dúvidas","Toque, copie e mande a resposta.")+`<div class="body"><input class="search" id="fq" type="search" placeholder="Buscar: golpe, placa, saque..." aria-label="Buscar dúvida" value="${esc(fq)}">
 <div class="chips" role="group" aria-label="Assunto">${["Todas",...new Set(FAQ.map(f=>f[0]))].map(s=>`<button data-cat="${s}" aria-pressed="${s===cat}">${s}</button>`).join("")}</div><div id="faq"></div></div>`},
 mais(){if(page)return P[page]();return head("Mais",esc(user.name)+" · ID "+esc(user.idn))+`<div class="body"><h2>Meu link de simulação</h2><div class="list"><button class="row" data-link><span>Enviar ou copiar meu link<small>green.igreenenergy.com.br/?id=${esc(user.idn)}</small></span>${ic(I.go)}</button></div><h2>Crescer</h2><div class="list"><button class="row" data-tab="duvidas"><span>Dúvidas<small>Respostas prontas para copiar</small></span>${ic(I.go)}</button>${row("dias","Meus 10 dias",DAYS.filter((_,i)=>db.days[i]).length+" de 10 feitos")}${row("calc","Calculadora de meta","Quanto a carteira pode render")}${row("materiais","Materiais oficiais","Onde baixar e como usar")}</div>
@@ -397,7 +400,7 @@ function render(){const n=$("#nav");n.hidden=!(logged&&user);
 if(!logged){$("#app").innerHTML=`<div class="login"><div class="brand">RB Green Energy</div><h1>Quem você precisa chamar hoje</h1><p>Entre com o e-mail e a senha que o Rodrigo criou.</p><form id="login"><label>E-mail<input type="email" name="email" required autocomplete="username"></label><label>Senha<input type="password" name="password" required autocomplete="current-password"></label><button type="button" class="text" data-eye>Mostrar senha</button><button class="wide">Entrar</button><p class="err" id="err" role="alert"></p></form><button class="text" data-priv>Privacidade e uso dos dados</button></div>`;return}
 if(!user){$("#app").innerHTML=`<div class="login"><h1>Falta só assinar</h1><p>Seu nome e ID vão no fim de cada mensagem.</p><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" autocomplete="name"></label><label>ID de licenciado<input name="idn" required inputmode="numeric" maxlength="12"></label><button class="wide">Começar</button></form></div>`;return}
 n.innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${t[0]===tab?'aria-current="page"':""}>${ic(I[t[0]])}${t[1]}</button>`).join("");
-$("#app").innerHTML=V[tab]()+(tab==="hoje"||tab==="contatos"?`<button class="fab" data-new>${ic(I.plus)}Novo</button>`:"");
+$("#app").innerHTML=V[tab]()+((tab==="hoje"||tab==="contatos")&&db.contacts.length?`<button class="fab" data-new>${ic(I.plus)}Novo</button>`:"");
 if(tab==="contatos")found();if(tab==="duvidas")faq();if(page==="calc")calc();const cd=$(".card");if(cd)card(cd.dataset.card,cd)}
 
 const sheet=$("#sheet");
