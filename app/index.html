@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#062B1B">
+<title>RB Green · Meu time</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0D1F16;--mut:#4D6358;--bg:#F1F6F3;--surf:#FFF;--line:#DCE7E0;--deep:#062B1B;--green:#007A41;--green-2:#00662F;--lime:#B4F16E;--tint:#E2F5EA;--red:#B42318;--red-bg:#FDECEA;--amber:#7A4B00;--amber-bg:#FFF2D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 Archivo,system-ui,"Segoe UI",Roboto,sans-serif;caret-color:var(--green)}
+::selection{background:var(--lime);color:var(--deep)}
+[hidden]{display:none!important}
+#app{max-width:600px;margin:0 auto;min-height:100vh;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:15px;font-weight:700;margin:26px 0 10px}
+p.mut,.mut{color:var(--mut);font-size:14px}
+.top{background:var(--deep);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 22px 22px}
+.top .mut{color:#B9D9C8;margin-top:4px}
+.brand{font-size:13px;font-weight:700;color:var(--lime);margin-bottom:14px}
+.body{padding:0 16px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 18px;background:var(--green);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background-color .15s ease-out,transform .15s ease-out}
+button:hover,.btn:hover{background:var(--green-2)}
+button:active,.btn:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:progress}
+.ghost{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+.ghost:hover{background:var(--tint)}
+.text{background:none;color:var(--green);min-height:44px;padding:0 8px}
+.text:hover{background:var(--tint)}
+.danger{color:var(--red)}
+.wide{width:100%}
+:focus-visible{outline:3px solid #2E90FA;outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;font:400 16px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--surf);border:1px solid #B9CBC1;border-radius:12px;min-height:48px;padding:10px 14px;margin-top:6px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:var(--green)}
+.list{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.item{display:flex;align-items:center;gap:8px;padding-right:10px}
+.item+.item,.row+.row{border-top:1px solid var(--line)}
+.open{flex:1;min-width:0;background:none;color:var(--ink);justify-content:flex-start;text-align:left;border-radius:0;padding:12px 0 12px 14px;gap:12px;font-weight:400}
+.open:hover{background:none}.open:active{transform:none}
+.av{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--green-2);display:grid;place-items:center;font-weight:800;flex:none}
+.open span.t{min-width:0;display:block}
+.open b,.open small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.open small{font-size:13px;color:var(--mut)}
+.open small.late{color:var(--red);font-weight:600}
+.wa{width:48px;height:48px;padding:0;border-radius:50%;flex:none}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--tint);color:var(--green-2)}
+.empty{background:var(--surf);border:1px dashed #B9CBC1;border-radius:16px;padding:24px 18px;text-align:center}
+.empty b{display:block;margin-bottom:4px}.empty p{margin-bottom:14px}
+.next{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--lime);color:var(--deep);border-radius:16px;padding:14px 16px;margin-top:16px;font-weight:500}
+.next:hover{background:#A6E65C}
+.next b{display:block}.next span{flex:1;font-size:14px}
+.bar{height:6px;background:rgba(6,43,27,.18);border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--deep)}
+.search{margin:16px 0 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;margin:0 -16px;scrollbar-width:none}
+.chips button{background:var(--surf);color:var(--mut);border:1px solid var(--line);border-radius:30px;min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:14px;min-height:60px;background:none;color:var(--ink);border-radius:0;justify-content:flex-start;text-align:left;font-weight:600;text-decoration:none}
+.row:hover{background:var(--tint)}.row:active{transform:none}
+.row span{flex:1}.row small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+details{background:var(--surf);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700;padding:14px;list-style-position:outside;margin-left:18px}
+details>div{padding:0 14px 14px}
+details>div p{margin-bottom:8px}
+.money{font-size:36px;font-weight:800;letter-spacing:-.02em;color:var(--green-2);font-variant-numeric:tabular-nums}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surf);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{flex:1;max-width:150px;flex-direction:column;gap:2px;background:none;color:var(--mut);border-radius:0;font-size:12px;min-height:64px;padding:0}
+nav button:hover{background:var(--tint)}
+nav button[aria-current]{color:var(--green-2)}
+nav button[aria-current] svg{background:var(--tint);width:52px;height:28px;padding:3px 14px;border-radius:20px}
+.fab{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(80px + env(safe-area-inset-bottom));min-height:56px;border-radius:18px;background:var(--deep);color:var(--lime);box-shadow:0 8px 20px -6px rgba(6,43,27,.45);z-index:2}
+.fab:hover{background:#0B3D27}
+dialog{border:0;padding:0;width:min(600px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(6,20,13,.55)}
+dialog[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(24px)}}
+.sheet{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheet h3{font-size:20px;font-weight:800}
+.msg{background:var(--tint);border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;white-space:pre-line;margin-bottom:10px}
+.kind{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:14px;padding:4px;margin-top:16px}
+.kind button{background:none;color:var(--mut);min-height:40px}.kind button:hover{background:rgba(255,255,255,.6)}
+.kind button[aria-pressed=true]{background:var(--surf);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 4px}
+.steps button{background:none;color:var(--mut);border-radius:0;border-top:6px solid var(--line);padding:6px 0 0;min-height:48px;align-items:flex-start;font-size:11px;font-weight:600}
+.steps button:hover{background:none;color:var(--ink)}
+.steps button.done{border-top-color:var(--green)}.steps button[aria-current]{color:var(--green-2);font-weight:800}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.four button{padding:0 2px;font-size:14px}
+.inline{display:flex;gap:8px}.inline input{margin:0;flex:1}
+.log{list-style:none;font-size:14px}.log li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:12px}.log time{color:var(--mut);flex:none;font-variant-numeric:tabular-nums}
+textarea{min-height:128px;resize:vertical;line-height:1.45;font-size:15px}
+.score{display:grid;grid-template-columns:1fr 1fr;background:var(--surf);border:1px solid var(--line);border-radius:16px;margin-top:12px}
+.score div{padding:12px 14px;font-size:13px;color:var(--mut)}.score div+div{border-left:1px solid var(--line)}
+.score b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;width:max-content;max-width:90%;z-index:5}
+#toast:empty{display:none}
+.login{min-height:100vh;background:var(--deep);color:#fff;padding:48px 20px 24px}
+.login h1{font-size:32px;margin-bottom:8px}.login>p{color:#B9D9C8;margin-bottom:28px}
+.login form{background:var(--surf);color:var(--ink);border-radius:20px;padding:20px}
+.login .text{color:var(--lime);margin-top:12px}.login .text:hover{background:rgba(255,255,255,.08)}
+.login form .text{color:var(--green);margin:0 0 10px}
+.err{color:var(--red);font-size:14px;font-weight:600;margin-top:10px}
+.err:empty{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{background:var(--bg);color:var(--ink);border-radius:0;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
+.top .mut{color:var(--mut)}.top .text[data-back]{color:var(--green)!important}
+.brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:15px;margin-bottom:20px}
+.brand::before{content:"";width:12px;height:18px;background:var(--green);clip-path:polygon(60% 0,0 58%,45% 58%,35% 100%,100% 40%,55% 40%)}
+.login .brand{color:#fff}.login .brand::before{background:var(--lime)}
+h1{font-size:28px;font-weight:700;letter-spacing:-.015em}h2{font-weight:600;margin:24px 0 8px}
+button,.btn{font-weight:600;border-radius:10px}
+.list,.box,.score,.empty{border-radius:12px}
+.open{padding:12px 0 12px 16px}.open b{font-weight:600}
+.meter{display:flex;gap:3px;margin-top:6px;width:84px}.meter i{height:4px;flex:1;background:var(--line);border-radius:1px}.meter i.on{background:var(--green)}
+.wa{background:var(--tint);color:var(--green-2)}.wa:hover{background:#CDEBDB}
+.next{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:12px;margin-top:12px}.next:hover{background:var(--tint)}
+.next b{font-weight:600}.bar{background:var(--line)}.bar i{background:var(--green)}
+.fab{background:var(--green);color:#fff;border-radius:14px}.fab:hover{background:var(--green-2)}
+.chips button{border-radius:10px}
+#faq{background:var(--surf);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#faq details{border:0;border-radius:0;margin:0}#faq details+details{border-top:1px solid var(--line)}#faq summary{font-weight:500}
+#faq>.btn{border:0;border-top:1px solid var(--line);border-radius:0}
+.money,.sheet h3,.login h1{font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" hidden aria-label="Principal"></nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+const sb=window.supabase.createClient("https://yewzvbsgvfywnaoncsdm.supabase.co","sb_publishable_zLzFtEy75l_bHeg56Feewg_5SdM_kbM");
+const STAGES=["Novo","Conversando","Simulou","Cadastrou","Ativado","Parado"];
+let kind="Cliente",user=null,db=null,tab="hoje",page="",filter="Todos",query="",fq="",cat="Todas",logged=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const addDays=n=>{const d=new Date(today()+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const br=d=>d.split("-").reverse().slice(0,2).join("/");
+const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I={hoje:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/>',
+contatos:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c2.500.700 4 2.700 4 6"/>',
+duvidas:'<path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-6.500A8 8 0 1 1 21 12z"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .900-1 1.700M12 16.500h.01"/>',
+mais:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+wa:'<path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-6.500A8 8 0 1 1 21 12z"/><path d="M8.500 12h.01M12 12h.01M15.500 12h.01"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',go:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
+const TABS=[["hoje","Hoje"],["contatos","Contatos"],["duvidas","Dúvidas"],["mais","Mais"]];
+function firstName(n){return n.replace(/^Exemplo /,"").split(" ")[0]}
+function sign(){return user.name+" · Licenciado Autorizado iGreen Energy (ID nº "+user.idn+")"}
+function message(c){const t=text(c);return t.includes(sign())?t:t+"\n\n"+sign()}
+function text(c){
+const n=firstName(c.name),me=sign();
+if(c.type==="Licenciado")return({
+"Novo":"Oi, "+n+"! Aqui é "+me+". Posso te mostrar um negócio de energia com desconto? A licença é paga (R$ 1.997 por ano) e o ganho depende das vendas.",
+"Conversando":"Oi, "+n+"! Você busca um extra ou quer construir um negócio?",
+"Simulou":"Oi, "+n+"! Ficou alguma dúvida sobre a conta que eu te mostrei?",
+"Cadastrou":"Oi, "+n+"! Bora montar a sua lista dos primeiros 5 clientes?",
+"Ativado":"Oi, "+n+"! Como foi a semana? Quer revisar a meta comigo?",
+"Parado":"Oi, "+n+"! Faz sentido retomar? Se não quiser, é só me dizer."})[c.stage];
+return({
+"Novo":"Oi, "+n+"! Aqui é "+me+". Dá para ter desconto na conta de luz sem placa e sem obra, se a sua conta se enquadrar. Quer que eu simule?",
+"Conversando":"Oi, "+n+"! Qual a sua cidade e quanto veio a última conta?",
+"Simulou":"Oi, "+n+"! Ficou alguma dúvida sobre a sua simulação?",
+"Cadastrou":"Oi, "+n+"! Passando para lembrar: o primeiro desconto chega entre 90 e 180 dias.",
+"Ativado":"Oi, "+n+"! Tudo certo com a conta? Conhece alguém que também quer pagar menos?",
+"Parado":"Oi, "+n+"! Faz sentido retomar a simulação? Se não quiser, é só me dizer."})[c.stage];
+}
+function waLink(c){let p=(c.phone||"").replace(/\D/g,"");if(p&&p.length<=11)p="55"+p;return"https://wa.me/"+p+"?text="+encodeURIComponent(message(c))}
+
+const DAYS=["Entrar na Academy e no app Connect, montar a bio, definir CNPJ ou MEI, baixar o material oficial","Listar 30 nomes no seu caderno; anotar no app só quem aceitar conversar","Ensaiar os 6 pontos obrigatórios e abrir 10 conversas","Responder e fazer 5 simulações","Fechar os primeiros cadastros (meta: 2 clientes)","Mais 10 conversas e pedir indicação","Visitar 2 comércios","Follow-up de quem não respondeu","Conferir cadastros e quem se enquadra","Balanço: quantos clientes e o que falta para ser PRO"];
+
+const FAQ=[
+["Cliente","É golpe?","Para ter o desconto, você não paga adesão. É geração compartilhada, prevista na Lei 14.300, e a iGreen tem mais de 1 milhão de clientes.","Script de 24/12 e apresentação da iGreen, 17/12/2026"],
+["Cliente","Preciso instalar placa?","Não. Sem placa, sem obra, sem investimento. A energia vem de usinas parceiras e vira crédito na sua conta.","Script aprovado, 24/12/2026"],
+["Cliente","Vou receber dois boletos?","Na maioria das distribuidoras, sim. O modelo da sua região aparece no Termo de Aceite, antes de assinar.","Revisão de 30/12/2026"],
+["Cliente","Quando começa o desconto?","O primeiro desconto chega entre 90 e 180 dias. Depois, vem nas contas com crédito compensado.","Revisão de 30/12/2026"],
+["Cliente","Tem fidelidade ou multa?","Dá para cancelar sem multa, exceto em plano com período mínimo (como o de 360 dias). O cancelamento leva de 90 a 180 dias, e a energia já destinada a você continua sendo cobrada.","Revisão de 30/12/2026"],
+["Cliente","Quanto é o desconto?","Depende da sua distribuidora e do plano. O número exato só sai com a sua conta.","Script aprovado, 24/12/2026"],
+["Licença e ganhos","Quanto custa a licença?","A licença Connect é anual: R$ 1.997 à vista ou 12x de R$ 197,41. O valor da renovação eu confirmo para você.","iGreen Academy, 17/12/2026"],
+["Licença e ganhos","O que é ser PRO?","PRO vale por mês: 5 conexões Green, ou outras combinações da Academy. Na energia Green, a comissão é de até 4%, conforme a conta. Sem PRO, é metade.","iGreen Academy, 17/12/2026"],
+["Licença e ganhos","Como recebo?","O primeiro saque exige 5 conexões com clientes em dia e nota fiscal de CNPJ (MEI serve). O pagamento cai em até 10 dias úteis.","iGreen Academy, 17/12/2026"],
+["Trabalho","Como cadastro um cliente?","Pelo app Connect: Auto Conexão (o cliente preenche) ou Conexão (você preenche e ele valida no WhatsApp).","Boas-vindas, 28/12/2026"],
+["Trabalho","O que não posso fazer?","Criar peça com a marca, citar distribuidora ou famoso, prometer ganho, assinar pelo cliente ou guardar os dados dele. Pode custar a licença.","iGreen Academy, 17/12/2026"],
+["Objeções","É pirâmide?","A renda recorrente vem só da energia que você e a sua equipe vendem. Sem cliente de energia ativo, não há comissão recorrente. Existe bônus por licença, e ele não substitui a venda.","Decisão de 28/12/2026"],
+["Objeções","Não sei vender","Você mostra um desconto numa conta que a pessoa já paga. Tem roteiro e quem treina melhora.","Régua de conversão, 22/12/2026"],
+["Objeções","Não tenho tempo","Dá para começar indicando para quem você já conhece. Quanto tempo você tem por semana?","Régua de conversão, 22/12/2026"]];
+
+const PRIV=`<p style="margin-bottom:10px"><b>Quem responde:</b> Rodrigo Brito, Licenciado Autorizado iGreen Energy (ID nº 203309). rodrigo.brito@rbgreenenergy.com.br</p>
+<p style="margin-bottom:10px"><b>O que guarda:</b> seu e-mail, nome, ID e progresso. Dos contatos: nome, telefone, tipo, etapa, data e anotação.</p>
+<p style="margin-bottom:10px"><b>Para quê:</b> só para o seu atendimento. Não vendemos os dados nem disparamos mensagens.</p>
+<p style="margin-bottom:10px"><b>Onde fica:</b> no Supabase (empresa estrangeira), em servidor em São Paulo. Cada login vê só os próprios contatos. O Rodrigo tem acesso técnico.</p>
+<p style="margin-bottom:10px"><b>Sua parte:</b> anote só quem aceitou conversar, e avise que vai anotar. Nada de CPF, conta de luz, senha ou documento. Pediu para sair, apague. Não repasse a cópia baixada. Em aparelho dos outros, toque em Sair.</p>
+<p style="margin-bottom:10px"><b>Por quanto tempo:</b> até você apagar ou sair do time. Na saída, apagamos tudo em até 15 dias.</p>
+<p style="margin-bottom:10px"><b>Direitos:</b> você ou seu contato pode ver, corrigir, apagar ou saber com quem o dado foi compartilhado. É só pedir no e-mail acima.</p>`;
+
+const LABEL={Cliente:{Novo:"Novo",Conversando:"Conversando",Simulou:"Simulou",Cadastrou:"Cadastrou",Ativado:"Ativado",Parado:"Parado"},Licenciado:{Novo:"Novo",Conversando:"Conversando",Simulou:"Apresentei",Cadastrou:"Entrou",Ativado:"Ativo",Parado:"Parado"}};
+const lab=c=>LABEL[c.type][c.stage];
+const link=()=>"https://green.igreenenergy.com.br/?id="+encodeURIComponent(user.idn);
+const wa=(c,t)=>{let p=(c.phone||"").replace(/\D/g,"");if(p&&p.length<=11)p="55"+p;return"https://wa.me/"+p+"?text="+encodeURIComponent(t)};
+function models(c){const n=firstName(c.name),sig=t=>t+"\n\n"+sign(),m=[["Do momento",message(c)]];
+if(c.type==="Cliente")m.push(["Link de simulação",sig("Oi, "+n+"! Segue o meu link para você simular o desconto: "+link())],["Pedir indicação",sig("Oi, "+n+"! Conhece alguém que também quer desconto na conta de luz? Se puder, avisa a pessoa e me passa o contato.")]);
+m.push(["Lembrete",sig("Oi, "+n+"! Conseguiu ver o que te mandei? Se não fizer sentido, é só me dizer.")]);return m}
+async function touch(c,text,patch={}){const log=[{d:today(),x:text},...(c.log||[])].slice(0,60);await run(sb.from("contacts").update({log,...patch}).eq("id",c.id));Object.assign(c,{log},patch)}
+function score(){const week=addDays(-6),month=today().slice(0,7),cs=db.contacts;
+return{talk:cs.filter(c=>(c.log||[]).some(l=>l.d>=week&&/^(Mensagem|Falei)/.test(l.x))).length,
+con:cs.filter(c=>c.type==="Cliente"&&(c.log||[]).some(l=>l.d.startsWith(month)&&l.x==="Etapa: Cadastrou")).length}}
+function say(t){$("#toast").textContent=t;clearTimeout(say.h);say.h=setTimeout(()=>$("#toast").textContent="",3500)}
+async function run(q){const{data,error}=await q;if(error){say("Não deu para salvar. Confira a internet e tente de novo.");throw error}return data}
+async function load(){const p=await run(sb.from("profiles").select("name,idn,days").maybeSingle());
+db={contacts:await run(sb.from("contacts").select("id,name,phone,type,stage,next,note,log").order("id")),days:(p&&p.days)||{}};
+user=p&&p.name?{name:p.name,idn:p.idn}:null}
+const find=id=>db.contacts.find(c=>c.id===+id);
+const active=c=>c.stage!=="Ativado"&&c.stage!=="Parado";
+const due=()=>db.contacts.filter(c=>active(c)&&c.next&&c.next<=today()).sort((a,b)=>a.next.localeCompare(b.next));
+const initials=n=>firstName(n).slice(0,1).toUpperCase()+((n.replace(/^Exemplo /,"").split(" ")[1]||"").slice(0,1).toUpperCase());
+function when(c){if(!c.next||!active(c))return"";if(c.next<today())return"Atrasado desde "+br(c.next);return c.next===today()?"Chamar hoje":"Chamar em "+br(c.next)}
+const meter=c=>`<span class="meter" aria-hidden="true">${[0,1,2,3,4].map(k=>`<i class="${c.stage!=="Parado"&&k<=STAGES.indexOf(c.stage)?"on":""}"></i>`).join("")}</span>`;
+function item(c){const w=when(c);return`<div class="item"><button class="open" data-open="${c.id}"><span class="t"><b>${esc(c.name)}</b><small class="${c.next<today()&&active(c)?"late":""}">${esc(lab(c))}${c.type==="Licenciado"?" · Licenciado":""}${w?" · "+w:""}</small>${meter(c)}</span></button>
+<a class="btn wa" data-sent="${c.id}" target="_blank" rel="noopener" href="${esc(waLink(c))}" aria-label="WhatsApp para ${esc(c.name)}">${ic(I.wa)}</a></div>`}
+const head=(title,sub,back)=>`<header class="top">${back?`<button class="text" data-back style="color:var(--lime);margin:-6px 0 8px -8px">${ic(I.back)}Voltar</button>`:'<div class="brand">RB Green Energy</div>'}<h1>${title}</h1>${sub?`<p class="mut">${sub}</p>`:""}</header>`;
+const list=(a,empty)=>a.length?`<div class="list">${a.map(item).join("")}</div>`:empty;
+
+const V={
+hoje(){const d=due(),done=DAYS.filter((_,i)=>db.days[i]).length,i=DAYS.findIndex((_,k)=>!db.days[k]),later=db.contacts.filter(c=>active(c)&&(!c.next||c.next>today()));
+return head(d.length?`${d.length} ${d.length>1?"pessoas":"pessoa"} para chamar hoje`:"Tudo em dia",`${db.contacts.length} contato${db.contacts.length===1?"":"s"} na sua lista`)+`<div class="body">
+${i>=0?`<button class="next" data-page="dias"><span><b>Dia ${i+1} de 10</b>${DAYS[i]}<div class="bar"><i style="width:${done*10}%"></i></div></span>${ic(I.go)}</button>`:""}
+${db.contacts.length?(sc=>`<div class="score"><div><b>${sc.talk}</b>${sc.talk===1?"conversa":"conversas"} em 7 dias</div><div><b>${sc.con} de 5</b>cadastros no mês, para o PRO</div></div>`)(score()):""}
+<h2>Para hoje</h2>${list(d,db.contacts.length?'<div class="empty"><b>Ninguém pendente</b><p class="mut">Chame mais alguém ou anote um contato novo.</p><button data-new>Adicionar contato</button></div>':'<div class="empty"><b>Comece a sua lista</b><p class="mut">Anote a primeira pessoa que aceitou conversar. O app te lembra de voltar nela.</p><button data-new>Adicionar primeiro contato</button></div>')}
+${later.length?`<h2>Próximos</h2>${list(later.slice(0,5))}`:""}</div>`},
+contatos(){return head("Contatos",`${db.contacts.length} na lista`)+`<div class="body"><input class="search" id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar contato" value="${esc(query)}">
+<div class="kind" role="group" aria-label="Tipo">${[["Cliente","Clientes"],["Licenciado","Licenciados"]].map(k=>`<button data-kind="${k[0]}" aria-pressed="${k[0]===kind}">${k[1]} ${db.contacts.filter(x=>x.type===k[0]).length}</button>`).join("")}</div>
+<div class="chips" role="group" aria-label="Etapa">${["Todos",...STAGES].map(s=>`<button data-filter="${s}" aria-pressed="${s===filter}">${s==="Todos"?s:LABEL[kind][s]} ${db.contacts.filter(x=>x.type===kind&&(s==="Todos"||x.stage===s)).length}</button>`).join("")}</div><div id="found"></div></div>`},
+duvidas(){return head("Dúvidas","Toque, copie e mande a resposta.")+`<div class="body"><input class="search" id="fq" type="search" placeholder="Buscar: golpe, placa, saque..." aria-label="Buscar dúvida" value="${esc(fq)}">
+<div class="chips" role="group" aria-label="Assunto">${["Todas",...new Set(FAQ.map(f=>f[0]))].map(s=>`<button data-cat="${s}" aria-pressed="${s===cat}">${s}</button>`).join("")}</div><div id="faq"></div></div>`},
+mais(){if(page)return P[page]();return head("Mais",esc(user.name)+" · ID "+esc(user.idn))+`<div class="body"><h2>Meu link de simulação</h2><div class="list"><button class="row" data-link><span>Enviar ou copiar meu link<small>green.igreenenergy.com.br/?id=${esc(user.idn)}</small></span>${ic(I.go)}</button></div><h2>Crescer</h2><div class="list">${row("dias","Meus 10 dias",DAYS.filter((_,i)=>db.days[i]).length+" de 10 feitos")}${row("calc","Calculadora de meta","Quanto a carteira pode render")}${row("materiais","Materiais oficiais","Onde baixar e como usar")}</div>
+<h2>Conta</h2><div class="list">${row("senha","Trocar senha","")}${row("priv","Privacidade e uso dos dados","")}<button class="row" data-export><span>Baixar cópia dos contatos</span></button><button class="row danger" data-out><span>Sair</span></button></div></div>`}};
+const row=(p,t,s)=>`<button class="row" data-page="${p}"><span>${t}${s?`<small>${s}</small>`:""}</span>${ic(I.go)}</button>`;
+const P={
+dias(){const n=DAYS.filter((_,i)=>db.days[i]).length;return head("Meus 10 dias",`${n} de 10 feitos. Meta de referência: 5 clientes.`,1)+`<div class="body"><h2>Cadastre só quem se enquadra</h2><div class="list">${DAYS.map((t,i)=>`<label class="row" style="margin:0"><input type="checkbox" data-day="${i}" ${db.days[i]?"checked":""}><span>Dia ${i+1}<small>${t}</small></span></label>`).join("")}</div></div>`},
+calc(){return head("Calculadora de meta","Exemplo de conta, não é promessa nem garantia.",1)+`<div class="body"><h2>Sua carteira</h2><div class="box"><label>Casas (450 kWh cada)<input type="number" inputmode="numeric" min="0" id="casas" value="20"></label><label>Comércios (3.000 kWh cada)<input type="number" inputmode="numeric" min="0" id="com" value="3"></label><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="pro" checked>Sou PRO (5 conexões no mês)</label><div id="res"></div></div><p class="mut" style="margin-top:10px">Considera 10% de desconto, R$ 0,808 por kWh e clientes ativos e pagando. A comissão começa depois da ativação.</p></div>`},
+materiais(){return head("Materiais oficiais","Use o material oficial com seu nome e ID.",1)+`<div class="body"><h2>Onde baixar</h2><div class="list">${[["Academy","https://academy.igreenenergy.com.br","Material de Apoio, Pasta de Materiais de Marketing"],["YouTube oficial","https://www.youtube.com/@IgreenEnergy","Institucional e depoimentos"],["Instagram oficial","https://www.instagram.com/igreen.energy/","Artes e novidades"],["Apresentação do grupo (PDF)","https://www.igreenenergy.com.br/assets/docs/grupo-igreen-apresentacao.pdf","Para mandar a quem pedir"],["Site da iGreen","https://www.igreenenergy.com.br","Números e soluções"]].map(m=>`<a class="row" target="_blank" rel="noopener" href="${m[1]}"><span>${m[0]}<small>${m[2]}</small></span>${ic(I.go)}</a>`).join("")}</div><h2>Regra de uso</h2><p class="mut">Não crie arte própria com a marca, não cite distribuidora nem famoso e não mande spam.</p></div>`},
+senha(){return head("Trocar senha","",1)+`<div class="body"><h2>Nova senha</h2><form id="pass"><label>8 caracteres ou mais<input type="password" name="password" required minlength="8" autocomplete="new-password"></label><button class="wide">Trocar senha</button></form></div>`},
+priv(){return head("Privacidade","",1)+`<div class="body" style="padding-top:16px"><div class="box">${PRIV}</div></div>`}};
+
+function found(){const q=query.toLowerCase(),a=db.contacts.filter(c=>c.type===kind&&(filter==="Todos"||c.stage===filter)&&c.name.toLowerCase().includes(q));
+$("#found").innerHTML=list(a,db.contacts.length?'<div class="empty"><b>Ninguém por aqui</b><p class="mut">Mude a etapa ou a busca.</p></div>':'<div class="empty"><b>Sua lista está vazia</b><p class="mut">Só entra quem aceitou conversar.</p><button data-new>Adicionar contato</button></div>')}
+function faq(){const q=fq.toLowerCase(),a=FAQ.filter(f=>(cat==="Todas"||f[0]===cat)&&(f[1]+f[2]).toLowerCase().includes(q));
+$("#faq").innerHTML=a.map(f=>`<details><summary>${f[1]}</summary><div><p>${f[2]}</p><p class="mut">Fonte: ${f[3]}</p><button data-copy="${FAQ.indexOf(f)}">Copiar resposta</button></div></details>`).join("")+`<a class="btn ghost wide" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/5511920175920?text=${encodeURIComponent("Rodrigo, tenho uma dúvida: "+fq)}">Perguntar ao Rodrigo</a>`}
+function calc(){const h=Math.max(0,+$("#casas").value||0),c=Math.max(0,+$("#com").value||0),pro=$("#pro").checked;
+const v=(h*13.09+c*87.26)*(pro?1:.5),k=h*450+c*3000,n=h+c,L=[["Sênior",5,10000],["Gestor",10,50000],["Executivo",20,150000]];
+const got=L.filter(l=>n>=l[1]&&k>=l[2]).pop(),next=L.find(l=>!(n>=l[1]&&k>=l[2]));
+const falta=next?[next[1]>n?(next[1]-n)+" clientes":"",next[2]>k?(next[2]-k).toLocaleString("pt-BR")+" kWh":""].filter(Boolean).join(" e "):"";
+$("#res").innerHTML=`<div class="money">${money(v)}</div><p class="mut">por mês · ${n} clientes · ${k.toLocaleString("pt-BR")} kWh</p><p style="margin-top:10px">Degrau pela carteira: <b>${got?got[0]:"antes de Sênior"}</b></p>${next?`<p class="mut">Para ${next[0]} faltam ${falta}.</p>`:'<p class="mut">De Diretor em diante é preciso ter equipe.</p>'}`}
+
+function render(){const n=$("#nav");n.hidden=!(logged&&user);
+if(!logged){$("#app").innerHTML=`<div class="login"><div class="brand">RB Green Energy</div><h1>Quem você precisa chamar hoje</h1><p>Entre com o e-mail e a senha que o Rodrigo criou.</p><form id="login"><label>E-mail<input type="email" name="email" required autocomplete="username"></label><label>Senha<input type="password" name="password" required autocomplete="current-password"></label><button type="button" class="text" data-eye>Mostrar senha</button><button class="wide">Entrar</button><p class="err" id="err" role="alert"></p></form><button class="text" data-priv>Privacidade e uso dos dados</button></div>`;return}
+if(!user){$("#app").innerHTML=`<div class="login"><h1>Falta só assinar</h1><p>Seu nome e ID vão no fim de cada mensagem.</p><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" autocomplete="name"></label><label>ID de licenciado<input name="idn" required inputmode="numeric" maxlength="12"></label><button class="wide">Começar</button></form></div>`;return}
+n.innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${t[0]===tab?'aria-current="page"':""}>${ic(I[t[0]])}${t[1]}</button>`).join("");
+$("#app").innerHTML=V[tab]()+(tab==="hoje"||tab==="contatos"?`<button class="fab" data-new>${ic(I.plus)}Novo</button>`:"");
+if(tab==="contatos")found();if(tab==="duvidas")faq();if(page==="calc")calc()}
+
+const sheet=$("#sheet");
+const hd=t=>`<div class="hd"><h3>${t}</h3><button class="text" data-close aria-label="Fechar">${ic(I.x)}</button></div>`;
+function show(html){sheet.innerHTML=`<div class="sheet">${html}</div>`;if(!sheet.open)sheet.showModal()}
+function form(c){const opt=(a,v,l)=>a.map(t=>`<option value="${t}" ${t===v?"selected":""}>${l?l[t]:t}</option>`).join("");
+return`<form id="f" data-id="${c.id||""}"><label>Nome<input name="name" required maxlength="80" value="${esc(c.name)}"></label><label>WhatsApp com DDD<input name="phone" type="tel" maxlength="20" value="${esc(c.phone)}"></label><div class="two"><label>Tipo<select name="type">${opt(["Cliente","Licenciado"],c.type)}</select></label><label>Etapa<select name="stage">${opt(STAGES,c.stage,LABEL[c.type])}</select></label></div><label>Voltar a chamar em<input type="date" name="next" value="${esc(c.next||"")}"></label><label>Anotação (sem CPF nem dados da conta)<input name="note" maxlength="200" value="${esc(c.note)}"></label><button class="wide">Salvar</button></form>`}
+function openContact(c){const i=STAGES.indexOf(c.stage),m=models(c);
+show(hd(esc(c.name))+`<p class="mut">${esc(c.type)}${c.phone?" · "+esc(c.phone):""}${when(c)?" · "+when(c):c.stage==="Parado"?" · Parado":""}${c.note?" · "+esc(c.note):""}</p>
+<h2>Etapa</h2><div class="steps">${STAGES.slice(0,5).map((st,k)=>`<button data-step="${st}" data-id="${c.id}" class="${c.stage!=="Parado"&&k<=i?"done":""}" ${st===c.stage?'aria-current="step"':""}>${LABEL[c.type][st]}</button>`).join("")}</div>
+<h2>Mensagem</h2><div class="chips" role="group" aria-label="Modelo">${m.map((x,k)=>`<button data-model="${k}" data-id="${c.id}" aria-pressed="${k===0}">${x[0]}</button>`).join("")}</div>
+<textarea id="msg" data-id="${c.id}" aria-label="Texto da mensagem">${esc(m[0][1])}</textarea>
+<a class="btn wide" id="send" data-id="${c.id}" target="_blank" rel="noopener" href="${esc(wa(c,m[0][1]))}" style="margin-top:8px">${ic(I.wa)}Abrir no WhatsApp</a>
+<h2>Já falei. Chamar de novo:</h2><div class="four">${[[1,"Amanhã"],[3,"3 dias"],[7,"7 dias"],[30,"30 dias"]].map(x=>`<button class="ghost" data-done="${c.id}" data-n="${x[0]}">${x[1]}</button>`).join("")}</div>
+<h2>Histórico</h2><form id="note" data-id="${c.id}" class="inline"><input name="x" required maxlength="140" placeholder="Anotar o que a pessoa disse" aria-label="Nova anotação"><button>Anotar</button></form>
+${(c.log||[]).length?`<ul class="log" style="margin-top:10px">${c.log.map(l=>`<li><time>${br(l.d)}</time><span>${esc(l.x)}</span></li>`).join("")}</ul>`:'<p class="mut" style="margin-top:8px">Nada anotado ainda.</p>'}
+${c.type==="Cliente"&&c.stage==="Ativado"?`<button class="wide" data-refer="${c.id}" style="margin-top:14px">Anotar indicação de ${esc(firstName(c.name))}</button>`:""}
+<details style="margin-top:18px"><summary>Editar dados</summary><div>${form(c)}<button class="text danger wide" style="margin-top:8px" data-del="${c.id}">Apagar contato</button>${c.stage!=="Parado"?`<button class="text wide" data-step="Parado" data-id="${c.id}">Marcar como parado</button>`:""}</div></details>`)}
+function newContact(pre={}){show(hd("Novo contato")+(navigator.contacts&&navigator.contacts.select?'<button class="ghost wide" data-pick style="margin-bottom:14px">Puxar da agenda do celular</button>':"")+form({name:"",phone:"",type:tab==="contatos"?kind:"Cliente",stage:"Novo",next:today(),note:"",...pre}))}
+
+async function enter(){logged=true;await load();tab="hoje";page="";render()}
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),b=f.querySelector("button:not([type=button])");b.disabled=true;
+try{if(f.id==="login"){const{error}=await sb.auth.signInWithPassword({email:d.email.trim(),password:d.password});if(error){$("#err").textContent=error.code==="invalid_credentials"?"E-mail ou senha não conferem. Esqueceu? Peça uma nova ao Rodrigo.":"Não deu para entrar. Confira a internet e tente de novo.";return}await enter()}
+else if(f.id==="pass"){const{error}=await sb.auth.updateUser({password:d.password});f.reset();say(error?"Não deu para trocar. Saia, entre de novo e tente.":"Senha trocada.")}
+else if(f.id==="profile"){await run(sb.from("profiles").upsert({name:d.name.trim(),idn:d.idn.trim()}));await load();render()}
+else if(f.id==="note"){const c=find(f.dataset.id);await touch(c,d.x.trim());openContact(c);render()}
+else{d.next=d.next||null;const id=+f.dataset.id;if(id){await run(sb.from("contacts").update(d).eq("id",id));Object.assign(find(id),d)}else db.contacts.push(await run(sb.from("contacts").insert(d).select("id,name,phone,type,stage,next,note,log").single()));sheet.close();render();say("Contato salvo.")}}
+finally{b.disabled=false}});
+document.addEventListener("click",async e=>{if(e.target===sheet){sheet.close();return}const b=e.target.closest("button");if(!b)return;const a=b.dataset;
+if(a.tab){tab=a.tab;page="";render();scrollTo(0,0)}
+else if(a.page){tab="mais";page=a.page;render();scrollTo(0,0)}
+else if("back" in a){page="";render()}
+else if(a.filter){filter=a.filter;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));found()}
+else if(a.cat){cat=a.cat;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));faq()}
+else if("new" in a)newContact();
+else if(a.kind){kind=a.kind;filter="Todos";render()}
+else if(a.step){const c=find(a.id);if(c.stage!==a.step){await touch(c,"Etapa: "+a.step,{stage:a.step});openContact(c);render()}}
+else if(a.model){const c=find(a.id),t=models(c)[+a.model][1];b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#msg").value=t;$("#send").href=wa(c,t)}
+else if(a.refer){const c=find(a.refer);newContact({note:"Indicado por "+firstName(c.name),type:"Cliente"})}
+else if("link" in a){if(navigator.share)navigator.share({text:link()}).catch(()=>{});else navigator.clipboard?.writeText(link()).then(()=>say("Link copiado."),()=>say("Não deu para copiar."))}
+else if(a.open)openContact(find(a.open));
+else if("close" in a)sheet.close();
+else if("priv" in a)show(hd("Privacidade")+PRIV);
+else if("eye" in a){const i=$('#login [name=password]');i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Mostrar senha":"Esconder senha"}
+else if("pick" in a){try{const[p]=await navigator.contacts.select(["name","tel"]);if(p){$("#f [name=name]").value=(p.name&&p.name[0])||"";$("#f [name=phone]").value=(p.tel&&p.tel[0])||""}}catch(_){}}
+else if(a.done){const next=addDays(+a.n);await touch(find(a.done),"Falei com a pessoa",{next});sheet.close();render();say("Marcado. Voltar em "+br(next)+".")}
+else if(a.del){if(confirm("Apagar este contato? Não dá para desfazer.")){await run(sb.from("contacts").delete().eq("id",+a.del));db.contacts=db.contacts.filter(c=>c.id!==+a.del);sheet.close();render();say("Contato apagado.")}}
+else if(a.copy){const t=FAQ[+a.copy][2]+"\n\n"+sign();navigator.clipboard?.writeText(t).then(()=>say("Resposta copiada."),()=>say("Não deu para copiar."))}
+else if("export" in a){const u=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="rbgreen-contatos.json";l.click();URL.revokeObjectURL(u)}
+else if("out" in a){await sb.auth.signOut();logged=false;user=db=null;page="";tab="hoje";render()}});
+document.addEventListener("click",e=>{const l=e.target.closest("#send,[data-sent]");if(l){const c=find(l.dataset.id||l.dataset.sent);touch(c,"Mensagem aberta no WhatsApp").then(render)}});
+document.addEventListener("input",e=>{const id=e.target.id;if(id==="msg")$("#send").href=wa(find(e.target.dataset.id),e.target.value);if(["casas","com","pro"].includes(id))calc();else if(id==="q"){query=e.target.value;found()}else if(id==="fq"){fq=e.target.value;faq()}});
+document.addEventListener("change",async e=>{const k=e.target.dataset.day;if(k!==undefined){db.days[k]=e.target.checked;render();await run(sb.from("profiles").upsert({name:user.name,idn:user.idn,days:db.days}))}});
+render();
+sb.auth.getSession().then(({data})=>{if(data.session)enter()});
+</script>
+</body>
+</html>
