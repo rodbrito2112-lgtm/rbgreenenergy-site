@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#062B1B">
+<meta name="theme-color" content="#070B09">
 <title>RB Green · Meu time</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/vendor/fonts/fonts.css">
 <style>
 :root{color-scheme:light;--ink:#0D1F16;--mut:#4D6358;--bg:#F1F6F3;--surf:#FFF;--line:#DCE7E0;--deep:#062B1B;--green:#007A41;--green-2:#00662F;--lime:#B4F16E;--tint:#E2F5EA;--red:#B42318;--red-bg:#FDECEA;--amber:#7A4B00;--amber-bg:#FFF2D6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -138,6 +138,63 @@ nav button{font-size:11px}
 .acts button,.acts a{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:92px;padding:14px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:left;line-height:1.25}
 .acts button:hover,.acts a:hover{background:var(--tint)}.acts svg{color:var(--green);width:24px;height:24px}
 .acts .main{background:var(--green);border-color:var(--green);color:#fff}.acts .main:hover{background:var(--green-2)}.acts .main svg{color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 12px;background:#000;color:#fff;border:0;border-radius:14px;text-align:left;overflow:hidden;line-height:1.25}
+.tile:hover{background:#000}.tile img{width:100%;aspect-ratio:1;display:block;object-fit:cover}
+.tile b{padding:0 12px;font-size:15px}.tile small{padding:4px 12px 0;font-size:12px;font-weight:400;color:#A9C4B6}
+.tile i{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;background:var(--lime);color:#062B1B;border-radius:6px;padding:2px 6px}
+.hero{background:#000;border-radius:14px;overflow:hidden}
+.hero img{display:block;width:min(100%,200px);margin:0 auto;aspect-ratio:1}
+.ask{background:var(--deep);color:#fff;border-radius:12px;padding:14px 16px;margin-top:8px}
+.ask span{font-size:13px;color:#A9C4B6}.ask p{font-size:21px;font-weight:700;line-height:1.25;margin-top:4px;text-wrap:balance}
+.how{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px}
+.how b{display:block;margin-bottom:2px}
+.full{width:100%;margin-top:8px}
+
+/* marca RB Green: a mesma do site (preto, verde, verde-limão, Archivo condensada) */
+:root{color-scheme:dark;--ink:#EEF7F1;--mut:#A9C9B8;--bg:#070B09;--surf:#0F1612;--line:#22342A;--deep:#050806;--green:#00A859;--green-2:#B4F16E;--lime:#B4F16E;--tint:#15241B;--red:#FF5A43;--red-bg:#2A1411}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,.hi b,.sheet h3,.money,.login h1{font-weight:800;font-stretch:88%;letter-spacing:-.025em}
+h1{font-size:34px;line-height:1.02}h2{font-size:20px;line-height:1.15;margin:30px 0 10px}
+button,.btn{background:var(--lime);color:#06120A;border-radius:999px;font-weight:800}
+button:hover,.btn:hover{background:var(--lime);filter:brightness(1.08)}
+.ghost,.ghost:hover{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+.text,.text:hover{background:none;color:var(--lime)}
+.danger{color:var(--red)!important}
+input,select,textarea{border-color:#2E4A3B;background:#0B110D;color:var(--ink)}
+.open,.row,nav button,.chips button,.kind button,.steps button,.tile{font-weight:500}
+.open,.open:hover,.row,.row:hover{background:none;color:var(--ink);filter:none}.row{font-weight:600}
+.chips button{background:var(--surf);color:var(--mut)}.chips button[aria-pressed=true]{background:var(--lime);color:#06120A;border-color:var(--lime)}
+.kind,.kind button,.kind button:hover{background:var(--surf);color:var(--mut)}.kind button[aria-pressed=true]{background:var(--lime);color:#06120A}
+.steps button,.steps button:hover{background:none;color:var(--mut)}.steps button.done{border-top-color:var(--green)}.steps button[aria-current]{color:var(--lime)}
+nav{background:#050806}nav button,nav button:hover{background:none;color:var(--mut);border-radius:0;font-weight:500}nav button[aria-current]{color:var(--lime)}
+.wa,.wa:hover{background:var(--tint);color:var(--lime)}
+.next,.next:hover{background:var(--surf);color:var(--ink);border-radius:14px}
+.fab,.fab:hover{background:var(--lime);color:#06120A}
+.top .text[data-back]{color:var(--lime)!important}
+.brand{font-weight:800;font-size:16px}.brand::before{background:var(--lime)}
+#toast{background:var(--lime);color:#06120A}
+.list,.box,.score,.empty,details,.how,#faq{border-radius:14px}
+.empty{border-color:#2E4A3B}
+.login{background:linear-gradient(rgba(7,11,9,.55),#070B09 340px),url(/media/usina_placas_640.webp) top/100% auto no-repeat,#070B09;padding-top:120px}
+.login form{background:var(--surf);border:1px solid var(--line)}.login form .text{color:var(--lime)}
+.hi{display:block;width:100%;position:relative;border-radius:18px;overflow:hidden;background:#0F1612 url(/media/usina_placas_640.webp) center/cover;margin-top:14px;min-height:170px}
+.hi>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(transparent,rgba(5,8,6,.94))}
+.hi b{font-size:54px;line-height:.95;color:var(--lime);font-variant-numeric:tabular-nums}.hi span{font-weight:600}
+.acts button,.acts a{border-radius:16px;font-weight:700}.acts button:hover,.acts a:hover{background:var(--tint)}.acts svg{color:var(--lime)}
+.acts .main,.acts .main:hover{background:var(--lime);border-color:var(--lime);color:#06120A}.acts .main svg{color:#06120A}
+.rail{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.rail .tile{flex:none;width:128px}.rail .tile b{font-size:13px}
+.tile,.tile:hover{background:#000;color:#fff;border:1px solid var(--line);border-radius:16px}
+.ask{background:var(--surf);border:1px solid var(--line)}
+.poster{position:relative;display:block;width:100%;aspect-ratio:16/9;min-height:0;padding:0;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);color:#fff}
+.poster:hover{background:#000}.poster img{width:100%;height:100%;object-fit:contain;opacity:.55;display:block}
+.poster span{position:absolute;left:12px;bottom:12px;background:var(--lime);color:#06120A;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800}
+.poster.off span{background:var(--surf);color:var(--mut)}
+.qs{list-style:none;counter-reset:q}.qs li{counter-increment:q;display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.qs li:first-child{border-top:0}.qs li::before{content:counter(q);font-weight:800;font-stretch:88%;font-size:28px;color:var(--lime);width:18px;flex:none}
+.qs p{flex:1;font-weight:600}.qs a{flex:none}
+.card{display:block;width:100%;border-radius:16px;border:1px solid var(--line)}
+.how{margin-top:8px}
 </style>
 </head>
 <body>
@@ -260,16 +317,31 @@ const PRODUTOS=[
 ["bess","Conexão BESS","Baterias para empresas","Baterias que carregam fora do horário de ponta e entram quando a energia fica mais cara.","",""]];
 const videoId=p=>{const v=VIDEOS_RODRIGO[p[0]]||p[4]||"",m=v.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);return m?m[1]:v};
 const prodMsg=p=>"Oi! Sobre a "+p[1]+": "+p[3]+(videoId(p)?"\n\nVídeo: "+yt(videoId(p)):"")+"\n\n"+sign();
-const GUIA={"green": ["Casa ou pequeno comércio que reclama da conta de luz. Não entra: baixa renda, quem já tem placa solar, alta tensão, tarifa branca e ICMS zero.", "Quanto veio a sua última conta de luz?", "Simule com o seu link, mostre o resultado e cadastre no app Connect. Avise: o primeiro desconto chega entre 90 e 180 dias.", "É golpe? Para ter o desconto não se paga adesão. É geração compartilhada, prevista na Lei 14.300."], "livre": ["Empresa ligada em média ou alta tensão, com conta alta: indústria, mercado maior, galpão, clínica.", "A sua empresa já está no mercado livre de energia?", "Peça uma conta recente e encaminhe a análise pela iGreen. Não prometa percentual.", "Dá trabalho? A iGreen cuida da migração, sem investimento."], "placas": ["Dono de imóvel com telhado, conta alta e que quer ter o próprio sistema.", "Você já pensou em ter energia solar no seu telhado?", "Pegue o consumo e o tipo de imóvel e peça o projeto pela iGreen.", "É caro? Primeiro veja o projeto; o valor depende do consumo e do telhado."], "solar": ["Quer placas, mas não quer pagar o sistema de uma vez.", "Se desse para ter placas sem investimento inicial, faria sentido para você?", "Levante consumo e imóvel e envie para análise. Explique que o contrato tem prazo e o sistema passa a ser dele no final.", "E o contrato? Leia o prazo e as condições com a pessoa antes de assinar."], "telecom": ["Quem paga caro no celular ou sofre com sinal ruim.", "Quanto você paga no seu plano hoje, e o sinal pega bem?", "Mostre o plano de R$ 99,90 e ofereça trazer o número atual (portabilidade).", "Vou perder o número? Com a portabilidade, o número continua o mesmo."], "seguros": ["Quem tem carro sem seguro ou está perto de renovar.", "O seu carro tem seguro? Quando vence?", "Anote a data de vencimento, volte antes e peça a cotação pela iGreen.", "Já tenho seguro. Peça para comparar no vencimento."], "club": ["Todo cliente. O Club+ para quem quer médico pelo celular, sozinho ou com a família.", "Você usa algum clube de descontos ou telemedicina hoje?", "Ajude a baixar o app iGreen Club e apresente o Club+.", "Não preciso. O Club comum é gratuito para cliente."], "mob": ["Empresa com estacionamento e movimento: posto, mercado, shopping, hotel, restaurante.", "Já algum cliente perguntou onde carregar carro elétrico aí?", "Faça o pré-cadastro pelo seu link e peça a vistoria do local.", "Dá lucro? Não prometa faturamento nem prazo de retorno. Depende do local e do uso."], "aqua": ["Casa, condomínio ou comércio com conta de água alta.", "Quanto vem de água por mês?", "Explique o bloqueador de ar instalado depois do hidrômetro e encaminhe o pedido.", "Funciona mesmo? A iGreen informa redução de até 30%. O resultado varia por imóvel."], "bess": ["Empresa que gasta muito no horário de ponta ou não pode ficar sem energia.", "Quanto pesa o horário de ponta na conta da empresa?", "Peça as contas recentes e encaminhe para estudo.", "É complexo. O estudo mostra se vale antes de qualquer decisão."]};
+const GUIA={"green": ["Casa ou pequeno comércio que reclama da conta de luz. Não entra: baixa renda, quem já tem placa solar, alta tensão, tarifa branca e ICMS zero. Na dúvida, simule: quem confirma é a iGreen.", "Quanto veio a sua última conta de luz?", "Simule com o seu link, mostre o resultado e cadastre no app Connect. Avise: o primeiro desconto chega entre 90 e 180 dias.", "É golpe? Para ter o desconto não se paga adesão. É geração compartilhada, prevista na Lei 14.300."], "livre": ["Empresa ligada em média ou alta tensão, com conta alta: indústria, mercado maior, galpão, clínica.", "A sua empresa já está no mercado livre de energia?", "Peça uma conta recente e encaminhe a análise pela iGreen. Não prometa percentual.", "Dá trabalho? A iGreen cuida da migração, sem investimento."], "placas": ["Dono de imóvel com telhado, conta alta e que quer ter o próprio sistema.", "Você já pensou em ter energia solar no seu telhado?", "Pegue o consumo e o tipo de imóvel e peça o projeto pela iGreen.", "É caro? Primeiro veja o projeto; o valor depende do consumo e do telhado."], "solar": ["Quer placas, mas não quer pagar o sistema de uma vez.", "Se desse para ter placas sem investimento inicial, faria sentido para você?", "Levante consumo e imóvel e envie para análise. Explique que o contrato tem prazo e o sistema passa a ser dele no final.", "E o contrato? Leia o prazo e as condições com a pessoa antes de assinar."], "telecom": ["Quem paga caro no celular ou sofre com sinal ruim.", "Quanto você paga no seu plano hoje, e o sinal pega bem?", "Mostre o plano de R$ 99,90 e ofereça trazer o número atual (portabilidade).", "Vou perder o número? Com a portabilidade, o número continua o mesmo."], "seguros": ["Quem tem carro sem seguro ou está perto de renovar.", "O seu carro tem seguro? Quando vence?", "Anote a data de vencimento, volte antes e peça a cotação pela iGreen.", "Já tenho seguro. Peça para comparar no vencimento."], "club": ["Todo cliente. O Club+ para quem quer médico pelo celular, sozinho ou com a família.", "Você usa algum clube de descontos ou telemedicina hoje?", "Ajude a baixar o app iGreen Club e apresente o Club+.", "Não preciso. O Club comum é gratuito para cliente."], "mob": ["Empresa com estacionamento e movimento: posto, mercado, shopping, hotel, restaurante.", "Já algum cliente perguntou onde carregar carro elétrico aí?", "Faça o pré-cadastro pelo seu link e peça a vistoria do local.", "Dá lucro? Não prometa faturamento nem prazo de retorno. Depende do local e do uso."], "aqua": ["Casa, condomínio ou comércio com conta de água alta.", "Quanto vem de água por mês?", "Explique o bloqueador de ar instalado depois do hidrômetro e encaminhe o pedido.", "Funciona mesmo? A iGreen informa redução de até 30%. O resultado varia por imóvel."], "bess": ["Empresa que gasta muito no horário de ponta ou não pode ficar sem energia.", "Quanto pesa o horário de ponta na conta da empresa?", "Peça as contas recentes e encaminhe para estudo.", "É complexo. O estudo mostra se vale antes de qualquer decisão."]};
 const FLUXO=["Faça os cursos da iGreen na Academy", "Assista ao vídeo do produto", "Leia como abordar e fale a pergunta em voz alta", "Mande para uma pessoa e anote no app"];
+const PERG={"green": ["Quanto veio a sua última conta de luz?", "A conta é de casa ou de comércio?", "Se desse para pagar menos na luz, sem obra e sem investir, você queria ver a simulação?", "Te explico as condições e o prazo, e já começamos o cadastro? Separa a conta de luz."], "livre": ["A sua empresa é ligada em média ou alta tensão?", "Quanto a empresa paga de energia por mês, mais ou menos?", "Vocês já estão no mercado livre de energia ou já receberam proposta?", "Me manda uma conta recente para a análise da iGreen?"], "placas": ["O imóvel é seu e tem telhado livre?", "Quanto vem a sua conta de luz por mês?", "Você quer gerar a sua própria energia no telhado?", "Me manda a conta de luz para eu pedir o projeto na iGreen?"], "solar": ["Você já pensou em colocar placas e parou no preço?", "O imóvel é seu e o telhado está livre?", "Se desse para instalar sem investimento inicial, você queria ver o contrato e o prazo?", "Me manda uma conta de luz para a análise na iGreen?"], "telecom": ["Quanto você paga no seu plano de celular hoje?", "O sinal pega bem onde você mora e trabalha?", "Um plano de 25 GB, com ligações e WhatsApp ilimitados, atende você?", "Quer trazer o seu número para o chip da iGreen?"], "seguros": ["O seu carro tem seguro hoje?", "Se já tem, quando vence?", "O que não pode faltar no seu seguro?", "Posso pedir uma cotação para você comparar?"], "club": ["Você usa algum clube de descontos hoje?", "Quando precisa de médico, como você resolve?", "Uma consulta pelo celular ajudaria você e a sua família?", "Vamos baixar o app iGreen Club agora?"], "mob": ["O seu negócio tem estacionamento para clientes?", "Algum cliente já perguntou onde carregar carro elétrico?", "O imóvel é seu ou precisa de autorização para instalar?", "Posso pedir a vistoria do local?"], "aqua": ["Quanto vem de água por mês?", "É casa, condomínio ou comércio? Costuma faltar água na região?", "Sabia que dá para instalar um bloqueador de ar depois do hidrômetro? Quer entender?", "Posso encaminhar o seu pedido?"], "bess": ["A empresa paga mais caro no horário de ponta?", "Quanto esse horário pesa na conta?", "Falta de energia atrapalha a operação?", "Posso levar as contas para um estudo?"]};
+const zap=t=>"https://wa.me/?text="+encodeURIComponent(t);
+async function card(id,el){const p=PRODUTOS.find(x=>x[0]===id),c=document.createElement("canvas"),g=c.getContext("2d"),im=new Image();c.width=1080;c.height=1350;
+im.src="/media/con_"+id+".webp";await Promise.all([im.decode().catch(()=>{}),document.fonts.load("800 80px Archivo").catch(()=>{})]);
+g.fillStyle="#000";g.fillRect(0,0,1080,1350);if(im.naturalWidth)g.drawImage(im,190,40,700,700);
+const wrap=(t,y,size,color,lh)=>{g.fillStyle=color;g.font="800 "+size+"px Archivo, system-ui, sans-serif";let l="";for(const w of t.split(" ")){const n=l?l+" "+w:w;if(g.measureText(n).width>920&&l){g.fillText(l,80,y);y+=lh;l=w}else l=n}g.fillText(l,80,y);return y};
+let y=wrap(p[1].toUpperCase(),800,38,"#B4F16E",46);y=wrap(GUIA[id][1],y+100,80,"#FFFFFF",88);
+wrap("Me chama que eu te explico.",y+90,40,"#A9C9B8",48);
+g.fillStyle="#22342A";g.fillRect(80,1214,920,2);g.fillStyle="#EEF7F1";g.font="700 30px Archivo, system-ui, sans-serif";g.fillText(user.name,80,1262);
+g.fillStyle="#A9C9B8";g.font="500 26px Archivo, system-ui, sans-serif";g.fillText("Licenciado Autorizado iGreen Energy (ID nº "+user.idn+")",80,1302);
+el.src=c.toDataURL("image/png");el.file=await new Promise(r=>c.toBlob(r,"image/png"))}
+async function shareCard(id){const el=$(".card");if(!el||!el.file)return;const f=new File([el.file],"rbgreen-"+id+".png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+const u=URL.createObjectURL(f),l=document.createElement("a");l.href=u;l.download=f.name;l.click();URL.revokeObjectURL(u)}
 const V={
 inicio(){const due_=due(),n=due_.length,done=DAYS.filter((_,i)=>db.days[i]).length,i=DAYS.findIndex((_,k)=>!db.days[k]),sc=score();
-return head("Olá, "+esc(user.name.split(" ")[0]),n?n+(n>1?" pessoas":" pessoa")+" para chamar hoje":"Nada atrasado. Bora chamar gente nova")+`<div class="body">
+return head("Olá, "+esc(user.name.split(" ")[0]),n?"Comece por quem está na sua agenda":"Agenda em dia. Bora chamar gente nova")+`<div class="body">
+<div class="hi"><div><b>${n}</b><span>${n===1?"pessoa":"pessoas"} para chamar hoje</span></div></div>
+<h2>Produtos</h2><div class="rail">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="/media/con_${p[0]}.webp" alt=""><b>${p[1].replace("Conexão ","")}</b></button>`).join("")}</div>
 <h2>O que você quer fazer?</h2><div class="acts">
 <button class="main" data-new>${ic(I.plus)}Novo contato</button>
 <button data-tab="hoje">${ic(I.hoje)}Ver agenda${n?" ("+n+")":""}</button>
 <button data-link>${ic(I.send)}Enviar meu link</button>
-<button data-tab="produtos">${ic(I.produtos)}Mandar um produto</button>
 <button data-tab="duvidas">${ic(I.duvidas)}Responder dúvida</button>
 <a class="btn" target="_blank" href="guia.pdf">${ic(I.doc)}Guia de conversão</a>
 <button data-page="calc">${ic(I.calc)}Simular meta</button>
@@ -277,7 +349,20 @@ return head("Olá, "+esc(user.name.split(" ")[0]),n?n+(n>1?" pessoas":" pessoa")
 ${n?`<h2>Chame agora</h2>${list(due_.slice(0,3))}`:""}
 <h2>Seu ritmo</h2><div class="score" style="margin-top:0"><div><b>${sc.talk}</b>${sc.talk===1?"conversa":"conversas"} em 7 dias</div><div><b>${sc.con} de 5</b>cadastros no mês, para o PRO</div></div>
 ${i>=0?`<button class="next" data-page="dias"><span><b>Dia ${i+1} de 10</b>${DAYS[i]}<div class="bar"><i style="width:${done*10}%"></i></div></span>${ic(I.go)}</button>`:""}</div>`},
-produtos(){return head("Produtos","Entenda, assista e mande para o cliente")+`<div class="body"><h2>Treinamento rápido</h2><div class="box"><ol style="margin-left:18px;font-size:14px">${FLUXO.map(t=>`<li>${t}</li>`).join("")}</ol><p class="mut" style="margin:8px 0">${PRODUTOS.filter(p=>db.days["p_"+p[0]]).length} de ${PRODUTOS.length} produtos estudados</p><a class="btn ghost wide" target="_blank" href="guia.pdf">Abrir o guia em PDF</a></div><h2>Produtos</h2>${PRODUTOS.map(p=>`<details class="prod" data-p="${p[0]}" ${openP===p[0]?"open":""}><summary>${p[1]}<small>${p[2]}</small></summary><div><p><b>Pergunte:</b> “${GUIA[p[0]][1]}”</p><p><b>Quem procurar:</b> ${GUIA[p[0]][0]}</p><p><b>Para virar cliente:</b> ${GUIA[p[0]][2]}</p><p><b>Se travar:</b> ${GUIA[p[0]][3]}</p><p class="mut">Sobre o produto: ${p[3]}</p><label style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" data-day="p_${p[0]}" ${db.days["p_"+p[0]]?"checked":""}>Já estudei este</label>${p[5]?`<p class="mut">Sua comissão: ${p[5]} (Academy, 17/12/2026. Só você vê isto.)</p>`:""}${videoId(p)?`<div class="video"><button class="btn ghost" data-play="${videoId(p)}">Ver vídeo</button></div>`:'<p class="mut">Vídeo em gravação.</p>'}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(prodMsg(p))}">${ic(I.wa)}Mandar no WhatsApp</a></div></details>`).join("")}
+produtos(){const img=p=>"/media/con_"+p[0]+".webp",seen=p=>db.days["p_"+p[0]],p=PRODUTOS.find(x=>x[0]===openP);
+if(p){const g=GUIA[p[0]],q=PERG[p[0]],v=videoId(p);return head(p[1],p[2],true)+`<div class="body"><div class="hero" style="margin-top:14px"><img src="${img(p)}" alt=""></div>
+<div class="how"><b>O que é</b>${p[3]}</div><div class="how"><b>Para quem é</b>${g[0]}</div>
+<h2>Vídeo</h2>${v?`<div class="video"><button class="poster" data-play="${v}"><img src="${img(p)}" alt=""><span>Assistir</span></button></div>`:`<div class="poster off"><img src="${img(p)}" alt=""><span>Vídeo em gravação</span></div>`}
+<h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 14px"><ol class="qs">${q.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
+<div class="how"><b>Se travar</b>${g[3]}</div><div class="how"><b>Quando disser sim</b>${g[2]}</div>
+<h2>Material para prospectar</h2><p class="mut" style="margin-bottom:10px">Mande para quem você conhece ou pediu contato. Retorno: no máximo 3, a cada 2 a 4 dias.</p><img class="card" alt="Card para divulgar ${p[1]} com o seu nome e ID" data-card="${p[0]}"><button class="full" data-share="${p[0]}">${ic(I.send)}Compartilhar imagem</button>
+<a class="btn ghost full" target="_blank" rel="noopener" href="${zap("Oi! Aqui é "+user.name+", Licenciado Autorizado iGreen Energy (ID nº "+user.idn+"). "+q[0])}">Mensagem de primeiro contato</a>
+<a class="btn ghost full" target="_blank" rel="noopener" href="${zap(prodMsg(p))}">Mensagem com a explicação</a>
+<a class="btn ghost full" target="_blank" rel="noopener" href="${zap("Oi! Conseguiu ver minha mensagem? Se quiser, te explico em poucas linhas. Se não for o momento, tudo bem.")}">Mensagem de retorno</a>
+${p[5]?`<p class="mut" style="margin-top:14px">Sua comissão: ${p[5]} (Academy, 17/12/2026. Só você vê isto.)</p>`:""}
+<label style="display:flex;gap:10px;align-items:center;margin:14px 0"><input type="checkbox" data-day="p_${p[0]}" ${seen(p)?"checked":""}>Já estudei este</label></div>`}
+return head("Produtos","Toque para aprender e mandar")+`<div class="body"><div class="grid">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="${img(p)}" alt="">${seen(p)?"<i>Estudado</i>":""}<b>${p[1]}</b><small>${p[2]}</small></button>`).join("")}</div>
+<h2>Treinamento rápido</h2><div class="box"><ol style="margin-left:18px;font-size:14px">${FLUXO.map(t=>`<li>${t}</li>`).join("")}</ol><p class="mut" style="margin:8px 0">${PRODUTOS.filter(seen).length} de ${PRODUTOS.length} produtos estudados</p><a class="btn ghost wide" target="_blank" href="guia.pdf">Abrir o guia em PDF</a></div>
 <h2>Como converter pelo app da iGreen</h2><details class="prod" open><summary>Do interesse ao cadastro<small>Vídeo passo a passo em gravação</small></summary><div><ol><li>Mande o seu link de simulação.</li><li>Cadastre pelo app iGreen Connect: Auto Conexão (o cliente preenche) ou Conexão (você preenche e ele valida no WhatsApp).</li><li>Acompanhe o cadastro no Connect e anote a etapa aqui.</li><li>Avise: o primeiro desconto chega entre 90 e 180 dias.</li></ol><button class="btn" data-link>Enviar ou copiar meu link</button></div></details></div>`},
 hoje(){const d=due(),later=db.contacts.filter(c=>active(c)&&(!c.next||c.next>today()));
 return head(d.length?`${d.length} ${d.length>1?"pessoas":"pessoa"} para chamar hoje`:"Tudo em dia",`${db.contacts.length} contato${db.contacts.length===1?"":"s"} na sua lista`)+`<div class="body">
@@ -313,7 +398,7 @@ if(!logged){$("#app").innerHTML=`<div class="login"><div class="brand">RB Green 
 if(!user){$("#app").innerHTML=`<div class="login"><h1>Falta só assinar</h1><p>Seu nome e ID vão no fim de cada mensagem.</p><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" autocomplete="name"></label><label>ID de licenciado<input name="idn" required inputmode="numeric" maxlength="12"></label><button class="wide">Começar</button></form></div>`;return}
 n.innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${t[0]===tab?'aria-current="page"':""}>${ic(I[t[0]])}${t[1]}</button>`).join("");
 $("#app").innerHTML=V[tab]()+(tab==="hoje"||tab==="contatos"?`<button class="fab" data-new>${ic(I.plus)}Novo</button>`:"");
-if(tab==="contatos")found();if(tab==="duvidas")faq();if(page==="calc")calc()}
+if(tab==="contatos")found();if(tab==="duvidas")faq();if(page==="calc")calc();const cd=$(".card");if(cd)card(cd.dataset.card,cd)}
 
 const sheet=$("#sheet");
 const hd=t=>`<div class="hd"><h3>${t}</h3><button class="text" data-close aria-label="Fechar">${ic(I.x)}</button></div>`;
@@ -343,9 +428,11 @@ else if(f.id==="note"){const c=find(f.dataset.id);await touch(c,d.x.trim());open
 else{d.next=d.next||null;d.hora=d.hora||"";const id=+f.dataset.id;if(id){await run(sb.from("contacts").update(d).eq("id",id));Object.assign(find(id),d)}else db.contacts.push(await run(sb.from("contacts").insert(d).select("id,name,phone,type,stage,next,hora,note,log").single()));sheet.close();render();say("Contato salvo.")}}
 finally{b.disabled=false}});
 document.addEventListener("click",async e=>{if(e.target===sheet){sheet.close();return}const b=e.target.closest("button");if(!b)return;const a=b.dataset;
-if(a.tab){tab=a.tab;page="";render();scrollTo(0,0)}
+if(a.share){await shareCard(a.share)}
+else if(a.prod){openP=a.prod;tab="produtos";page="";render();scrollTo(0,0)}
+else if(a.tab){tab=a.tab;page="";openP="";render();scrollTo(0,0)}
 else if(a.page){tab="mais";page=a.page;render();scrollTo(0,0)}
-else if("back" in a){page="";render()}
+else if("back" in a){page="";openP="";render()}
 else if(a.filter){filter=a.filter;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));found()}
 else if(a.cat){cat=a.cat;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));faq()}
 else if("new" in a)newContact();
@@ -368,7 +455,7 @@ else if("export" in a){const u=URL.createObjectURL(new Blob([JSON.stringify(db,n
 else if("out" in a){await sb.auth.signOut();logged=false;user=db=null;page="";tab="inicio";render()}});
 document.addEventListener("click",e=>{const l=e.target.closest("#send,[data-sent]");if(l){const c=find(l.dataset.id||l.dataset.sent);touch(c,"Mensagem aberta no WhatsApp").then(render)}});
 document.addEventListener("input",e=>{const id=e.target.id;if(id==="msg")$("#send").href=wa(find(e.target.dataset.id),e.target.value);if(["casas","com","pro"].includes(id))calc();else if(id==="q"){query=e.target.value;found()}else if(id==="fq"){fq=e.target.value;faq()}});
-document.addEventListener("change",async e=>{const k=e.target.dataset.day;if(k!==undefined){db.days[k]=e.target.checked;if(k.startsWith("p_"))openP=k.slice(2);render();await run(sb.from("profiles").upsert({name:user.name,idn:user.idn,days:db.days}))}});
+document.addEventListener("change",async e=>{const k=e.target.dataset.day;if(k!==undefined){db.days[k]=e.target.checked;render();await run(sb.from("profiles").upsert({name:user.name,idn:user.idn,days:db.days}))}});
 render();
 sb.auth.getSession().then(({data})=>{if(data.session)enter()});
 </script>
