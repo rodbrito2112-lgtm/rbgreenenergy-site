@@ -963,7 +963,7 @@ $('#conta')?.addEventListener('input', e => { st.conta = +e.target.value; calc()
 $('#chips')?.addEventListener('click', e => { const b = e.target.closest('button'); if (b){ st.conta = +b.dataset.v; calc(); } });
 
 /* quiz do cliente v2 (roteiro: 01-associados/Quiz_site_cliente_v2.md, aprovado pela diretoria em 20/12/2026). Nada é guardado: as respostas ficam na memória da página e só vão no texto do WhatsApp, por clique da pessoa. */
-const QMIN = {'Light': 300, 'Enel Rio': 200, 'Energisa Minas Rio': 100};   // mínimo compensável (regras da iGreen, 11/2026)
+const QMIN = {'Light': 100, 'Enel Rio': 200, 'Energisa Minas Rio': 100};   // mínimo compensável (Light: 100, informado pelo Rodrigo em 30/12/2026; demais: regras da iGreen, 11/2026)
 const QDISP = 30;   // sem o tipo de ligação, estimativa com o monofásico (custo de disponibilidade de 30 kWh), como no "Teste sua conta"
 const QT = [['Casa', 'casa', '', 'uma casa'], ['Apartamento', 'apartamento', '', 'um apartamento'], ['Comércio', 'comércio', '', 'um comércio'], ['Empresa', 'empresa', '', 'uma empresa'], ['Rural', 'rural', '', 'um imóvel rural'], ['Condomínio', 'condomínio', 'área comum', 'um condomínio']];
 const QF = [['Até R$ 200', 150], ['R$ 200 a 400', 300], ['R$ 400 a 700', 550], ['R$ 700 a 1.000', 850], ['R$ 1.000 a 1.500', 1250], ['Acima de R$ 1.500', 1500]];   // ponto médio da faixa; acima de 1.500 usa 1.500 (pedido do Rodrigo, 20/12)
@@ -998,7 +998,6 @@ function qRes(){
   if (z.sit === 'ns' || !F || F.n > 1 || z.tip === 'rural') return 'D';
   const min = QMIN[F.nomes] || 0;
   if (min && z.kwh && z.kwh - QDISP < min) return 'B';
-  if (!z.kwh && F.nomes === 'Light' && z.conta && z.conta <= 300) return 'B';
   return 'A';
 }
 const qCid = () => qz().ci >= 0 ? MUN[qz().ci][0] + '/' + MUN[qz().ci][1] : '';
@@ -1102,7 +1101,7 @@ function quiz(){
       leg = '<p>O primeiro desconto leva cerca de 90 a 180 dias para começar.</p>'
         + (c.m ? '<p>* Com o desconto: conta da distribuidora + boleto iGreen, somados; estimativa, o seu Termo define o valor real. Ilustração com ' + (z.fx >= 0 ? 'o meio da faixa que você escolheu' : 'o valor que você informou') + '.</p>' : '')
         + '<p>Estimativa ilustrativa, não é garantia. ' + SIMSRC + ' Vale o seu Termo de Aceite. Você pode receber dois boletos.' + (z.kwh > 1000 ? ' Em consumo acima de 1.000 kWh, o desconto pode chegar a até 14%.' : '') + '</p>'
-        + '<p>' + qFid() + (qRJ() ? ' Mínimo de consumo compensável: Light 300 kWh, Enel 200 kWh, Energisa 100 kWh (regras da iGreen, 11/2026).' : '') + '</p>'
+        + '<p>' + qFid() + (qRJ() ? ' Mínimo de consumo compensável: Light 100 kWh, Enel 200 kWh, Energisa 100 kWh (sujeito à análise da iGreen).' : '') + '</p>'
         + '<p>' + AVISOS + '</p><p>O cadastro é no site oficial da iGreen; o que você preencher lá vai para a iGreen, não para este site.</p>';
     } else if (r === 'B'){
       h += '<h3 class="qh">Sua conta está perto do limite. Vale conferir com a conta na mão.</h3><p>Se o kWh ficar abaixo do mínimo da sua distribuidora, eu te falo na hora e não te faço perder tempo.' + (c.m ? ' Se passar, a economia pode ser de ' + qAte() + brl(c.m) + ' por mês' + AST + '.' : '') + '</p><p class="qbox">Sua conta precisa de uma análise individual antes de confirmarmos a economia.</p>' + link + 'Solicitar análise</a><p class="upn">Pelo WhatsApp, sem compromisso.</p><button class="back" data-qnew>Verificar outro imóvel</button>';
@@ -1388,7 +1387,7 @@ const LIBS = {
   pdf: [[VEN + 'pdfjs/pdf.min.js', 'sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ=='], [VEN + 'pdfjs/pdf.worker.min.js', 'sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw==']],
   ocr: [[VEN + 'tesseract/tesseract.min.js', 'sha256-qOKZGNCYsrBuEBK9rv+0rsBEXF1WVHCQI+C9H0QqgOg=']]
 };
-const MINKWH = {'Light': 300, 'Enel Rio': 200, 'Energisa Minas Rio': 100};   // mínimo de kWh COM a iGreen (energia compensável), Plano comercial v1 (regras da Academy)
+const MINKWH = {'Light': 100, 'Enel Rio': 200, 'Energisa Minas Rio': 100};   // mínimo de kWh COM a iGreen (energia compensável), Plano comercial v1 (regras da Academy)
 const DISP = {MONO: [30, 'monofásico'], BI: [50, 'bifásico'], TRI: [100, 'trifásico']};   // custo de disponibilidade
 const loaded = {};
 const load = ([src, sri]) => loaded[src] || (loaded[src] = new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.integrity = sri; e.crossOrigin = 'anonymous'; e.onload = ok; e.onerror = no; document.head.append(e); }));
