@@ -91,7 +91,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}
 .steps button{background:none;color:var(--mut);border-radius:0;border-top:6px solid var(--line);padding:6px 0 0;min-height:48px;align-items:flex-start;font-size:11px;font-weight:600}
 .steps button:hover{background:none;color:var(--ink)}
 .steps button.done{border-top-color:var(--green)}.steps button[aria-current]{color:var(--green-2);font-weight:800}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.four button{padding:0 2px;font-size:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.four.tres{grid-template-columns:repeat(3,1fr)}.redia{margin-top:8px}.redia input{margin-top:0;min-width:0;flex:1 1 0;padding:10px 8px}.redia button{flex:none}.four button{padding:0 2px;font-size:14px}
 .inline{display:flex;gap:8px}.inline input{margin:0;flex:1}
 .log{list-style:none;font-size:14px}.log li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:12px}.log time{color:var(--mut);flex:none;font-variant-numeric:tabular-nums}
 textarea{min-height:128px;resize:vertical;line-height:1.45;font-size:15px}
@@ -336,7 +336,7 @@ const PRIV=`<p style="margin-bottom:10px"><b>Quem responde:</b> Rodrigo Brito, L
 <p style="margin-bottom:10px"><b>Por quanto tempo:</b> até você apagar ou sair do time. Na saída, apagamos tudo em até 15 dias.</p>
 <p style="margin-bottom:10px"><b>Direitos:</b> você ou seu contato pode ver, corrigir, apagar ou saber com quem o dado foi compartilhado. É só pedir no e-mail acima.</p>`;
 
-const LABEL={Cliente:{Novo:"Novo",Conversando:"Conversando",Simulou:"Simulou",Cadastrou:"Cadastrou",Ativado:"Ativado",Parado:"Parado"},Licenciado:{Novo:"Novo",Conversando:"Conversando",Simulou:"Apresentei",Cadastrou:"Entrou",Ativado:"Ativo",Parado:"Parado"}};
+const LABEL={Cliente:{Novo:"Novo",Conversando:"Conversando",Simulou:"Simulou",Cadastrou:"Cadastrou",Ativado:"Ativado",Parado:"Encerrado"},Licenciado:{Novo:"Novo",Conversando:"Conversando",Simulou:"Apresentei",Cadastrou:"Entrou",Ativado:"Ativo",Parado:"Encerrado"}};
 const lab=c=>LABEL[c.type][c.stage];
 const link=()=>links().sim||"";
 const lkey=id=>id==="green"?"sim":id;
@@ -658,17 +658,19 @@ function show(html){sheet.innerHTML=`<div class="sheet">${html}</div>`;if(!sheet
 function form(c){const opt=(a,v,l)=>a.map(t=>`<option value="${t}" ${t===v?"selected":""}>${l?l[t]:t}</option>`).join("");
 return`<form id="f" data-id="${c.id||""}"><label>Nome<input name="name" required maxlength="80" value="${esc(c.name)}"></label><label>WhatsApp com DDD<input name="phone" type="tel" maxlength="20" value="${esc(c.phone)}"></label><div class="two"><label>Tipo<select name="type">${opt(["Cliente","Licenciado"],c.type)}</select></label><label>Etapa<select name="stage">${opt(STAGES,c.stage,LABEL[c.type])}</select></label></div><label>Conexão de interesse<select name="product">${PRODUTOS.map(p=>`<option value="${p[0]}" ${p[0]===(c.product||"green")?"selected":""}>${curto(p)}</option>`).join("")}</select></label><div class="two"><label>Agendar para<input type="date" name="next" value="${esc(c.next||"")}"></label><label>Horário<input type="time" name="hora" value="${esc(c.hora||"")}"></label></div><label>Anotação (sem CPF nem dados da conta)<input name="note" maxlength="200" value="${esc(c.note)}"></label><button class="wide">Salvar</button></form>`}
 function openContact(c){const i=STAGES.indexOf(c.stage),m=models(c);
-show(hd(esc(c.name))+`<p class="mut">${esc(c.type)}${c.phone?" · "+esc(c.phone):""}${when(c)?" · "+when(c):c.stage==="Parado"?" · Parado":""}${c.note?" · "+esc(c.note):""}</p>
+show(hd(esc(c.name))+`<p class="mut">${esc(c.type)}${c.phone?" · "+esc(c.phone):""}${when(c)?" · "+when(c):c.stage==="Parado"?" · Encerrado"+((c.log||[])[0]&&/^Encerrado: /.test(c.log[0].x)?" ("+esc(c.log[0].x.slice(11))+")":""):""}${c.note?" · "+esc(c.note):""}</p>
 <h2>Etapa</h2><div class="steps">${STAGES.slice(0,5).map((st,k)=>`<button data-step="${st}" data-id="${c.id}" class="${c.stage!=="Parado"&&k<=i?"done":""}" ${st===c.stage?'aria-current="step"':""}>${LABEL[c.type][st]}</button>`).join("")}</div>
 <h2>Mensagem</h2><div class="chips" role="group" aria-label="Modelo">${m.map((x,k)=>`<button data-model="${k}" data-id="${c.id}" aria-pressed="${k===0}">${x[0]}</button>`).join("")}</div>
 <textarea id="msg" data-id="${c.id}" aria-label="Texto da mensagem">${esc(m[0][1])}</textarea>
 <a class="btn wide" id="send" data-id="${c.id}" target="_blank" rel="noopener" href="${esc(wa(c,m[0][1]))}" style="margin-top:8px">${ic(I.wa)}Abrir no WhatsApp</a>
-<h2>Já falei. Chamar de novo:</h2><div class="four">${[[1,"Amanhã"],[3,"3 dias"],[7,"7 dias"],[30,"30 dias"]].map(x=>`<button class="ghost" data-done="${c.id}" data-n="${x[0]}">${x[1]}</button>`).join("")}</div>
+<h2>${c.stage==="Parado"?"Retomar. Chamar de novo:":"Já falei. Chamar de novo:"}</h2><div class="four tres">${[[1,"Amanhã"],[3,"3 dias"],[5,"5 dias"],[7,"7 dias"],[15,"15 dias"],[30,"30 dias"]].map(x=>`<button class="ghost" data-done="${c.id}" data-n="${x[0]}">${x[1]}</button>`).join("")}</div>
+<form id="redia" data-id="${c.id}" class="inline redia"><input type="date" name="dia" required min="${today()}" aria-label="Escolher o dia"><input type="time" name="hora" aria-label="Hora (opcional)"><button>Marcar</button></form>
 ${c.next&&active(c)?`<button class="ghost wide" data-cal="${c.id}" style="margin-top:8px">Pôr na agenda do celular</button>`:""}
+${c.stage!=="Parado"?`<h2>Não vou mais chamar</h2><div class="four tres">${[["Já atendido","Já atendi"],["Não quis","Não quis"],["Descartado","Descartar"]].map(x=>`<button class="ghost" data-fim="${c.id}" data-r="${x[0]}">${x[1]}</button>`).join("")}</div><div id="fim"></div>`:""}
 <h2>Histórico</h2><form id="note" data-id="${c.id}" class="inline"><input name="x" required maxlength="140" placeholder="Anotar o que a pessoa disse" aria-label="Nova anotação"><button>Anotar</button></form>
 ${(c.log||[]).length?`<ul class="log" style="margin-top:10px">${c.log.map(l=>`<li><time>${br(l.d)}</time><span>${esc(l.x)}</span></li>`).join("")}</ul>`:'<p class="mut" style="margin-top:8px">Nada anotado ainda.</p>'}
 ${c.type==="Cliente"&&c.stage==="Ativado"?`<button class="wide" data-refer="${c.id}" style="margin-top:14px">Anotar indicação de ${esc(firstName(c.name))}</button>`:""}
-<details style="margin-top:18px"><summary>Editar dados</summary><div>${form(c)}<button class="text danger wide" style="margin-top:8px" data-del="${c.id}">Apagar contato</button>${c.stage!=="Parado"?`<button class="text wide" data-step="Parado" data-id="${c.id}">Marcar como parado</button>`:""}</div></details>`)}
+<details style="margin-top:18px"><summary>Editar dados</summary><div>${form(c)}<button class="text danger wide" style="margin-top:8px" data-del="${c.id}">Apagar contato</button></div></details>`)}
 function newContact(pre={}){show(hd("Novo contato")+(navigator.contacts&&navigator.contacts.select?'<button class="ghost wide" data-pick style="margin-bottom:14px">Puxar da agenda do celular</button>':"")+form({name:"",phone:"",type:tab==="contatos"?kind:"Cliente",stage:"Novo",next:today(),hora:"",note:"",...pre}))}
 
 async function enter(){logged=true;await load();tab="inicio";page="";render()}
@@ -691,6 +693,8 @@ else if(f.dataset.kind){const k=f.dataset.kind;await run(sb.rpc("add_entry",{p_m
 else if(f.id==="entry"){const r={p_member:f.dataset.who,p_kind:d.kind,p_product:d.product,p_qty:Math.max(1,num(d.qty)),p_month:d.month+"-01",p_value:num(d.value)};if(d.kind==="pagamento"&&!r.p_value){say("Informe o valor pago.");return}await run(sb.rpc("add_entry",r));await team();say("Lançado.")}
 else if(f.id==="rates"){await run(sb.rpc("set_rates",{p_user:f.dataset.who,p_role:d.role,p_fixed:num(d.fixed),p_prod:lerProd(d,"v"),p_lic:num(d.lic)}));await team();say("Salvo.")}
 else if(f.id==="rule"){const r={p_fixed:num(d.fixed),p_prod:lerProd(d,"v"),p_lic:num(d.lic)};await run(sb.rpc("set_rule",r));await load();say("Regra salva.")}
+else if(f.id==="fimf"){const c=find(f.dataset.id),o=(d.x||"").trim();await touch(c,"Encerrado: "+f.dataset.r+(o?". "+o:""),{stage:"Parado"});sheet.close();render();say("Encerrado. Saiu das pendências.")}
+else if(f.id==="redia"){const c=find(f.dataset.id);if(d.dia<today()){say("Escolha hoje ou um dia à frente.");return}await touch(c,c.stage==="Parado"?"Retomei o contato":"Falei com a pessoa",{next:d.dia,hora:d.hora||"",...(c.stage==="Parado"?{stage:"Conversando"}:{})});sheet.close();render();say("Marcado. Voltar em "+br(d.dia)+(d.hora?" às "+d.hora:"")+".")}
 else if(f.id==="note"){const c=find(f.dataset.id);await touch(c,d.x.trim());openContact(c);render()}
 else{d.next=d.next||null;d.hora=d.hora||"";const id=+f.dataset.id;if(id){await run(sb.from("contacts").update(d).eq("id",id));Object.assign(find(id),d)}else db.contacts.push(await run(sb.from("contacts").insert(d).select("id,name,phone,type,stage,next,hora,note,log,product").single()));sheet.close();render();say("Contato salvo.")}}
 finally{b.disabled=false}});
@@ -746,7 +750,8 @@ else if("close" in a)sheet.close();
 else if("priv" in a)show(hd("Privacidade")+PRIV);
 else if("eye" in a){const i=$('#login [name=password]');i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Mostrar senha":"Esconder senha"}
 else if("pick" in a){try{const[p]=await navigator.contacts.select(["name","tel"]);if(p){$("#f [name=name]").value=(p.name&&p.name[0])||"";$("#f [name=phone]").value=(p.tel&&p.tel[0])||""}}catch(_){}}
-else if(a.done){const next=addDays(+a.n);await touch(find(a.done),"Falei com a pessoa",{next});sheet.close();render();say("Marcado. Voltar em "+br(next)+".")}
+else if(a.fim){$("#fim").innerHTML=`<form id="fimf" data-id="${a.fim}" data-r="${a.r}" class="inline"><input name="x" maxlength="120" placeholder="${a.r}. Observação (opcional)" aria-label="Observação"><button>Encerrar</button></form>`;$("#fim input").focus()}
+else if(a.done){const c=find(a.done),next=addDays(+a.n);await touch(c,c.stage==="Parado"?"Retomei o contato":"Falei com a pessoa",c.stage==="Parado"?{next,stage:"Conversando"}:{next});sheet.close();render();say("Marcado. Voltar em "+br(next)+".")}
 else if(a.del){if(confirm("Apagar este contato? Não dá para desfazer.")){await run(sb.from("contacts").delete().eq("id",+a.del));db.contacts=db.contacts.filter(c=>c.id!==+a.del);sheet.close();render();say("Contato apagado.")}}
 else if(a.copy){const t=faqs()[+a.copy][2]+"\n\n"+sign();navigator.clipboard?.writeText(t).then(()=>say("Resposta copiada."),()=>say("Não deu para copiar."))}
 else if("export" in a){const u=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="rbgreen-contatos.json";l.click();URL.revokeObjectURL(u)}
