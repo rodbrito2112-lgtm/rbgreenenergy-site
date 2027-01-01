@@ -4,6 +4,7 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("fx")</script>
 <link rel="stylesheet" href="/vendor/fonts/fonts.css">
 <style>
 :root{color-scheme:dark;
@@ -369,8 +370,8 @@ details.saber>summary{cursor:pointer;font-weight:700;font-size:17px}details.sabe
 @media(min-width:1000px){
  .hero.lic .htopo{grid-template-columns:minmax(0,1fr) minmax(0,500px);align-items:start;gap:56px}
  .hero.lic .htopo>div{max-width:none}
- #como-funciona .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:48px;align-items:start}
- #como-funciona .wrap>*{grid-column:1/-1}
+ #como-funciona .sty-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:48px;align-items:start}
+ #como-funciona .sty-in>h2,#como-funciona .sty-bar{grid-column:1/-1}
  #como-funciona #usina{grid-column:1;grid-row:2/span 2;max-width:none;margin-top:6px}
  #como-funciona .pass4{grid-column:2;grid-row:2;grid-template-columns:minmax(0,1fr);margin-top:6px;gap:10px}
  #como-funciona .p4c li{grid-template-columns:44px 36px 1fr;grid-template-areas:"ic n t";padding:14px 16px;gap:0 12px}
@@ -507,6 +508,35 @@ header{backdrop-filter:none;background:var(--deep)}
 .tr-val{grid-column:2;grid-row:2;text-align:left;margin:6px 0 0}.tr-val em{display:inline;font-size:26px}.tr-val span{display:inline;margin-left:6px}
 .tr-info{display:contents}.tr-info h3{grid-column:2;grid-row:1;font-size:20px;align-self:end}
 .tr-req{grid-column:2;grid-row:3}.tr-xp{grid-column:2;grid-row:4;margin-top:8px}}
+
+/* v5.12 movimento: transição entre páginas, título com máscara, scrollytelling, foto viva. Só com .fx (sem "reduzir movimento"); sem JS tudo fica visível */
+@view-transition{navigation:auto}
+header{view-transition-name:topo}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@keyframes fxsafe{to{opacity:1}}
+.fx main h1:not(.mk){opacity:0;animation:fxsafe 0s 1.4s forwards}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0 .1em;margin:-.06em 0 -.1em}
+h1 .w>span{display:inline-block;transform:translateY(105%);animation:mkup .62s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:calc(var(--l,0) * 90ms + 60ms)}
+@keyframes mkup{to{transform:none}}
+.fx .opimg,.fx [data-viva]{transition:none}
+.fx img[data-viva]{transform:scale(calc(1.1 - var(--vv,0) * .06)) translateY(calc(var(--vy,0) * 1px));will-change:transform}
+.fx [data-viva=p]{transform:translateY(calc(var(--vy,0) * 1px))}
+.fx .sty .pass4 li,.fx .sty .tr,.fx .pts>.pt{transition:opacity .35s ease,transform .35s ease}
+.fx .sty:not(.done) .pass4 li:not(.on),.fx .sty:not(.done) .tr:not(.on),.fx .sty:not(.done) .pts>.pt:not(.on){opacity:.28}
+.fx .sty .tr-bar{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.75,.2,1)}
+.fx .sty.pin:not(.done) .tr:not(.on) .tr-bar{transform:scaleY(.12)}
+.fx .sty .tr-pin,.fx .sty .tr-val{transition:opacity .35s ease,transform .35s ease}
+.fx .sty.pin:not(.done) .tr:not(.on) .tr-pin,.fx .sty.pin:not(.done) .tr:not(.on) .tr-val{transform:translateY(40px)}
+.fx .sty .pts>.pt.on,.fx .sty .pass4 li.on{transform:none}
+.fx .sty:not(.done) .pass4 li:not(.on),.fx .sty:not(.done) .pts>.pt:not(.on){transform:translateY(10px)}
+.sty-bar{display:none}
+@media (min-width:1000px) and (min-height:720px){
+ .fx .sty.pin{height:calc(var(--sty-h,200) * 1vh)}
+ .fx .sty.pin>.sty-in{position:sticky;top:calc(var(--hdr,80px) + 16px)}
+ .fx .sty.pin .sty-bar{display:block;height:3px;border-radius:3px;background:var(--edge);margin-top:18px;overflow:hidden}
+ .fx .sty.pin .sty-bar i{display:block;height:100%;background:var(--sol);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+}
 </style>
 <title>Energia solar por assinatura no RJ: 8% a 10% de desconto</title>
 <meta name="description" content="Energia solar por assinatura no RJ: de 8% a 10% de desconto na conta de luz, sem placa e sem obra. Sem fidelidade e sem multa, exceto no plano de 360 dias.">
@@ -1528,6 +1558,50 @@ if (calc) calc.addEventListener('change', () => { if (!calc.dataset.ckd) { calc.
     if (re.test(t)) { if (!dado) { dado = true; track(ev); } } else dado = false;
   }).observe(el, { childList: true, subtree: true });
 });
+})();
+</script>
+<script>
+/* v5.12 movimento: tudo só quando <html class="fx"> */
+(() => {
+  const H = document.documentElement; if (!H.classList.contains('fx')) return;
+  // título com máscara: cada palavra sobe de trás de uma máscara; palavras da mesma linha sobem juntas
+  const h1 = [...document.querySelectorAll('main h1')].find(h => h.offsetParent);
+  if (h1) {
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const w = document.createElement('span'); w.className = 'w'; const i = document.createElement('span'); i.textContent = t; w.append(i); f.append(w); } });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1) walk(c);
+    });
+    h1.setAttribute('aria-label', h1.textContent.trim()); walk(h1);
+    let top = null, l = -1; h1.querySelectorAll('.w').forEach(w => { const t = w.offsetTop; if (t !== top) { top = t; l++; } w.style.setProperty('--l', l); });
+    h1.classList.add('mk');
+  }
+  // cabeçalho fixo: altura para o sticky
+  const hd = document.querySelector('header'); const setH = () => H.style.setProperty('--hdr', (hd ? hd.offsetHeight : 80) + 'px'); setH(); addEventListener('resize', setH);
+  // scrollytelling
+  const big = matchMedia('(min-width:1000px) and (min-height:720px)');
+  const stys = [...document.querySelectorAll('[data-sty]')].map(el => {
+    const items = [...el.querySelectorAll('.pass4 > li, .trilha > .tr, .pts > .pt')];
+    const bar = document.createElement('div'); bar.className = 'sty-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>'; el.firstElementChild.append(bar);
+    el.style.setProperty('--sty-h', 100 + items.length * 18);
+    return {el, items};
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !big.matches) { e.target.classList.add('on'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -18% 0px'});
+  const mode = () => stys.forEach(({el, items}) => { el.classList.toggle('pin', big.matches); if (!big.matches) items.forEach(i => io.observe(i)); });
+  mode(); big.addEventListener('change', mode);
+  // foto viva
+  const vivas = [...document.querySelectorAll('[data-viva]')];
+  let tick = false;
+  const frame = () => { tick = false; const vh = innerHeight;
+    if (big.matches) stys.forEach(({el, items}) => { const r = el.getBoundingClientRect(); const run = r.height - vh * .62; const p = Math.min(1, Math.max(0, (-r.top + vh * .25) / run));
+      el.style.setProperty('--p', p.toFixed(3)); const n = Math.min(items.length, Math.floor(p * items.length * 1.02) + (r.top < vh * .6 ? 1 : 0));
+      items.forEach((it, k) => it.classList.toggle('on', k < n)); el.classList.toggle('done', p >= 1); });
+    vivas.forEach(v => { const r = v.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const c = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); const k = Math.max(-1, Math.min(1, c));
+      v.style.setProperty('--vv', (1 - Math.abs(k)).toFixed(3)); v.style.setProperty('--vy', (k * (v.dataset.viva === 'p' ? 24 : 14)).toFixed(1)); });
+  };
+  const ask = () => { if (!tick) { tick = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); frame();
 })();
 </script>
 </body>
