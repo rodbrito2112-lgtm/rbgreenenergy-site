@@ -539,9 +539,21 @@ return{p,l,pend,pendV:valor(pend),pendN:qtd(pend),pagar:Math.max(0,saldo(l)),ven
 fila:PRODUTOS.reduce((t,k)=>t+num(w[k[0]])*num((p.pay_prod||{})[k[0]]),0),filaN:Object.values(w).reduce((a,b)=>a+num(b),0),
 dias:p.last_day?Math.round((new Date(today())-new Date(p.last_day))/864e5):null}}
 const parado=r=>r.dias===null?(r.p.contacts?"":'<em class="tag late">sem contatos ainda</em>'):r.dias>=7?`<em class="tag late">sem registro há ${r.dias} dias</em>`:"";
+const ativadoEm=c=>{const e=(c.log||[]).find(x=>x.x==="Etapa: Ativado");return e?e.d:""};
+const vendido=c=>c.type==="Cliente"&&(c.stage==="Ativado"||(c.stage==="Parado"&&/^Encerrado: Já atend/.test(((c.log||[]).find(x=>/^Encerrado: /.test(x.x||""))||{}).x||"")));
+const aPagarEquipe=()=>equipe.reduce((t,p)=>t+Math.max(0,saldo(de(p.user_id))),0);
+function resultado(){const m=today().slice(0,7),meus=db.contacts.filter(c=>vendido(c)&&ativadoEm(c).slice(0,7)===m),
+vs=equipe.filter(x=>x.role==="vendedor"&&ativo(x)).map(p=>resumo(p,m)),
+ve=noMes(ledger,m).filter(e=>e.kind==="venda"&&e.member!==session_id),eq=vendas(ve),pend=vs.reduce((t,x)=>t+x.pend.filter(k=>k.k!=="lic").reduce((a,k)=>a+k.qty,0),0),pagar=aPagarEquipe(),tem=vs.length||eq||pagar,dir=meus.length,
+por=PRODUTOS.map(p=>[curto(p),meus.filter(c=>(c.product||"green")===p[0]).length,ve.filter(e=>e.product===p[0]).reduce((t,e)=>t+e.qty,0)]).filter(x=>x[1]||x[2]);
+return`<section class="goal"><div class="goal-h"><span>Resultado de ${mesLongo(m)}</span>${tem?`<span>a pagar à equipe: ${rs(pagar)}</span>`:""}</div><div class="goal-n"><b>${dir+eq}</b><span>${dir+eq===1?"cliente ativado":"clientes ativados"}</span></div>
+${stat3(tem?[[dir,"vendas diretas, feitas por você"],[eq,"da força de vendas, confirmadas"],[pend,"da equipe para você confirmar"]]:[[dir,"vendas diretas, feitas por você"],[0,"da força de vendas"],[equipe.length,equipe.length===1?"pessoa na equipe":"pessoas na equipe"]])}
+${por.length?`<details class="fold" style="margin-top:12px"><summary>Por Conexão</summary><div><div class="list">${por.map(x=>`<div class="row" style="cursor:default"><span>${x[0]}<small>${pl(x[1],"direta","diretas")} · ${x[2]} da equipe</small></span><span class="val">${x[1]+x[2]}</span></div>`).join("")}</div></div></details>`:""}
+${pend?`<button class="text" data-page="time" style="margin-top:8px">Confirmar as ${pend===1?"1 venda":pend+" vendas"} da equipe${ic(I.go)}</button>`:tem?`<button class="text" data-page="time" style="margin-top:8px">Abrir a equipe${ic(I.go)}</button>`:""}
+<p class="mut" style="margin-top:8px;font-size:13px">Diretas: clientes seus marcados como ativados no mês. Equipe: vendas que você confirmou no mês.</p></section>`}
 function equipeCard(){if(!equipe.length)return"";const m=today().slice(0,7),vs=equipe.filter(x=>x.role==="vendedor"&&ativo(x)).map(p=>resumo(p,m)),T=k=>vs.reduce((t,x)=>t+x[k],0);
 if(!vs.length)return`<h2>Sua equipe</h2><div class="list">${row("time","Minha equipe",pl(equipe.length,"licenciado convidado","licenciados convidados"))}</div>`;
-return`<h2>Sua equipe em ${mesLongo(m)}</h2><button class="goal" data-page="time" style="margin-top:0">${stat3([[T("vend"),"vendas confirmadas"],[T("pendN"),"para você confirmar"],[rs(T("pagar")),"a pagar"]])}<span class="more">Abrir o painel da equipe${ic(I.go)}</span></button>`}
+return`<h2>Sua equipe em ${mesLongo(m)}</h2><button class="goal" data-page="time" style="margin-top:0">${stat3([[T("vend"),"vendas confirmadas"],[T("pendN"),"para você confirmar"],[rs(aPagarEquipe()),"a pagar"]])}<span class="more">Abrir o painel da equipe${ic(I.go)}</span></button>`}
 function nos(){const m=new Map(cadeia.map(x=>[x.user_id,{...x}]));equipe.forEach(e=>{if(!m.has(e.user_id))m.set(e.user_id,{user_id:e.user_id,leader:session_id,name:e.name||e.email||"",role:e.role,active:ativo(e),depth:1,last_day:e.last_day||""})});return[...m.values()]}
 function arvore(){const todos=nos(),filhos=id=>todos.filter(x=>x.leader===id).sort((a,b)=>(a.role==="vendedor"?0:1)-(b.role==="vendedor"?0:1)||String(a.name).localeCompare(String(b.name))),
 abaixo=id=>filhos(id).reduce((t,x)=>t+1+abaixo(x.user_id),0),C=f=>todos.filter(f).length,
@@ -557,12 +569,12 @@ ${stat3([[C(x=>x.depth===1&&x.role==="vendedor"),"vendedores diretos"],[C(x=>x.d
 function painel(){const m=mesSel||today().slice(0,7);
 if(!equipe.length)return'<div class="empty"><b>Sua equipe começa com um convite</b><p class="mut" style="margin:0">Convide um vendedor ou um licenciado. Cada um entra com o próprio login e você acompanha tudo aqui.</p></div>';
 const vs=equipe.filter(x=>x.role==="vendedor"&&ativo(x)).map(p=>resumo(p,m)).sort((a,b)=>b.vend-a.vend||b.pendN-a.pendN||b.filaN-a.filaN),ls=equipe.filter(x=>x.role!=="vendedor"&&ativo(x)),inat=equipe.filter(x=>!ativo(x)),
-T=k=>vs.reduce((t,x)=>t+x[k],0),ids=new Set(vs.map(x=>x.p.user_id)),todos=ledger.filter(e=>ids.has(e.member)),max=Math.max(1,...vs.map(x=>x.vend)),prim=vs.find(x=>x.pendN);
+T=k=>vs.reduce((t,x)=>t+x[k],0),PG=aPagarEquipe(),ids=new Set(vs.map(x=>x.p.user_id)),todos=ledger.filter(e=>ids.has(e.member)),max=Math.max(1,...vs.map(x=>x.vend)),prim=vs.find(x=>x.pendN);
 const linhaV=x=>`<button class="row" data-quem="${x.p.user_id}"><span>${esc(x.p.name||x.p.email)}<small>${pl(x.vend,"venda","vendas")} em ${mesNome(m)}${x.p.goal?" · "+Math.min(999,Math.round((x.devido+x.pendV)/x.p.goal*100))+"% da meta":""}</small><span class="bar"><i style="width:${x.vend/max*100}%"></i></span><span class="tags">${x.pendN?`<em class="tag">${x.pendN} para confirmar</em>`:""}${parado(x)}</span></span><span class="val">${rs(x.pagar)}<small>a pagar</small></span>${ic(I.go)}</button>`;
 const linhaL=p=>{const r=resumo(p,m);return`<button class="row" data-quem="${p.user_id}"><span>${esc(p.name||p.email)}<small>${p.contacts?"Usando o app · "+pl(num(p.contacts),"contato","contatos"):p.name?"Entrou, ainda sem contatos":"Ainda não completou o cadastro"}</small><span class="tags">${p.contacts?parado(r):""}</span></span>${ic(I.go)}</button>`};
 return`<div class="chips" role="group" aria-label="Mês">${ultimos().map(k=>`<button data-mes="${k}" aria-pressed="${k===m}">${mesNome(k)}</button>`).join("")}</div>
-${vs.length?`<section class="goal" style="margin-top:0"><div class="goal-h"><span>A pagar agora</span><span>pago em ${mesNome(m)}: ${rs(T("pagoMes"))}</span></div><div class="goal-n"><b>${rs(T("pagar"))}</b><span>confirmado e não pago</span></div>
-${T("pendV")||T("fila")?`<p class="goal-next">Previsão: <b>${rs(T("pagar")+T("pendV"))}</b> ao confirmar o que falta${T("fila")?` e até <b>${rs(T("pagar")+T("pendV")+T("fila"))}</b> se os cadastrados ativarem`:""}.</p>`:""}
+${vs.length?`<section class="goal" style="margin-top:0"><div class="goal-h"><span>A pagar agora</span><span>pago em ${mesNome(m)}: ${rs(T("pagoMes"))}</span></div><div class="goal-n"><b>${rs(PG)}</b><span>confirmado e não pago</span></div>
+${T("pendV")||T("fila")?`<p class="goal-next">Previsão: <b>${rs(PG+T("pendV"))}</b> ao confirmar o que falta${T("fila")?` e até <b>${rs(PG+T("pendV")+T("fila"))}</b> se os cadastrados ativarem`:""}.</p>`:""}
 ${stat3([[T("vend"),"vendas confirmadas em "+mesNome(m)],[T("pendN"),"para confirmar · "+rs(T("pendV"))],[T("filaN"),"cadastrados no funil · "+rs(T("fila"))]])}</section>
 ${prim?`<button class="next" data-quem="${prim.p.user_id}"><span><b>${pl(T("pendN"),"ativação aguarda","ativações aguardam")} a sua confirmação</b>Comece por ${esc(firstName(prim.p.name||prim.p.email))}. Confira na iGreen antes de confirmar.</span>${ic(I.go)}</button>`:""}
 <h2>Vendedores <em class="tag">${vs.length}</em></h2><div class="list">${vs.map(linhaV).join("")}</div>`:""}
@@ -633,7 +645,7 @@ apoio=`<h2>Apoio</h2><div class="list">${line('data-tab="duvidas"',"Dúvidas","R
 if(seller())return head("Hoje",esc(user.name))+`<div class="body">${metaMes()}${novoLead}${warn}${prog}${chamar}${go}${depois}${funil()}</div>`;
 return head("Hoje",esc(user.name))+`<div class="body">
 <div class="hi"><div>${n?`<b>${n}</b><span>${n===1?"pessoa":"pessoas"} para chamar</span>`:`<strong>Ninguém atrasado. Chame uma pessoa nova</strong>`}</div></div>
-${novoLead}${prog}${warn}${leads.some(l=>l.status==="novo")?`<div class="list" style="margin-top:12px">${line('data-page="leads"',pl(leads.filter(l=>l.status==="novo").length,"lead novo","leads novos"),"Dados prontos para montar a proposta")}</div>`:""}${chamar}${go}${depois}${equipeCard()}
+${resultado()}${novoLead}${prog}${warn}${leads.some(l=>l.status==="novo")?`<div class="list" style="margin-top:12px">${line('data-page="leads"',pl(leads.filter(l=>l.status==="novo").length,"lead novo","leads novos"),"Dados prontos para montar a proposta")}</div>`:""}${chamar}${go}${depois}${equipe.some(x=>x.role==="vendedor"&&ativo(x))?"":equipeCard()}
 <h2>Seu time</h2><div class="list">${line('data-page="novos"',"Novos licenciados",pl(db.contacts.filter(c=>c.type==="Licenciado"&&active(c)).length,"candidato em conversa","candidatos em conversa"))}</div>
 <h2>Seu ritmo</h2><div class="score" style="margin-top:0"><div><b>${sc.talk}</b>${sc.talk===1?"conversa":"conversas"} em 7 dias</div><div><b>${sc.con} de 5</b>cadastros no mês, para o PRO</div></div>
 ${i>=0?`<button class="next" data-page="dias"><span><b>Dia ${i+1} de 10</b>${DAYS[i]}<div class="bar"><i style="width:${done*10}%"></i></div></span>${arrow}</button>`:""}</div>`},
