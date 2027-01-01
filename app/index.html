@@ -16,14 +16,14 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.45 Archivo,system-ui,
 [hidden]{display:none!important}
 #app{max-width:600px;margin:0 auto;min-height:100vh;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:15px;font-weight:700;margin:26px 0 10px}
+h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:16px;font-weight:700;margin:24px 0 12px}
 p.mut,.mut{color:var(--mut);font-size:14px}
-.top{background:var(--deep);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 22px 22px}
+.top{background:var(--deep);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 24px;border-radius:0 0 20px 20px}
 .top .mut{color:#B9D9C8;margin-top:4px}
-.brand{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:14px}
+.brand{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:16px}
 .body{padding:0 16px}
-button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 18px;background:var(--green);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background-color .15s ease-out,transform .15s ease-out}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 16px;background:var(--green);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background-color .15s ease-out,transform .15s ease-out}
 button:hover,.btn:hover{background:var(--green-2)}
 button:active,.btn:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:progress}
@@ -35,12 +35,12 @@ button:disabled{opacity:.55;cursor:progress}
 .wide{width:100%}
 :focus-visible{outline:3px solid #2E90FA;outline-offset:2px}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
-input,select,textarea{display:block;width:100%;font:400 16px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--surf);border:1px solid #B9CBC1;border-radius:12px;min-height:48px;padding:10px 14px;margin-top:6px}
+input,select,textarea{display:block;width:100%;font:400 16px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--surf);border:1px solid #B9CBC1;border-radius:12px;min-height:48px;padding:12px 16px;margin-top:8px}
 input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:var(--green)}
 .list{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.item{display:flex;align-items:center;gap:8px;padding-right:10px}
+.item{display:flex;align-items:center;gap:8px;padding-right:12px}
 .item+.item,.row+.row{border-top:1px solid var(--line)}
-.open{flex:1;min-width:0;background:none;color:var(--ink);justify-content:flex-start;text-align:left;border-radius:0;padding:12px 0 12px 14px;gap:12px;font-weight:400}
+.open{flex:1;min-width:0;background:none;color:var(--ink);justify-content:flex-start;text-align:left;border-radius:0;padding:12px 0 12px 16px;gap:12px;font-weight:400}
 .open:hover{background:none}.open:active{transform:none}
 .av{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--green-2);display:grid;place-items:center;font-weight:800;flex:none}
 .open span.t{min-width:0;display:block}
@@ -48,82 +48,82 @@ input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;flex:none;acce
 .open small{font-size:13px;color:var(--mut)}
 .open small.late{color:var(--red);font-weight:600}
 .wa{width:48px;height:48px;padding:0;border-radius:50%;flex:none}
-.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--tint);color:var(--green-2)}
-.empty{background:var(--surf);border:1px dashed #B9CBC1;border-radius:16px;padding:24px 18px;text-align:center}
-.empty b{display:block;margin-bottom:4px}.empty p{margin-bottom:14px}
-.next{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--lime);color:var(--deep);border-radius:16px;padding:14px 16px;margin-top:16px;font-weight:500}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--tint);color:var(--green-2)}
+.empty{background:var(--surf);border:1px dashed #B9CBC1;border-radius:16px;padding:24px 16px;text-align:center}
+.empty b{display:block;margin-bottom:4px}.empty p{margin-bottom:16px}
+.next{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--lime);color:var(--deep);border-radius:16px;padding:16px 16px;margin-top:16px;font-weight:500}
 .next:hover{background:#A6E65C}
 .next b{display:block}.next span{flex:1;font-size:14px}
 .bar{height:6px;background:rgba(6,43,27,.18);border-radius:6px;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--deep)}
 .search{margin:16px 0 0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;margin:0 -16px;scrollbar-width:none}
-.chips button{background:var(--surf);color:var(--mut);border:1px solid var(--line);border-radius:30px;min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}
+.chips button{background:var(--surf);color:var(--mut);border:1px solid var(--line);border-radius:12px;min-height:40px;padding:0 16px;font-size:14px;white-space:nowrap}
 .chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.row{display:flex;align-items:center;gap:14px;width:100%;padding:14px;min-height:60px;background:none;color:var(--ink);border-radius:0;justify-content:flex-start;text-align:left;font-weight:600;text-decoration:none}
+.row{display:flex;align-items:center;gap:16px;width:100%;padding:16px;min-height:60px;background:none;color:var(--ink);border-radius:0;justify-content:flex-start;text-align:left;font-weight:600;text-decoration:none}
 .row:hover{background:var(--tint)}.row:active{transform:none}
 .row span{flex:1}.row small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
-details{background:var(--surf);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
-summary{cursor:pointer;font-weight:700;padding:14px;list-style-position:outside;margin-left:18px}
-details>div{padding:0 14px 14px}
+details{background:var(--surf);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700;padding:16px;list-style-position:outside;margin-left:16px}
+details>div{padding:0 16px 16px}
 details>div p{margin-bottom:8px}
-.money{font-size:36px;font-weight:800;letter-spacing:-.02em;color:var(--green-2);font-variant-numeric:tabular-nums}
+.money{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--green-2);font-variant-numeric:tabular-nums}
 .box{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--surf);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
 nav button{flex:1;max-width:150px;flex-direction:column;gap:2px;background:none;color:var(--mut);border-radius:0;font-size:12px;min-height:64px;padding:0}
 nav button:hover{background:var(--tint)}
 nav button[aria-current]{color:var(--green-2)}
-nav button[aria-current] svg{background:var(--tint);width:52px;height:28px;padding:3px 14px;border-radius:20px}
-.fab{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(80px + env(safe-area-inset-bottom));min-height:56px;border-radius:18px;background:var(--deep);color:var(--acc);box-shadow:0 8px 20px -6px rgba(6,43,27,.45);z-index:2}
+nav button[aria-current] svg{background:var(--tint);width:52px;height:28px;padding:4px 16px;border-radius:20px}
+.fab{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(80px + env(safe-area-inset-bottom));min-height:56px;border-radius:16px;background:var(--deep);color:var(--acc);box-shadow:0 8px 20px -8px rgba(0,0,0,.4);z-index:2}
 .fab:hover{background:#0B3D27}
-dialog{border:0;padding:0;width:min(600px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog{border:0;padding:0;width:min(600px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(6,20,13,.55)}
 dialog[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(24px)}}
-.sheet{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
-.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheet{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .sheet h3{font-size:20px;font-weight:800}
-.msg{background:var(--tint);border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;white-space:pre-line;margin-bottom:10px}
-.kind{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:14px;padding:4px;margin-top:16px}
+.msg{background:var(--tint);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:14px;white-space:pre-line;margin-bottom:12px}
+.kind{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:16px;padding:4px;margin-top:16px}
 .kind button{background:none;color:var(--mut);min-height:40px}.kind button:hover{background:rgba(255,255,255,.6)}
 .kind button[aria-pressed=true]{background:var(--surf);color:var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 4px}
-.steps button{background:none;color:var(--mut);border-radius:0;border-top:6px solid var(--line);padding:6px 0 0;min-height:48px;align-items:flex-start;font-size:12px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0 4px}
+.steps button{background:none;color:var(--mut);border-radius:0;border-top:6px solid var(--line);padding:8px 0 0;min-height:48px;align-items:flex-start;font-size:12px;font-weight:600}
 .steps button:hover{background:none;color:var(--ink)}
 .steps button.done{border-top-color:var(--green)}.steps button[aria-current]{color:var(--green-2);font-weight:800}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.four.tres{grid-template-columns:repeat(3,1fr)}.redia{margin-top:8px}.redia input{margin-top:0;min-width:0;flex:1 1 0;padding:10px 8px}.redia button{flex:none}.four button{padding:0 2px;font-size:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.four.tres{grid-template-columns:repeat(3,1fr)}.redia{margin-top:8px}.redia input{margin-top:0;min-width:0;flex:1 1 0;padding:12px 8px}.redia button{flex:none}.four button{padding:0 2px;font-size:14px}
 .inline{display:flex;gap:8px}.inline input{margin:0;flex:1}
 .log{list-style:none;font-size:14px}.log li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:12px}.log time{color:var(--mut);flex:none;font-variant-numeric:tabular-nums}
-textarea{min-height:128px;resize:vertical;line-height:1.45;font-size:15px}
+textarea{min-height:128px;resize:vertical;line-height:1.45;font-size:16px}
 .score{display:grid;grid-template-columns:1fr 1fr;background:var(--surf);border:1px solid var(--line);border-radius:16px;margin-top:12px}
-.score div{padding:12px 14px;font-size:13px;color:var(--mut)}.score div+div{border-left:1px solid var(--line)}
+.score div{padding:12px 16px;font-size:13px;color:var(--mut)}.score div+div{border-left:1px solid var(--line)}
 .score b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;width:max-content;max-width:90%;z-index:5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;width:max-content;max-width:90%;z-index:5}
 #toast:empty{display:none}
 .login{min-height:100vh;background:var(--deep);color:#fff;padding:48px 20px 24px}
-.login h1{font-size:32px;margin-bottom:8px}.login>p{color:#B9D9C8;margin-bottom:28px}
+.login h1{font-size:34px;margin-bottom:8px}.login>p{color:#B9D9C8;margin-bottom:28px}
 .login form{background:var(--surf);color:var(--ink);border-radius:20px;padding:20px}
 .login .text{color:var(--acc);margin-top:12px}.login .text:hover{background:rgba(255,255,255,.08)}
-.login form .text{color:var(--green);margin:0 0 10px}
-.err{color:var(--red);font-size:14px;font-weight:600;margin-top:10px}
+.login form .text{color:var(--green);margin:0 0 12px}
+.err{color:var(--red);font-size:14px;font-weight:600;margin-top:12px}
 .err:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .top{background:var(--bg);color:var(--ink);border-radius:0;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
 .top .mut{color:var(--mut)}.top .text[data-back]{color:var(--green)!important}
-.brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:15px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:16px;margin-bottom:20px}
 .brand::before{content:"";width:12px;height:18px;background:var(--green);clip-path:polygon(60% 0,0 58%,45% 58%,35% 100%,100% 40%,55% 40%)}
 .login .brand{color:#fff}.login .brand::before{background:var(--lime)}
 h1{font-size:28px;font-weight:700;letter-spacing:-.015em}h2{font-weight:600;margin:24px 0 8px}
-button,.btn{font-weight:600;border-radius:10px}
+button,.btn{font-weight:600;border-radius:12px}
 .list,.box,.score,.empty{border-radius:12px}
 .open{padding:12px 0 12px 16px}.open b{font-weight:600}
-.meter{display:flex;gap:3px;margin-top:6px;width:84px}.meter i{height:4px;flex:1;background:var(--line);border-radius:1px}.meter i.on{background:var(--green)}
+.meter{display:flex;gap:4px;margin-top:8px;width:84px}.meter i{height:4px;flex:1;background:var(--line);border-radius:1px}.meter i.on{background:var(--green)}
 .wa{background:var(--tint);color:var(--green-2)}.wa:hover{background:#CDEBDB}
 .next{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:12px;margin-top:12px}.next:hover{background:var(--tint)}
 .next b{font-weight:600}.bar{background:var(--line)}.bar i{background:var(--green)}
-.fab{background:var(--green);color:#fff;border-radius:14px}.fab:hover{background:var(--green-2)}
-.chips button{border-radius:10px}
+.fab{background:var(--green);color:#fff;border-radius:16px}.fab:hover{background:var(--green-2)}
+.chips button{border-radius:12px}
 #faq{background:var(--surf);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 #faq details{border:0;border-radius:0;margin:0}#faq details+details{border-top:1px solid var(--line)}#faq summary{font-weight:500}
 #faq>.btn{border:0;border-top:1px solid var(--line);border-radius:0}
@@ -131,23 +131,23 @@ button,.btn{font-weight:600;border-radius:10px}
 nav button{font-size:12px}
 .prod summary small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
 .prod .btn{width:100%;margin-top:8px}
-.prod ol{margin:0 0 10px 18px;font-size:14px}
-.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;margin-top:8px}
+.prod ol{margin:0 0 12px 16px;font-size:14px}
+.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;margin-top:8px}
 .video .text{width:100%}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.acts button,.acts a{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:92px;padding:14px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:left;line-height:1.25}
+.acts button,.acts a{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:92px;padding:16px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:left;line-height:1.25}
 .acts button:hover,.acts a:hover{background:var(--tint)}.acts svg{color:var(--green);width:24px;height:24px}
 .acts .main{background:var(--green);border-color:var(--green);color:#fff}.acts .main:hover{background:var(--green-2)}.acts .main svg{color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 12px;background:#000;color:#fff;border:0;border-radius:14px;text-align:left;overflow:hidden;line-height:1.25}
+.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 12px;background:#000;color:#fff;border:0;border-radius:16px;text-align:left;overflow:hidden;line-height:1.25}
 .tile:hover{background:#000}.tile img{width:100%;aspect-ratio:1;display:block;object-fit:cover}
-.tile b{padding:0 12px;font-size:15px}.tile small{padding:4px 12px 0;font-size:12px;font-weight:400;color:#A9C4B6}
-.tile i{position:absolute;top:8px;right:8px;font-style:normal;font-size:12px;background:var(--lime);color:#062B1B;border-radius:6px;padding:2px 6px}
-.hero{background:#000;border-radius:14px;overflow:hidden}
+.tile b{padding:0 12px;font-size:16px}.tile small{padding:4px 12px 0;font-size:12px;font-weight:400;color:#A9C4B6}
+.tile i{position:absolute;top:8px;right:8px;font-style:normal;font-size:12px;background:var(--lime);color:#062B1B;border-radius:6px;padding:2px 8px}
+.hero{background:#000;border-radius:16px;overflow:hidden}
 .hero img{display:block;width:min(100%,200px);margin:0 auto;aspect-ratio:1}
-.ask{background:var(--deep);color:#fff;border-radius:12px;padding:14px 16px;margin-top:8px}
-.ask span{font-size:13px;color:#A9C4B6}.ask p{font-size:21px;font-weight:700;line-height:1.25;margin-top:4px;text-wrap:balance}
-.how{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px}
+.ask{background:var(--deep);color:#fff;border-radius:12px;padding:16px 16px;margin-top:8px}
+.ask span{font-size:13px;color:#A9C4B6}.ask p{font-size:20px;font-weight:700;line-height:1.25;margin-top:4px;text-wrap:balance}
+.how{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px;font-size:14px}
 .how b{display:block;margin-bottom:2px}
 .full{width:100%;margin-top:8px}
 
@@ -155,8 +155,8 @@ nav button{font-size:12px}
 :root{color-scheme:dark;--ink:#EEF7F1;--mut:#A9C9B8;--bg:#070B09;--surf:#0F1612;--line:#22342A;--deep:#050806;--green:#00A859;--green-2:#B4F16E;--lime:#B4F16E;--tint:#15241B;--red:#FF5A43;--red-bg:#2A1411}
 body{background:var(--bg);color:var(--ink)}
 h1,h2,.hi b,.sheet h3,.money,.login h1{font-weight:800;font-stretch:88%;letter-spacing:-.025em}
-h1{font-size:34px;line-height:1.02}h2{font-size:20px;line-height:1.15;margin:30px 0 10px}
-button,.btn{background:var(--lime);color:#06120A;border-radius:999px;font-weight:800}
+h1{font-size:34px;line-height:1.02}h2{font-size:20px;line-height:1.15;margin:32px 0 12px}
+button,.btn{background:var(--lime);color:#06120A;border-radius:999px;font-weight:700}
 button:hover,.btn:hover{background:var(--lime);filter:brightness(1.08)}
 .ghost,.ghost:hover{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
 .text,.text:hover{background:none;color:var(--acc)}
@@ -169,16 +169,16 @@ input,select,textarea{border-color:#2E4A3B;background:#0B110D;color:var(--ink)}
 .steps button,.steps button:hover{background:none;color:var(--mut)}.steps button.done{border-top-color:var(--green)}.steps button[aria-current]{color:var(--acc)}
 nav{background:#050806}nav button,nav button:hover{background:none;color:var(--mut);border-radius:0;font-weight:500}nav button[aria-current]{color:var(--acc)}
 .wa,.wa:hover{background:var(--tint);color:var(--acc)}
-.next,.next:hover{background:var(--surf);color:var(--ink);border-radius:14px}
+.next,.next:hover{background:var(--surf);color:var(--ink);border-radius:16px}
 .fab,.fab:hover{background:var(--lime);color:#06120A}
 .top .text[data-back]{color:var(--acc)!important}
 .brand{font-weight:800;font-size:16px}.brand::before{background:var(--lime)}
 #toast{background:var(--lime);color:#06120A}
-.list,.box,.score,.empty,details,.how,#faq{border-radius:14px}
+.list,.box,.score,.empty,details,.how,#faq{border-radius:16px}
 .empty{border-color:#2E4A3B}
 .login{background:linear-gradient(rgba(7,11,9,.55),#070B09 340px),url(/media/usina_placas_640.webp) top/100% auto no-repeat,#070B09;padding-top:120px}
 .login form{background:var(--surf);border:1px solid var(--line)}.login form .text{color:var(--acc)}
-.hi{display:block;width:100%;position:relative;border-radius:18px;overflow:hidden;background:#0F1612 url(/media/usina_placas_640.webp) center/cover;margin-top:14px;min-height:170px}
+.hi{display:block;width:100%;position:relative;border-radius:16px;overflow:hidden;background:#0F1612 url(/media/usina_placas_640.webp) center/cover;margin-top:16px;min-height:170px}
 .hi>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(transparent,rgba(5,8,6,.94))}
 .hi b{font-size:54px;line-height:.95;color:var(--acc);font-variant-numeric:tabular-nums}.hi span{font-weight:600}
 .acts button,.acts a{border-radius:16px;font-weight:700}.acts button:hover,.acts a:hover{background:var(--tint)}.acts svg{color:var(--acc)}
@@ -188,7 +188,7 @@ nav{background:#050806}nav button,nav button:hover{background:none;color:var(--m
 .ask{background:var(--surf);border:1px solid var(--line)}
 .poster{position:relative;display:block;width:100%;aspect-ratio:16/9;min-height:0;padding:0;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);color:#fff}
 .poster:hover{background:#000}.poster img{width:100%;height:100%;object-fit:contain;opacity:.55;display:block}
-.poster span{position:absolute;left:12px;bottom:12px;background:var(--lime);color:#06120A;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800}
+.poster span{position:absolute;left:12px;bottom:12px;background:var(--lime);color:#06120A;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800}
 .poster.off span{background:var(--surf);color:var(--mut)}
 .qs{list-style:none;counter-reset:q}.qs li{counter-increment:q;display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .qs li:first-child{border-top:0}.qs li::before{content:counter(q);font-weight:800;font-stretch:88%;font-size:28px;color:var(--acc);width:18px;flex:none}
@@ -198,66 +198,66 @@ nav{background:#050806}nav button,nav button:hover{background:none;color:var(--m
 /* unslop: uma cor de ação por tela, raio pelo tamanho, um peso de botão */
 button,.btn{font-weight:700}
 .chips button[aria-pressed=true],.kind button[aria-pressed=true],.fab.quiet{background:var(--tint);color:var(--acc);border-color:var(--green)}
-.chips button{border-radius:10px}.kind{border-radius:12px}.kind button{border-radius:8px}
-.hi{min-height:150px}.hi b{font-size:44px}.hi strong{font-size:22px;line-height:1.15;font-weight:800;font-stretch:88%;text-wrap:balance}
-.go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.go button{padding:0 10px}
+.chips button{border-radius:12px}.kind{border-radius:12px}.kind button{border-radius:8px}
+.hi{min-height:150px}.hi b{font-size:44px}.hi strong{font-size:20px;line-height:1.15;font-weight:800;font-stretch:88%;text-wrap:balance}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.go button{padding:0 12px}
 .msgs .row{font-weight:600}
 .poster.off span{background:rgba(15,22,18,.92)}
-.poster{margin-top:14px}.poster img{opacity:1}
-nav button{font-size:12px}nav button[aria-current] svg{width:44px;padding:3px 10px}
-.warn{display:block;width:100%;text-align:left;justify-content:flex-start;background:var(--red-bg);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:14px;margin-top:14px;line-height:1.35;font-weight:500}
+.poster{margin-top:16px}.poster img{opacity:1}
+nav button{font-size:12px}nav button[aria-current] svg{width:44px;padding:4px 12px}
+.warn{display:block;width:100%;text-align:left;justify-content:flex-start;background:var(--red-bg);color:var(--ink);border:1px solid var(--red);border-radius:16px;padding:16px;margin-top:16px;line-height:1.35;font-weight:500}
 .warn:hover{background:var(--red-bg)}.warn b{display:block}
-.pick{max-height:38vh;overflow:auto;margin:8px 0}.pick label{display:flex;gap:12px;align-items:center;margin:0;padding:10px 12px;font-weight:500}
+.pick{max-height:38vh;overflow:auto;margin:8px 0}.pick label{display:flex;gap:12px;align-items:center;margin:0;padding:12px 12px;font-weight:500}
 .pick label+label{border-top:1px solid var(--line)}.pick small{display:block;color:var(--mut);font-weight:400}
 .pick label[hidden]{display:none}
 .num{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.num input{padding:8px}
-.q{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-height:28px;padding:0;margin-left:8px;border-radius:50%;border:1px solid var(--green);background:var(--tint);color:var(--acc);font-size:15px;font-weight:800;vertical-align:middle}
-.ol{margin:0 0 12px 18px}.ol li{margin-bottom:10px}
+.q{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-height:28px;padding:0;margin-left:8px;border-radius:50%;border:1px solid var(--green);background:var(--tint);color:var(--acc);font-size:16px;font-weight:800;vertical-align:middle}
+.ol{margin:0 0 12px 16px}.ol li{margin-bottom:12px}
 /* v18: meta, funil e painel de gestão. A cor fica no número que importa; o resto é neutro */
-.goal{display:block;width:100%;text-align:left;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;font-weight:400}
+.goal{display:block;width:100%;text-align:left;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;font-weight:400}
 button.goal:hover{background:var(--surf);filter:none;border-color:var(--green)}
 .goal-h{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:14px;min-height:24px}
-.goal-h button{min-height:44px;margin:-10px -8px;font-size:14px}
+.goal-h button{min-height:44px;margin:-12px -8px;font-size:14px}
 .goal-n{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin-top:4px}
 .goal-n b{font-size:44px;line-height:1;font-weight:800;font-stretch:88%;letter-spacing:-.025em;color:var(--acc);font-variant-numeric:tabular-nums}
-.goal-n span{color:var(--mut);font-size:15px}
-.goal-q{font-size:24px;line-height:1.1;font-weight:800;font-stretch:88%;letter-spacing:-.02em;margin:6px 0 4px;text-wrap:balance}
+.goal-n span{color:var(--mut);font-size:16px}
+.goal-q{font-size:24px;line-height:1.1;font-weight:800;font-stretch:88%;letter-spacing:-.02em;margin:8px 0 4px;text-wrap:balance}
 .bar2{display:flex;height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:12px}
 .bar2 i{background:var(--lime)}.bar2 i+i{background:var(--green);opacity:.6}
 .goal-next{margin-top:12px;font-size:16px;line-height:1.35}.goal-next small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
-.stat3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .stat3 div{font-size:12px;line-height:1.25;color:var(--mut);padding-right:8px}.stat3 div+div{border-left:1px solid var(--line);padding-left:12px}
-.stat3 b{display:block;font-size:22px;line-height:1.1;margin-bottom:3px;color:var(--ink);font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums}
+.stat3 b{display:block;font-size:20px;line-height:1.1;margin-bottom:4px;color:var(--ink);font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums}
 .box .stat3,.goal>.stat3:first-child{border-top:0;margin-top:0;padding-top:0}
-.goal .more{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--acc);font-weight:700;font-size:15px}
-.funil{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.goal .more{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--acc);font-weight:700;font-size:16px}
+.funil{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .funil button,.funil button:hover{flex-direction:column;gap:2px;min-height:68px;padding:8px 2px;background:var(--surf);border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:12px;font-weight:500;filter:none}
-.funil b{font-size:22px;line-height:1.1;color:var(--ink);font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums}
-.tag{display:inline-block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:0;border-radius:6px;padding:1px 7px;background:var(--tint);color:var(--acc);vertical-align:middle}
+.funil b{font-size:20px;line-height:1.1;color:var(--ink);font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:0;border-radius:6px;padding:1px 8px;background:var(--tint);color:var(--acc);vertical-align:middle}
 .tag.late{background:var(--red-bg);color:var(--red)}
-.row .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.row .tags:empty{display:none}
+.row .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.row .tags:empty{display:none}
 .row .val{flex:none;text-align:right;font-variant-numeric:tabular-nums}
 .row .bar{display:block;height:4px;margin-top:8px}
-.conf input{width:64px;flex:none;margin:0;padding:8px 4px;text-align:center}.conf button{flex:none;min-height:44px;padding:0 14px}
+.conf input{width:64px;flex:none;margin:0;padding:8px 4px;text-align:center}.conf button{flex:none;min-height:44px;padding:0 16px}
 form.row{margin:0}
 .conf button,.conf button:hover{background:var(--tint);color:var(--acc);border:1px solid var(--green)}
-.pay{margin-top:12px}.pay label{margin:0}.pay .inline{margin-top:6px}.pay .inline button{flex:none}
-.tbl p{display:grid;grid-template-columns:1.1fr .7fr 1fr 1fr;gap:6px 8px;padding:9px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.pay{margin-top:12px}.pay label{margin:0}.pay .inline{margin-top:8px}.pay .inline button{flex:none}
+.tbl p{display:grid;grid-template-columns:1.1fr .7fr 1fr 1fr;gap:8px 8px;padding:8px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .tbl p+p{border-top:1px solid var(--line)}.tbl span{text-align:right}.tbl .th{color:var(--mut);font-size:12px;padding-top:0}.tbl .th span:first-child{text-align:left}
 .tbl i{grid-column:1/-1;height:3px;border-radius:2px;background:var(--green)}.tbl b{font-weight:600}
 :root{--acc:#B4F16E;--amber:#F0B44C}
 .chips button{min-height:44px}
 .fold summary small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
-.adiar{flex:none;min-height:44px;padding:0 10px;font-size:13px;font-weight:600}
+.adiar{flex:none;min-height:44px;padding:0 12px;font-size:13px;font-weight:600}
 .open small.amb{color:var(--amber);font-weight:600}
-.prog{margin-top:14px;font-size:14px;color:var(--mut)}.prog b{color:var(--ink);font-weight:800}.prog .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--green);border-radius:3px}
-.rolou{background:var(--tint);border:1px solid var(--green);border-radius:14px;padding:12px;margin-top:10px}.rolou b{display:block;margin-bottom:8px}.rolou .mut{font-size:14px}.rolou .inline{margin-top:0}
+.prog{margin-top:16px;font-size:14px;color:var(--mut)}.prog b{color:var(--ink);font-weight:800}.prog .bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--green);border-radius:3px}
+.rolou{background:var(--tint);border:1px solid var(--green);border-radius:16px;padding:12px;margin-top:12px}.rolou b{display:block;margin-bottom:8px}.rolou .mut{font-size:14px}.rolou .inline{margin-top:0}
 .four.dois{grid-template-columns:1fr 1fr}
 [data-done].rec,[data-done].rec:hover{border-color:var(--green);background:var(--tint);color:var(--acc)}
 #sheet .go{margin-top:12px}#sheet .go .btn,#sheet .go button{min-height:48px}
-#sheet details{margin:8px 0 0}#sheet details .chips{margin:0 -14px;padding:4px 14px 10px}
-.dep h2{font-size:15px;margin:14px 0 8px}.dep h2:first-child{margin-top:0}
-summary .tag{margin-left:6px}
+#sheet details{margin:8px 0 0}#sheet details .chips{margin:0 -16px;padding:4px 16px 12px}
+.dep h2{font-size:16px;margin:16px 0 8px}.dep h2:first-child{margin-top:0}
+summary .tag{margin-left:8px}
 html[data-tema=claro]{color-scheme:light;--ink:#0D1F16;--mut:#4D6358;--bg:#F1F6F3;--surf:#FFF;--line:#DCE7E0;--deep:#062B1B;--green:#007A41;--green-2:#00662F;--acc:#00703A;--tint:#E2F5EA;--red:#B42318;--red-bg:#FDECEA;--amber:#7A4B00}
 html[data-tema=claro] input,html[data-tema=claro] select,html[data-tema=claro] textarea{border-color:#B9CBC1;background:#fff}
 html[data-tema=claro] nav{background:#fff}
@@ -265,6 +265,13 @@ html[data-tema=claro] .empty{border-color:#B9CBC1}
 html[data-tema=claro] .hi{color:#fff}html[data-tema=claro] .hi b{color:#B4F16E}
 html[data-tema=claro] .login{color:#fff}html[data-tema=claro] .login>.text,html[data-tema=claro] .login .brand{color:#B4F16E}
 html[data-tema=claro] #toast{background:#0D1F16;color:#fff}
+.fold summary{list-style:none;margin-left:0;padding:16px 44px 16px 16px;position:relative}.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg)}
+.fold[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.top{position:relative}
+.tema,.tema:hover{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--surf);color:var(--ink);border:1px solid var(--line);filter:none}
+.tema svg{width:20px;height:20px}
+.two>*,.two input{min-width:0}
 </style>
 </head>
 <body>
@@ -301,7 +308,7 @@ contatos:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4
 duvidas:'<path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-6.500A8 8 0 1 1 21 12z"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .900-1 1.700M12 16.500h.01"/>',
 mais:'<path d="M4 6h16M4 12h16M4 18h16"/>',
 wa:'<path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-6.500A8 8 0 1 1 21 12z"/><path d="M8.500 12h.01M12 12h.01M15.500 12h.01"/>',
-fone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',plus:'<path d="M12 5v14M5 12h14"/>',go:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
+fone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/>',lua:'<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',plus:'<path d="M12 5v14M5 12h14"/>',go:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
 const TABS=[["inicio","Hoje"],["contatos","Contatos"],["produtos","Conexões"],["mais","Mais"]];
 function firstName(n){return n.replace(/^Exemplo /,"").split(" ")[0]}
 const seller=()=>me.role==="vendedor";
@@ -349,14 +356,14 @@ const FAQ=[
 ["Objeções","Não sei vender","Você mostra um desconto numa conta que a pessoa já paga. Tem roteiro e quem treina melhora.","Régua de conversão, 22/12/2026"],
 ["Objeções","Não tenho tempo","Dá para começar indicando para quem você já conhece. Quanto tempo você tem por semana?","Régua de conversão, 22/12/2026"]];
 
-const PRIV=`<p style="margin-bottom:10px"><b>Quem responde:</b> Rodrigo Brito, Licenciado Autorizado iGreen Energy (ID nº 203309). rodrigo.brito@rbgreenenergy.com.br</p>
-<p style="margin-bottom:10px"><b>O que guarda:</b> seu e-mail, nome, telefone, cidade, ID, links, progresso, perfil, equipe e valores a pagar e pagos. Dos contatos: nome, telefone, tipo, etapa, data, horário, anotação e histórico. Dos leads que você envia: CPF ou CNPJ, nome, celular, e-mail, consumo e, se anexar, a foto da conta.</p>
-<p style="margin-bottom:10px"><b>Para quê:</b> para o seu atendimento, organizar a equipe e calcular pagamentos. Não vendemos os dados nem disparamos mensagens.</p>
-<p style="margin-bottom:10px"><b>Onde fica:</b> no Supabase (empresa estrangeira), em servidor em São Paulo. Cada login vê só os próprios contatos. Quem convidou você vê seu e-mail, nome, telefone, cidade, perfil, meta, quantos contatos você tem, quantos em cada etapa e ativados por Conexão (sem nomes), a data do último registro em um contato e os valores, e pode mudar seu perfil e valores. Não vê quem são os seus contatos. A meta é sua e opcional. O Rodrigo tem acesso técnico. Ao trazer a agenda, só é salvo quem você marcar.</p>
-<p style="margin-bottom:10px"><b>Sua parte:</b> anote só quem aceitou conversar, e avise que vai anotar. Na anotação do contato, nada de CPF, senha ou documento. CPF e conta só no formulário de lead, com autorização do cliente.  Pediu para sair, apague. Não repasse a cópia baixada. Em aparelho dos outros, toque em Sair.</p>
-<p style="margin-bottom:10px"><b>Cliente do lead:</b> dados usados só para a proposta, feita no sistema da iGreen. Quem enviou, quem convidou e o Rodrigo (acesso técnico) podem ver. A foto é apagada quando o lead fecha ou não avança, e o lead em até 90 dias. Para apagar antes, peça no e-mail acima.</p>
-<p style="margin-bottom:10px"><b>Por quanto tempo:</b> até você apagar ou sair do time. Na saída, apagamos tudo em até 15 dias.</p>
-<p style="margin-bottom:10px"><b>Direitos:</b> você ou seu contato pode ver, corrigir, apagar ou saber com quem o dado foi compartilhado. É só pedir no e-mail acima.</p>`;
+const PRIV=`<p style="margin-bottom:12px"><b>Quem responde:</b> Rodrigo Brito, Licenciado Autorizado iGreen Energy (ID nº 203309). rodrigo.brito@rbgreenenergy.com.br</p>
+<p style="margin-bottom:12px"><b>O que guarda:</b> seu e-mail, nome, telefone, cidade, ID, links, progresso, perfil, equipe e valores a pagar e pagos. Dos contatos: nome, telefone, tipo, etapa, data, horário, anotação e histórico. Dos leads que você envia: CPF ou CNPJ, nome, celular, e-mail, consumo e, se anexar, a foto da conta.</p>
+<p style="margin-bottom:12px"><b>Para quê:</b> para o seu atendimento, organizar a equipe e calcular pagamentos. Não vendemos os dados nem disparamos mensagens.</p>
+<p style="margin-bottom:12px"><b>Onde fica:</b> no Supabase (empresa estrangeira), em servidor em São Paulo. Cada login vê só os próprios contatos. Quem convidou você vê seu e-mail, nome, telefone, cidade, perfil, meta, quantos contatos você tem, quantos em cada etapa e ativados por Conexão (sem nomes), a data do último registro em um contato e os valores, e pode mudar seu perfil e valores. Não vê quem são os seus contatos. A meta é sua e opcional. O Rodrigo tem acesso técnico. Ao trazer a agenda, só é salvo quem você marcar.</p>
+<p style="margin-bottom:12px"><b>Sua parte:</b> anote só quem aceitou conversar, e avise que vai anotar. Na anotação do contato, nada de CPF, senha ou documento. CPF e conta só no formulário de lead, com autorização do cliente.  Pediu para sair, apague. Não repasse a cópia baixada. Em aparelho dos outros, toque em Sair.</p>
+<p style="margin-bottom:12px"><b>Cliente do lead:</b> dados usados só para a proposta, feita no sistema da iGreen. Quem enviou, quem convidou e o Rodrigo (acesso técnico) podem ver. A foto é apagada quando o lead fecha ou não avança, e o lead em até 90 dias. Para apagar antes, peça no e-mail acima.</p>
+<p style="margin-bottom:12px"><b>Por quanto tempo:</b> até você apagar ou sair do time. Na saída, apagamos tudo em até 15 dias.</p>
+<p style="margin-bottom:12px"><b>Direitos:</b> você ou seu contato pode ver, corrigir, apagar ou saber com quem o dado foi compartilhado. É só pedir no e-mail acima.</p>`;
 
 const LABEL={Cliente:{Novo:"Novo",Conversando:"Conversando",Simulou:"Simulou",Cadastrou:"Cadastrou",Ativado:"Ativado",Parado:"Encerrado"},Licenciado:{Novo:"Novo",Conversando:"Conversando",Simulou:"Apresentei",Cadastrou:"Entrou",Ativado:"Ativo",Parado:"Encerrado"}};
 const lab=c=>LABEL[c.type][c.stage];
@@ -367,7 +374,7 @@ const OFICIAL="https://www.igreenenergy.com.br/#ecossistema";
 const linkMsg=p=>"Segue o link da "+p[1]+": "+plink(p[0])+"\n\n"+sign();
 const shareText=t=>{if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard?.writeText(t).then(()=>say("Link copiado."),()=>say("Não deu para copiar."))};
 const HELPBTN='<button type="button" class="q" data-help aria-label="Onde eu acho os meus links?">?</button>';
-function helpSheet(){show(hd("Onde acho os meus links")+`<p style="margin-bottom:6px"><b>No computador (mais rápido)</b></p><ol class="ol"><li>Entre no escritório virtual com o seu CPF.</li><li>Menu <b>Produtos</b>, <b>Conexões</b>.</li><li>Toque na Conexão e em <b>Copiar</b>.</li></ol><p style="margin-bottom:6px"><b>No celular</b></p><ol class="ol"><li>Abra o <b>iGreen Connect</b> (não é o Club, que é do cliente).</li><li>Aba <b>Conexões</b>, toque na Conexão, depois em <b>Auto Conexão</b>.</li><li>Na Green, escolha o desconto. Gere e copie o link.</li></ol><p style="margin-bottom:6px"><b>Depois</b></p><ol class="ol"><li>Cole em <b>Meu cadastro</b>, no campo da mesma Conexão. O de novo licenciado fica em Conexões, <b>Licenciado</b>.</li><li>Abra o link e confira. O da Green e o de licenciado levam o seu ID; alguns levam um código seu no lugar.</li></ol><div class="list"><a class="row" target="_blank" rel="noopener" href="https://escritorio.igreenenergy.com.br/"><span>Abrir o escritório virtual</span>${ic(I.go)}</a><a class="row" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.br.iGreenEnergy"><span>iGreen Connect para Android</span>${ic(I.go)}</a></div><p class="mut" style="margin:12px 0">No iPhone, procure por iGreen Connect na App Store.</p><a class="btn ghost wide" target="_blank" rel="noopener" href="https://wa.me/5511920175920?text=${encodeURIComponent("Rodrigo, não achei o meu link no app da iGreen.")}">Não achei, falar com o Rodrigo</a>`)}
+function helpSheet(){show(hd("Onde acho os meus links")+`<p style="margin-bottom:8px"><b>No computador (mais rápido)</b></p><ol class="ol"><li>Entre no escritório virtual com o seu CPF.</li><li>Menu <b>Produtos</b>, <b>Conexões</b>.</li><li>Toque na Conexão e em <b>Copiar</b>.</li></ol><p style="margin-bottom:8px"><b>No celular</b></p><ol class="ol"><li>Abra o <b>iGreen Connect</b> (não é o Club, que é do cliente).</li><li>Aba <b>Conexões</b>, toque na Conexão, depois em <b>Auto Conexão</b>.</li><li>Na Green, escolha o desconto. Gere e copie o link.</li></ol><p style="margin-bottom:8px"><b>Depois</b></p><ol class="ol"><li>Cole em <b>Meu cadastro</b>, no campo da mesma Conexão. O de novo licenciado fica em Conexões, <b>Licenciado</b>.</li><li>Abra o link e confira. O da Green e o de licenciado levam o seu ID; alguns levam um código seu no lugar.</li></ol><div class="list"><a class="row" target="_blank" rel="noopener" href="https://escritorio.igreenenergy.com.br/"><span>Abrir o escritório virtual</span>${ic(I.go)}</a><a class="row" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.br.iGreenEnergy"><span>iGreen Connect para Android</span>${ic(I.go)}</a></div><p class="mut" style="margin:12px 0">No iPhone, procure por iGreen Connect na App Store.</p><a class="btn ghost wide" target="_blank" rel="noopener" href="https://wa.me/5511920175920?text=${encodeURIComponent("Rodrigo, não achei o meu link no app da iGreen.")}">Não achei, falar com o Rodrigo</a>`)}
 function linkSheet(){show(hd("Meus links")+`<p class="mut" style="margin-bottom:12px">Um link por Conexão. Toque para enviar ou copiar. ${seller()?"":HELPBTN}</p><div class="list">${PRODUTOS.map(p=>plink(p[0])?`<button class="row" data-send="${p[0]}"><span>${p[1]}<small style="word-break:break-all">${esc(plink(p[0]))}</small></span>${ic(I.send)}</button>`:seller()?"":`<button class="row" data-addlink><span>${p[1]}<small>Cadastrar o link</small></span>${ic(I.plus)}</button>`).join("")||'<p class="row mut">O dono do time ainda não cadastrou os links.</p>'}</div>`)}
 const wa=(c,t)=>{let p=(c.phone||"").replace(/\D/g,"");if(p&&p.length<=11)p="55"+p;return"https://wa.me/"+p+"?text="+encodeURIComponent(t)};
 function models(c){const n=firstName(c.name),sig=t=>t+"\n\n"+sign(),m=[["Do momento",message(c)]];
@@ -406,9 +413,9 @@ const meter=c=>`<span class="meter" aria-hidden="true">${[0,1,2,3,4].map(k=>`<i 
 const semData=()=>db.contacts.filter(c=>active(c)&&!c.next);
 const diasParado=c=>{const l=(c.log||[])[0];return l?Math.round((new Date(today())-new Date(l.d))/864e5):0};
 const feitos=()=>{const d=new Set(due().map(c=>c.id));return db.contacts.filter(c=>!d.has(c.id)&&(c.log||[]).some(l=>l.d===today()&&!/^Adiei/.test(l.x))).length};
-function item(c){const w=when(c),at=active(c)&&c.next&&c.next<=today(),sd=active(c)&&!c.next,p=sd?diasParado(c):0;return`<div class="item"><button class="open" data-open="${c.id}"><span class="t"><b>${esc(c.name)}</b><small class="${c.next&&c.next<today()&&active(c)?"late":sd?"amb":""}">${esc(lab(c))}${c.type==="Licenciado"?" · Licenciado":""}${w?" · "+w.replace("Atrasado desde","Atrasado"):sd?" · Sem data"+(p>1?", parado há "+p+" dias":""):""}</small>${meter(c)}</span></button>
+function item(c){const w=when(c),at=active(c)&&c.next&&c.next<=today(),sd=active(c)&&!c.next,p=sd?diasParado(c):0;return`<div class="item"><button class="open" data-open="${c.id}"><span class="t"><b>${esc(c.name)}</b><small class="${c.next&&c.next<today()&&active(c)?"late":sd?"amb":""}">${at?w.replace("Atrasado desde","Atrasado")+" · ":""}${esc(lab(c))}${c.type==="Licenciado"?" · Licenciado":""}${at?"":w?" · "+w:sd?" · Sem data"+(p>1?", parado há "+p+" dias":""):""}</small>${meter(c)}</span></button>
 ${at?`<button class="ghost adiar" data-adiar="${c.id}" aria-label="Adiar ${esc(c.name)} para amanhã">Amanhã</button>`:""}<a class="btn wa" data-sent="${c.id}" target="_blank" rel="noopener" href="${esc(waLink(c))}" aria-label="WhatsApp para ${esc(c.name)}">${ic(I.wa)}</a></div>`}
-const head=(title,sub,back)=>`<header class="top">${back?`<button class="text" data-back style="color:var(--acc);margin:-6px 0 8px -8px">${ic(I.back)}Voltar</button>`:'<div class="brand">RB Green Energy</div>'}<h1>${title}</h1>${sub?`<p class="mut">${sub}</p>`:""}</header>`;
+const head=(title,sub,back)=>`<header class="top"><button class="tema" data-tema aria-label="${document.documentElement.dataset.tema==="claro"?"Mudar para o tema escuro":"Mudar para o tema claro"}">${ic(document.documentElement.dataset.tema==="claro"?I.lua:I.sol)}</button>${back?`<button class="text" data-back style="color:var(--acc);margin:-8px 0 8px -8px">${ic(I.back)}Voltar</button>`:'<div class="brand">RB Green Energy</div>'}<h1>${title}</h1>${sub?`<p class="mut">${sub}</p>`:""}</header>`;
 const list=(a,empty)=>a.length?`<div class="list">${a.map(item).join("")}</div>`:empty;
 
 const yt=id=>"https://www.youtube.com/watch?v="+id;
@@ -534,11 +541,11 @@ return`<h2 style="margin-top:0">${esc(p.name||p.email)}</h2><p class="mut">${[v?
 ${v?`<section class="goal"><div class="goal-h"><span>A pagar</span><span>pago em ${mesNome(m)}: ${rs(r.pagoMes)}</span></div><div class="goal-n"><b>${rs(r.pagar)}</b><span>confirmado e não pago</span></div>
 ${stat3([[r.vend,"vendas confirmadas em "+mesNome(m)],[r.pendN,"para confirmar · "+rs(r.pendV)],[r.filaN,"cadastrados no funil · "+rs(r.fila)]])}</section>
 ${r.pagar?`<form class="pay" data-kind="pagamento" data-who="${id}"><label>Pagou? Registre o valor (R$)<span class="inline"><input type="number" name="value" min="1" inputmode="numeric" required value="${r.pagar}"><button class="ghost">Registrar pagamento</button></span></label></form>`:""}
-<h2>Para confirmar</h2>${r.pend.length||fixo?`<p class="mut" style="margin-bottom:10px">Marcado como ativado no app. Confira na iGreen e confirme. Entra em ${mesNome(m)}.</p><div class="list">${r.pend.map(x=>`<form class="row conf" data-kind="${x.k==="lic"?"licenciado":"venda"}" data-product="${x.k}" data-who="${id}"><span>${x.nome}<small>${pl(x.qty,"marcado","marcados")} · ${rs(x.rate)} cada</small></span><input type="number" name="qty" min="1" max="${x.qty}" value="${x.qty}" inputmode="numeric" aria-label="Quantidade de ${x.nome}"><button>Confirmar</button></form>`).join("")}${fixo?`<form class="row conf" data-kind="fixo" data-who="${id}"><span>Ajuda de custo de ${mesNome(m)}<small>${rs(p.pay_fixed)}</small></span><button>Lançar</button></form>`:""}</div>`:'<p class="mut">Nada aguardando confirmação.</p>'}
+<h2>Para confirmar</h2>${r.pend.length||fixo?`<p class="mut" style="margin-bottom:12px">Marcado como ativado no app. Confira na iGreen e confirme. Entra em ${mesNome(m)}.</p><div class="list">${r.pend.map(x=>`<form class="row conf" data-kind="${x.k==="lic"?"licenciado":"venda"}" data-product="${x.k}" data-who="${id}"><span>${x.nome}<small>${pl(x.qty,"marcado","marcados")} · ${rs(x.rate)} cada</small></span><input type="number" name="qty" min="1" max="${x.qty}" value="${x.qty}" inputmode="numeric" aria-label="Quantidade de ${x.nome}"><button>Confirmar</button></form>`).join("")}${fixo?`<form class="row conf" data-kind="fixo" data-who="${id}"><span>Ajuda de custo de ${mesNome(m)}<small>${rs(p.pay_fixed)}</small></span><button>Lançar</button></form>`:""}</div>`:'<p class="mut">Nada aguardando confirmação.</p>'}
 <h2>Atividade</h2><div class="box">${stat3([[num(f.Novo)+num(f.Conversando),"em conversa"],[num(f.Simulou),"simularam"],[num(f.Cadastrou),"cadastrados"]])}</div><p class="mut" style="margin-top:8px">Último registro: ${p.last_day?br(p.last_day):"nenhum ainda"}${p.goal?" · Meta: "+rs(p.goal)+" por mês":" · Ainda sem meta"}</p>
 ${zapBtn}${historico(l,"Devido")}${lancados(l,true)}
-<details style="margin-top:14px"><summary>Outro lançamento</summary><div><p class="mut">Para venda que não foi marcada no app ou de outro mês.</p><form id="entry" data-who="${id}"><label>O que é<select name="kind"><option value="venda">Venda confirmada</option><option value="licenciado">Novo licenciado confirmado</option><option value="fixo">Ajuda de custo do mês (${rs(p.pay_fixed)})</option><option value="pagamento">Pagamento que fiz</option></select></label><label>Conexão (só para venda)<select name="product">${PRODUTOS.map(k=>`<option value="${k[0]}">${curto(k)} · ${rs(num((p.pay_prod||{})[k[0]]))}</option>`).join("")}</select></label><div class="two"><label>Quantidade<input type="number" min="1" inputmode="numeric" name="qty" value="1"></label><label>Mês<input type="month" name="month" value="${m}" required></label></div>${n("value","Valor pago em R$ (só para pagamento)",0)}<button class="wide">Lançar</button></form></div></details>`:`<div class="box" style="margin-top:12px"><p>${p.contacts?"Está usando o app: "+pl(num(p.contacts),"contato anotado","contatos anotados")+".":"Ainda não anotou contatos."}</p><p class="mut" style="margin-top:8px">Último registro: ${p.last_day?br(p.last_day):"nenhum ainda"}. Os contatos e a equipe desse licenciado não aparecem para você.</p></div>${zapBtn}`}
-<details style="margin-top:14px"><summary>Perfil e valores</summary><div><form id="rates" data-who="${id}"><label>Perfil<select name="role"><option value="licenciado">Licenciado (código próprio)</option><option value="vendedor" ${v?"selected":""}>Força de vendas (vende para mim)</option></select></label>${n("fixed","Ajuda de custo por mês (R$)",p.pay_fixed)}<details><summary>R$ por cliente ativado, por Conexão</summary><div>${campos("v",p.pay_prod)}</div></details>${n("lic","R$ por novo licenciado",p.pay_lic)}<p class="mut" style="margin-bottom:8px">Valores novos valem para os próximos lançamentos.</p><button class="wide">Salvar</button></form></div></details>${me.admin?`<button class="ghost wide" style="margin-top:14px" data-reset="${esc(p.email)}">Gerar link de nova senha</button>`:""}`}
+<details style="margin-top:16px"><summary>Outro lançamento</summary><div><p class="mut">Para venda que não foi marcada no app ou de outro mês.</p><form id="entry" data-who="${id}"><label>O que é<select name="kind"><option value="venda">Venda confirmada</option><option value="licenciado">Novo licenciado confirmado</option><option value="fixo">Ajuda de custo do mês (${rs(p.pay_fixed)})</option><option value="pagamento">Pagamento que fiz</option></select></label><label>Conexão (só para venda)<select name="product">${PRODUTOS.map(k=>`<option value="${k[0]}">${curto(k)} · ${rs(num((p.pay_prod||{})[k[0]]))}</option>`).join("")}</select></label><div class="two"><label>Quantidade<input type="number" min="1" inputmode="numeric" name="qty" value="1"></label><label>Mês<input type="month" name="month" value="${m}" required></label></div>${n("value","Valor pago em R$ (só para pagamento)",0)}<button class="wide">Lançar</button></form></div></details>`:`<div class="box" style="margin-top:12px"><p>${p.contacts?"Está usando o app: "+pl(num(p.contacts),"contato anotado","contatos anotados")+".":"Ainda não anotou contatos."}</p><p class="mut" style="margin-top:8px">Último registro: ${p.last_day?br(p.last_day):"nenhum ainda"}. Os contatos e a equipe desse licenciado não aparecem para você.</p></div>${zapBtn}`}
+<details style="margin-top:16px"><summary>Perfil e valores</summary><div><form id="rates" data-who="${id}"><label>Perfil<select name="role"><option value="licenciado">Licenciado (código próprio)</option><option value="vendedor" ${v?"selected":""}>Força de vendas (vende para mim)</option></select></label>${n("fixed","Ajuda de custo por mês (R$)",p.pay_fixed)}<details><summary>R$ por cliente ativado, por Conexão</summary><div>${campos("v",p.pay_prod)}</div></details>${n("lic","R$ por novo licenciado",p.pay_lic)}<p class="mut" style="margin-bottom:8px">Valores novos valem para os próximos lançamentos.</p><button class="wide">Salvar</button></form></div></details>${me.admin?`<button class="ghost wide" style="margin-top:16px" data-reset="${esc(p.email)}">Gerar link de nova senha</button>`:""}`}
 // Conexões sem link de autocadastro: pega-se o lead e o licenciado monta a proposta no sistema da iGreen (escritório e Academy, lidos em 31/12/2026)
 const SEMLINK={
 placas:{onde:"No escritório virtual: Produtos, Conexões, Placas, Abrir no navegador e Criar proposta de venda.",pj:1,cons:["Conta de luz média do mês, em R$ ou kWh","CEP do imóvel","Casa, comércio, rural ou área comum de condomínio","Se o imóvel é próprio","Se paga à vista, no cartão ou financia"],aviso:"A proposta vale 10 dias. O valor que vale é o da proposta, não o do flyer."},
@@ -558,28 +565,28 @@ return`<h2>Pegue os dados do cliente</h2><p class="mut" style="margin-bottom:8px
 const LST={novo:"Novo",proposta:"Proposta feita",fechado:"Fechado",perdido:"Não avançou"};
 const prodNome=id=>{const p=PRODUTOS.find(x=>x[0]===id);return p?p[1]:id};
 function leadSheet(id){const p=PRODUTOS.find(x=>x[0]===id),s=SEMLINK[id],agua=id==="aqua";
-show(hd("Lead · "+p[1])+`<form id="lead" data-product="${id}">${s.pj?'<label>Cliente<select name="kind"><option value="pf">Pessoa física</option><option value="pj">Empresa</option></select></label>':'<input type="hidden" name="kind" value="pf">'}<label>${s.pj?"CPF ou CNPJ":"CPF"}<input name="doc" required inputmode="numeric" maxlength="18" autocomplete="off"></label><label>${s.pj?"Nome completo ou razão social":"Nome completo"}<input name="name" required minlength="2" maxlength="120"></label><label>Celular com DDD<input name="phone" type="tel" required maxlength="20"></label><label>E-mail<input name="email" type="email" maxlength="120"></label>${s.cons.map((t,i)=>`<label>${t}<input name="c${i}" maxlength="80" ${i?"":"required"}></label>`).join("")}<label>Foto da conta${agua?" de água":["placas","solar","bess","green","livre"].includes(id)?" de luz":""} (se tiver)<input name="foto" type="file" accept="image/*"></label><label>Observação<input name="note" maxlength="500"></label><label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" name="ok" required>O cliente autorizou enviar estes dados para a proposta, feita no sistema da iGreen</label><button class="wide">Enviar lead</button></form>`)}
+show(hd("Lead · "+p[1])+`<form id="lead" data-product="${id}">${s.pj?'<label>Cliente<select name="kind"><option value="pf">Pessoa física</option><option value="pj">Empresa</option></select></label>':'<input type="hidden" name="kind" value="pf">'}<label>${s.pj?"CPF ou CNPJ":"CPF"}<input name="doc" required inputmode="numeric" maxlength="18" autocomplete="off"></label><label>${s.pj?"Nome completo ou razão social":"Nome completo"}<input name="name" required minlength="2" maxlength="120"></label><label>Celular com DDD<input name="phone" type="tel" required maxlength="20"></label><label>E-mail<input name="email" type="email" maxlength="120"></label>${s.cons.map((t,i)=>`<label>${t}<input name="c${i}" maxlength="80" ${i?"":"required"}></label>`).join("")}<label>Foto da conta${agua?" de água":["placas","solar","bess","green","livre"].includes(id)?" de luz":""} (se tiver)<input name="foto" type="file" accept="image/*"></label><label>Observação<input name="note" maxlength="500"></label><label style="display:flex;gap:12px;align-items:center;margin:12px 0"><input type="checkbox" name="ok" required>O cliente autorizou enviar estes dados para a proposta, feita no sistema da iGreen</label><button class="wide">Enviar lead</button></form>`)}
 async function encolher(file){const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)}),k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);return new Promise(ok=>c.toBlob(ok,"image/jpeg",.72))}
 function leadCard(l){const meu=l.leader===session_id,de=l.owner===session_id?"":((equipe.find(x=>x.user_id===l.owner)||{}).name||"da equipe"),tel=digits(l.phone),linha=(t,v)=>v?`<p><span class="mut">${t}:</span> ${esc(v)}</p>`:"";
-return`<details class="prod"><summary>${esc(l.name)}<small>${esc(prodNome(l.product))} · ${LST[l.status]||l.status} · ${br(l.created_at.slice(0,10))}${de?" · de "+esc(firstName(de)):""}</small></summary><div>${linha(l.kind==="pj"?"CNPJ":"CPF",l.doc)}${linha("Celular",l.phone)}${linha("E-mail",l.email)}${Object.entries(l.data||{}).map(([t,v])=>linha(t,v)).join("")}${linha("Observação",l.note)}${!meu?'<p class="mut" style="margin-top:8px">Este lead é seu. Se fechar, quem montou a proposta lança o seu ganho.</p>':""}${meu?`<label style="margin-top:10px">Situação<select data-leadst="${l.id}">${Object.entries(LST).map(([k,t])=>`<option value="${k}" ${k===l.status?"selected":""}>${t}</option>`).join("")}</select></label>`:""}${l.photo?`<button class="ghost wide" data-bill="${esc(l.photo)}">Ver a foto da conta</button>`:""}${meu&&tel.length>=10?`<a class="btn ghost wide" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/55${tel}">${ic(I.wa)}Chamar no WhatsApp</a>`:""}<button class="text" data-dellead="${l.id}" style="margin-top:8px">Apagar este lead</button></div></details>`}
+return`<details class="prod"><summary>${esc(l.name)}<small>${esc(prodNome(l.product))} · ${LST[l.status]||l.status} · ${br(l.created_at.slice(0,10))}${de?" · de "+esc(firstName(de)):""}</small></summary><div>${linha(l.kind==="pj"?"CNPJ":"CPF",l.doc)}${linha("Celular",l.phone)}${linha("E-mail",l.email)}${Object.entries(l.data||{}).map(([t,v])=>linha(t,v)).join("")}${linha("Observação",l.note)}${!meu?'<p class="mut" style="margin-top:8px">Este lead é seu. Se fechar, quem montou a proposta lança o seu ganho.</p>':""}${meu?`<label style="margin-top:12px">Situação<select data-leadst="${l.id}">${Object.entries(LST).map(([k,t])=>`<option value="${k}" ${k===l.status?"selected":""}>${t}</option>`).join("")}</select></label>`:""}${l.photo?`<button class="ghost wide" data-bill="${esc(l.photo)}">Ver a foto da conta</button>`:""}${meu&&tel.length>=10?`<a class="btn ghost wide" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/55${tel}">${ic(I.wa)}Chamar no WhatsApp</a>`:""}<button class="text" data-dellead="${l.id}" style="margin-top:8px">Apagar este lead</button></div></details>`}
 const msgRow=(t,text)=>`<a class="row" target="_blank" rel="noopener" href="${zap(text)}"><span>${t}</span>${ic(I.wa)}</a>`;
 const V={
 novos(){const a=db.contacts.filter(c=>c.type==="Licenciado"),l=licLink();
 return head("Novos licenciados",seller()?"Quem você indica para a licença":"Quem entra no seu time",1)+`<div class="body">
 <button class="full" data-newlic>${ic(I.plus)}${seller()?"Anotar interessado":"Novo candidato"}</button>
 <h2>${seller()?"Interessados que você anotou":"Seus candidatos"}</h2>${list(a,'<div class="empty"><b>Nenhum nome ainda</b><p class="mut">Anote quem aceitou conversar sobre o negócio.</p></div>')}
-<h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 14px"><ol class="qs">${LQ.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
+<h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 16px"><ol class="qs">${LQ.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
 <h2>Se travar</h2>${LOBJ.map(o=>`<div class="how"><b>${o[0]}</b>${o[1]}</div>`).join("")}
 <h2>Mensagens</h2><div class="list msgs">${msgRow("Primeiro contato","Oi! Aqui é "+sign()+". "+(seller()?"Estou ajudando a montar uma equipe":"Estou montando meu time")+" para levar desconto na conta de luz. A licença é paga e o ganho depende das vendas. Quer ver como funciona? Se não quiser receber, responda SAIR.")}
 ${l?msgRow("Enviar o link da licença","Segue o link para ver a licença e se cadastrar: "+l+"\n\nLicença anual: "+LPRICE+". Para sacar: CNPJ e 5 conexões. Comissão cheia e de rede exigem PRO no mês anterior.\n\n"+sign()):seller()?'<p class="row mut">O dono do time ainda não cadastrou o link da licença.</p>':`<button class="row" data-page="cadastro"><span>Enviar o link da licença<small>Cadastre o seu link primeiro</small></span>${ic(I.go)}</button>`}
 ${msgRow("Retorno","Oi! Ficou alguma dúvida sobre o que te mostrei? Se não for o momento, tudo bem.")}</div>
-${seller()&&me.pay_lic?`<p class="mut" style="margin-top:14px">Você ganha ${money(me.pay_lic)} por novo licenciado, depois de confirmado.</p>`:""}</div>`},
+${seller()&&me.pay_lic?`<p class="mut" style="margin-top:16px">Você ganha ${money(me.pay_lic)} por novo licenciado, depois de confirmado.</p>`:""}</div>`},
 inicio(){const due_=due(),n=due_.length,done=DAYS.filter((_,i)=>db.days[i]).length,i=DAYS.findIndex((_,k)=>!db.days[k]),sc=score(),
 arrow=ic(I.go),line=(attr,t,sub)=>`<button class="row" ${attr}><span>${t}<small>${sub}</small></span>${arrow}</button>`,
 warn=ready()?"":`<button class="warn" data-page="cadastro"><span><b>${seller()?"Envios travados":"Complete o seu cadastro"}</b>${seller()?"O dono do time ainda não cadastrou os links.":"Sem o seu nome, ID e link, nada é enviado. É assim que o cliente fica no seu nome."}</span></button>`,
 go=`<div class="go" style="margin-top:12px"><button data-new>${ic(I.plus)}Novo contato</button><button class="ghost" data-link>${ic(I.send)}Meus links</button></div>`,
 prog=(()=>{const f=feitos(),t=f+n;return t?`<div class="prog"><span><b>${f} de ${t}</b> ${t===1?"feito":"feitos"} hoje</span><div class="bar"><i style="width:${Math.round(f/t*100)}%"></i></div></div>`:""})(),
-chamar=n?`<h2>Chame agora <em class="tag">${n}</em></h2>${list(due_)}`:!db.contacts.length?'<div class="empty" style="margin-top:14px"><b>Comece a sua lista</b><p class="mut">Anote a primeira pessoa que aceitou conversar. O app te lembra de voltar nela.</p></div>':seller()?'<div class="empty" style="margin-top:14px"><b>Ninguém pendente</b><p class="mut">Chame mais alguém ou anote um contato novo.</p></div>':"",
+chamar=n?`<h2>Chame agora <em class="tag">${n}</em></h2>${list(due_)}`:!db.contacts.length?'<div class="empty" style="margin-top:16px"><b>Comece a sua lista</b><p class="mut">Anote a primeira pessoa que aceitou conversar. O app te lembra de voltar nela.</p></div>':seller()?'<div class="empty" style="margin-top:16px"><b>Ninguém pendente</b><p class="mut">Chame mais alguém ou anote um contato novo.</p></div>':"",
 depois=(()=>{const sd=semData(),later=db.contacts.filter(c=>active(c)&&c.next>today()),dias=[...new Set(later.map(c=>c.next))].sort().slice(0,6);
 return(sd.length||later.length?"<h2>Depois</h2>":"")+(sd.length?`<details class="fold"><summary>Sem data de retorno <em class="tag late">${sd.length}</em><small>Marque um dia para não perder o contato</small></summary><div>${list(sd)}</div></details>`:"")+(later.length?`<details class="fold"><summary>Próximos dias<small>${pl(later.length,"agendado","agendados")}</small></summary><div class="dep">${dias.map(day=>`<h2>${day===addDays(1)?"Amanhã":br(day)}</h2>${list(later.filter(c=>c.next===day).sort((a,b)=>(a.hora||"99").localeCompare(b.hora||"99")))}`).join("")}</div></details>`:"")})(),
 rail=`<h2>Conexões</h2><div class="rail">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="/media/con_${p[0]}.webp" alt=""><b>${p[1].replace("Conexão ","")}</b></button>`).join("")}</div>`,
@@ -594,17 +601,17 @@ ${i>=0?`<button class="next" data-page="dias"><span><b>Dia ${i+1} de 10</b>${DAY
 produtos(){const img=p=>"/media/con_"+p[0]+".webp",seen=p=>db.days["p_"+p[0]],p=PRODUTOS.find(x=>x[0]===openP);
 if(p){const g=GUIA[p[0]],q=perg(p[0]),v=videoId(p),SL=!plink(p[0])&&SEMLINK[p[0]];return head(p[1],p[2],true)+`<div class="body">${v?`<div class="video"><button class="poster" data-play="${v}"><img src="${img(p)}" alt=""><span>Assistir</span></button></div>`:`<div class="poster off"><img src="${img(p)}" alt=""><span>Vídeo em gravação</span></div>`}
 <div class="how"><b>O que é</b>${p[3]}</div><div class="how"><b>Para quem é</b>${g[0]}</div>
-<h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 14px"><ol class="qs">${q.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
-<h2>O que o cliente pergunta</h2><p class="mut" style="margin-bottom:8px">Toque na pergunta e mande a resposta.</p>${resp(QA[p[0]])}<h2>Quebre a objeção</h2><p class="mut" style="margin-bottom:8px">Responda com firmeza e volte para a pergunta.</p>${resp(OBJ[p[0]])}${DICA[p[0]]?`<div class="how"><b>O que ajuda a conversa a andar</b><ul style="margin:4px 0 0 18px">${DICA[p[0]].map(x=>`<li>${seller()?x:x.replace("o dono do time","a iGreen")}</li>`).join("")}</ul>${REAL.includes(p[0])?'<p class="mut" style="margin-top:6px">Pistas das nossas primeiras conversas. Ainda são poucos casos.</p>':""}</div>`:""}<div class="how"><b>Quando disser sim</b>${SL&&(!SL.link||seller())?(seller()?"Pegue os dados abaixo, gere o lead e anote a etapa aqui.":"Pegue os dados abaixo e monte a proposta. Anote a etapa aqui."):seller()?"Mande o link, ajude o cliente a fazer o cadastro e anote a etapa aqui. Avise: o primeiro desconto chega entre 90 e 180 dias.":g[2]}</div>
+<h2>Pergunte nesta ordem</h2><div class="box" style="padding:4px 16px"><ol class="qs">${q.map(t=>`<li><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" aria-label="Mandar esta pergunta no WhatsApp" href="${zap(t)}">${ic(I.wa)}</a></li>`).join("")}</ol></div>
+<h2>O que o cliente pergunta</h2><p class="mut" style="margin-bottom:8px">Toque na pergunta e mande a resposta.</p>${resp(QA[p[0]])}<h2>Quebre a objeção</h2><p class="mut" style="margin-bottom:8px">Responda com firmeza e volte para a pergunta.</p>${resp(OBJ[p[0]])}${DICA[p[0]]?`<div class="how"><b>O que ajuda a conversa a andar</b><ul style="margin:4px 0 0 16px">${DICA[p[0]].map(x=>`<li>${seller()?x:x.replace("o dono do time","a iGreen")}</li>`).join("")}</ul>${REAL.includes(p[0])?'<p class="mut" style="margin-top:8px">Pistas das nossas primeiras conversas. Ainda são poucos casos.</p>':""}</div>`:""}<div class="how"><b>Quando disser sim</b>${SL&&(!SL.link||seller())?(seller()?"Pegue os dados abaixo, gere o lead e anote a etapa aqui.":"Pegue os dados abaixo e monte a proposta. Anote a etapa aqui."):seller()?"Mande o link, ajude o cliente a fazer o cadastro e anote a etapa aqui. Avise: o primeiro desconto chega entre 90 e 180 dias.":g[2]}</div>
 ${SL?semlink(p,SL):""}<h2>${SL&&(!SL.link||seller())?"Para o cliente conhecer":"Link desta Conexão"}</h2><div class="list msgs">${plink(p[0])?`<a class="row" target="_blank" rel="noopener" href="${zap(linkMsg(p))}"><span>${p[0]==="mob"&&links().mobmig?"Enviar o link de aquisição":"Enviar o meu link"}<small style="word-break:break-all">${esc(plink(p[0]))}</small></span>${ic(I.wa)}</a>${p[0]==="mob"&&links().mobmig?`<a class="row" target="_blank" rel="noopener" href="${zap("Segue o link da "+p[1]+" (migração): "+links().mobmig+"\n\n"+sign())}"><span>Enviar o link de migração<small style="word-break:break-all">${esc(links().mobmig)}</small></span>${ic(I.wa)}</a>`:""}`:SL&&(!SL.link||seller())?"":seller()?'<p class="row mut">O dono do time ainda não cadastrou este link.</p>':`<button class="row" data-addlink><span>Cadastrar o meu link<small>Sem ele, o cliente não entra no seu código</small></span>${ic(I.plus)}</button>`}<a class="row" target="_blank" rel="noopener" href="${zap("Para você conhecer, o site oficial da iGreen: "+OFICIAL+"\n\n"+(seller()?"Antes de se cadastrar, me chama que eu mando o link.":"O cadastro é comigo: me chama antes.")+"\n\n"+sign())}"><span>Enviar o site oficial da iGreen<small>Só informação, sem o seu código</small></span>${ic(I.wa)}</a></div>
-<h2>Material para prospectar</h2><p class="mut" style="margin-bottom:10px">Mande para quem você conhece ou pediu contato. Retorno: no máximo 3, a cada 2 a 4 dias.</p><img class="card" alt="Card para divulgar ${p[1]} com o seu nome e ID" data-card="${p[0]}"><button class="full" data-share="${p[0]}">${ic(I.send)}Compartilhar imagem</button>
+<h2>Material para prospectar</h2><p class="mut" style="margin-bottom:12px">Mande para quem você conhece ou pediu contato. Retorno: no máximo 3, a cada 2 a 4 dias.</p><img class="card" alt="Card para divulgar ${p[1]} com o seu nome e ID" data-card="${p[0]}"><button class="full" data-share="${p[0]}">${ic(I.send)}Compartilhar imagem</button>
 <div class="list msgs" style="margin-top:8px"><a class="row" target="_blank" rel="noopener" href="${zap("Oi! Aqui é "+sign()+". "+q[0])}"><span>Mensagem de primeiro contato</span>${ic(I.wa)}</a>
 <a class="row" target="_blank" rel="noopener" href="${zap(prodMsg(p))}"><span>Mensagem com a explicação</span>${ic(I.wa)}</a>
 <a class="row" target="_blank" rel="noopener" href="${zap("Oi! Conseguiu ver minha mensagem? Se quiser, te explico em poucas linhas. Se não for o momento, tudo bem.")}"><span>Mensagem de retorno</span>${ic(I.wa)}</a></div>
-${seller()?(num((me.pay_prod||{})[p[0]])?`<p class="mut" style="margin-top:14px">Você ganha ${money(num(me.pay_prod[p[0]]))} por cliente ativado, depois de confirmado.</p>`:""):p[5]?`<p class="mut" style="margin-top:14px">Sua comissão: ${p[5]} (Academy, 17/12/2026. Só você vê isto.)</p>`:""}
-<label style="display:flex;gap:10px;align-items:center;margin:14px 0"><input type="checkbox" data-day="p_${p[0]}" ${seen(p)?"checked":""}>Já estudei esta</label></div>`}
+${seller()?(num((me.pay_prod||{})[p[0]])?`<p class="mut" style="margin-top:16px">Você ganha ${money(num(me.pay_prod[p[0]]))} por cliente ativado, depois de confirmado.</p>`:""):p[5]?`<p class="mut" style="margin-top:16px">Sua comissão: ${p[5]} (Academy, 17/12/2026. Só você vê isto.)</p>`:""}
+<label style="display:flex;gap:12px;align-items:center;margin:16px 0"><input type="checkbox" data-day="p_${p[0]}" ${seen(p)?"checked":""}>Já estudei esta</label></div>`}
 return head("Conexões","Toque para aprender e mandar")+`<div class="body"><div class="grid">${PRODUTOS.map(p=>`<button class="tile" data-prod="${p[0]}"><img src="${img(p)}" alt="">${seen(p)?"<i>Estudado</i>":""}<b>${p[1]}</b><small>${p[2]}</small></button>`).join("")}</div>
-<h2>Treinamento rápido</h2><div class="box"><ol style="margin-left:18px;font-size:14px">${FLUXO.filter(t=>!seller()||!t.includes("Academy")).map(t=>`<li>${t}</li>`).join("")}</ol><p class="mut" style="margin:8px 0">${PRODUTOS.filter(seen).length} de ${PRODUTOS.length} Conexões estudadas</p>${seller()?"":'<a class="btn ghost wide" target="_blank" href="guia.pdf">Abrir o guia em PDF</a>'}</div>
+<h2>Treinamento rápido</h2><div class="box"><ol style="margin-left:16px;font-size:14px">${FLUXO.filter(t=>!seller()||!t.includes("Academy")).map(t=>`<li>${t}</li>`).join("")}</ol><p class="mut" style="margin:8px 0">${PRODUTOS.filter(seen).length} de ${PRODUTOS.length} Conexões estudadas</p>${seller()?"":'<a class="btn ghost wide" target="_blank" href="guia.pdf">Abrir o guia em PDF</a>'}</div>
 <h2>Como converter pelo app da iGreen</h2><details class="prod" open><summary>Do interesse ao cadastro<small>Vídeo passo a passo em gravação</small></summary><div><ol><li>Mande o seu link de simulação.</li>${seller()?"<li>Ajude o cliente a fazer o cadastro pelo link.</li><li>Anote a etapa aqui.</li>":"<li>Cadastre pelo app iGreen Connect: Auto Conexão (o cliente preenche) ou Conexão (você preenche e ele valida no WhatsApp).</li><li>Acompanhe o cadastro no Connect e anote a etapa aqui.</li>"}<li>Avise: o primeiro desconto chega entre 90 e 180 dias.</li></ol><button class="btn" data-link>Meus links</button></div></details></div>`},
 hoje(){const d=due(),later=db.contacts.filter(c=>active(c)&&(!c.next||c.next>today()));
 return head(d.length?`${d.length} ${d.length>1?"pessoas":"pessoa"} para chamar hoje`:"Tudo em dia",`${db.contacts.length} contato${db.contacts.length===1?"":"s"} na sua lista`)+`<div class="body">
@@ -616,19 +623,19 @@ contatos(){return head("Contatos",db.contacts.length?`${db.contacts.length} na l
 duvidas(){return head("Dúvidas","Toque, copie e mande a resposta.")+`<div class="body"><input class="search" id="fq" type="search" placeholder="Buscar: golpe, placa, saque..." aria-label="Buscar dúvida" value="${esc(fq)}">
 <div class="chips" role="group" aria-label="Assunto">${["Todas",...new Set(faqs().map(f=>f[0]))].map(s=>`<button data-cat="${s}" aria-pressed="${s===cat}">${s}</button>`).join("")}</div><div id="faq"></div></div>`},
 mais(){if(page)return P[page]();return head("Mais",esc(user.name)+(seller()?" · Força de vendas":" · ID "+esc(user.idn)))+`<div class="body"><h2>Configuração</h2><div class="list">${row("cadastro","Meu cadastro",seller()?(ready()?"Seu nome":"Aguardando os links do dono do time"):ready()?"Nome, código e links":"Falta completar")}<button class="row" data-imp><span>Trazer contatos<small>Agenda, arquivo ou lista</small></span>${ic(I.go)}</button>${!seller()?row("time","Minha equipe","Produção, previsão e pagamentos"):""}${seller()?row("ganhos","Meus ganhos","Confirmado, a receber e mês a mês"):""}${row("leads","Leads",seller()?pl(leads.length,"enviado","enviados"):pl(leads.filter(l=>l.status==="novo").length,"novo","novos")+" para montar a proposta")}</div><h2>Meus links</h2><div class="list"><button class="row" data-link><span>Enviar ou copiar<small>Um link por Conexão</small></span>${ic(I.go)}</button></div><h2>Crescer</h2><div class="list"><button class="row" data-tab="duvidas"><span>Dúvidas<small>Respostas prontas para copiar</small></span>${ic(I.go)}</button>${seller()?"":row("dias","Meus 10 dias",DAYS.filter((_,i)=>db.days[i]).length+" de 10 feitos")}${row("novos",seller()?"Indicar licenciado":"Novos licenciados",seller()?"Quem você indica para a licença":"Candidatos, perguntas e mensagens")}${seller()?"":`<a class="row" target="_blank" href="guia.pdf"><span>Guia de conversão<small>PDF com as perguntas</small></span>${ic(I.go)}</a>`}${(seller()?"":row("calc","Calculadora de meta","Quanto a carteira pode render"))}${row("materiais","Materiais oficiais","Onde baixar e como usar")}</div>
-<h2>Conta</h2><div class="list"><button class="row" data-tema><span>Tema da tela<small>${document.documentElement.dataset.tema==="claro"?"Claro. Toque para voltar ao escuro":"Escuro. Toque para o claro, melhor no sol"}</small></span></button>${row("senha","Trocar senha","")}${row("priv","Privacidade e uso dos dados","")}<button class="row" data-export><span>Baixar cópia dos contatos</span></button><button class="row danger" data-out><span>Sair</span></button></div></div>`}};
+<h2>Conta</h2><div class="list">${row("senha","Trocar senha","")}${row("priv","Privacidade e uso dos dados","")}<button class="row" data-export><span>Baixar cópia dos contatos</span></button><button class="row danger" data-out><span>Sair</span></button></div></div>`}};
 const row=(p,t,s)=>`<button class="row" data-page="${p}"><span>${t}${s?`<small>${s}</small>`:""}</span>${ic(I.go)}</button>`;
 const P={
 novos(){return V.novos()},
 cadastro(){const l=user.links||{};
 if(seller())return head("Meu cadastro","Você vende para o time",1)+`<div class="body"><h2>Seus dados</h2><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" value="${esc(user.name)}"></label><label>WhatsApp com DDD<input name="phone" type="tel" maxlength="20" value="${esc(user.phone||"")}"></label><label>Cidade<input name="city" maxlength="60" value="${esc(user.city||"")}"></label><button class="wide">Salvar</button></form><h2>Como os seus envios saem</h2><div class="box"><p>${esc(sign())}</p><p class="mut" style="margin-top:8px">Os links são os do dono do time. Os cadastros entram no código dele, e você recebe por produção.</p></div></div>`;
-return head("Meu cadastro","Tudo o que você envia sai no seu nome",1)+`<div class="body" style="padding-top:16px"><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" value="${esc(user.name)}"></label><label>ID de licenciado<input name="idn" required inputmode="numeric" maxlength="12" value="${esc(user.idn)}"></label><label>WhatsApp com DDD<input name="phone" type="tel" maxlength="20" value="${esc(user.phone||"")}"></label><label>Cidade<input name="city" maxlength="60" value="${esc(user.city||"")}"></label><h2>Seus links, um por Conexão ${HELPBTN}</h2><p class="mut" style="margin-bottom:10px">Copie cada um no seu app da iGreen. Deixe vazio o que você ainda não tem.</p>${PRODUTOS.map(p=>`<label>${p[1]}${p[0]==="green"?" (obrigatório para enviar)":p[0]==="mob"?" · aquisição":""}<input name="${lkey(p[0])}" type="url" maxlength="150" placeholder="Cole o link" value="${esc(l[lkey(p[0])]||"")}"></label>${p[0]==="mob"?`<label>Conexão Mob · migração<input name="mobmig" type="url" maxlength="150" placeholder="Cole o link" value="${esc(l.mobmig||"")}"></label>`:""}`).join("")}<label>Link de indicação de licenciado<input name="lic" type="url" maxlength="300" placeholder="Cole o link do seu app iGreen" value="${esc(l.lic||"")}"></label><button class="wide">Salvar cadastro</button></form><p class="mut" style="margin-top:12px">Confira os links abrindo cada um. Com link errado, o cliente entra no código de outra pessoa.</p></div>`},
+return head("Meu cadastro","Tudo o que você envia sai no seu nome",1)+`<div class="body" style="padding-top:16px"><form id="profile"><label>Nome e sobrenome<input name="name" required maxlength="80" value="${esc(user.name)}"></label><label>ID de licenciado<input name="idn" required inputmode="numeric" maxlength="12" value="${esc(user.idn)}"></label><label>WhatsApp com DDD<input name="phone" type="tel" maxlength="20" value="${esc(user.phone||"")}"></label><label>Cidade<input name="city" maxlength="60" value="${esc(user.city||"")}"></label><h2>Seus links, um por Conexão ${HELPBTN}</h2><p class="mut" style="margin-bottom:12px">Copie cada um no seu app da iGreen. Deixe vazio o que você ainda não tem.</p>${PRODUTOS.map(p=>`<label>${p[1]}${p[0]==="green"?" (obrigatório para enviar)":p[0]==="mob"?" · aquisição":""}<input name="${lkey(p[0])}" type="url" maxlength="150" placeholder="Cole o link" value="${esc(l[lkey(p[0])]||"")}"></label>${p[0]==="mob"?`<label>Conexão Mob · migração<input name="mobmig" type="url" maxlength="150" placeholder="Cole o link" value="${esc(l.mobmig||"")}"></label>`:""}`).join("")}<label>Link de indicação de licenciado<input name="lic" type="url" maxlength="300" placeholder="Cole o link do seu app iGreen" value="${esc(l.lic||"")}"></label><button class="wide">Salvar cadastro</button></form><p class="mut" style="margin-top:12px">Confira os links abrindo cada um. Com link errado, o cliente entra no código de outra pessoa.</p></div>`},
 leads(){const rec=leads.filter(l=>l.leader===session_id),env=leads.filter(l=>l.leader!==session_id),vazio='<p class="mut">Nenhum lead ainda. Abra uma Conexão sem link e toque em Gerar lead.</p>';
 return head("Leads",seller()?"O que você enviou ao dono do time":"Dados para montar a proposta",1)+`<div class="body">${seller()?(env.length?env.map(leadCard).join(""):vazio):(rec.length?rec.map(leadCard).join(""):vazio)}</div>`},
 ganhos(){const s=eu();return head("Meus ganhos","Confirmado é o que quem convidou você lançou",1)+`<div class="body"><section class="goal"><div class="goal-h"><span>A receber</span></div><div class="goal-n"><b>${rs(s.receber)}</b><span>confirmado e não pago</span></div>${stat3([[rs(s.feito),"confirmado em "+mesNome(s.mes)],[rs(s.analise),"aguardando confirmação"],[rs(soma(s.x,pago)),"pago em "+mesNome(s.mes)]])}</section>${historico(s.l,"Ganho")}${lancados(s.l,false)}<h2>Como é calculado</h2><div class="box">${me.pay_fixed?`<p>${rs(me.pay_fixed)} de ajuda de custo por mês.</p>`:""}${PRODUTOS.filter(p=>num((me.pay_prod||{})[p[0]])).map(p=>`<p>${rs(num(me.pay_prod[p[0]]))} por cliente ativado na ${curto(p)}, uma vez.</p>`).join("")}${me.pay_lic?`<p>${rs(me.pay_lic)} por novo licenciado, uma vez.</p>`:""}<p class="mut" style="margin-top:8px">Aguardando confirmação é o que você marcou como ativado e quem convidou você ainda não conferiu. Não é promessa de pagamento. Não há comissão recorrente.</p></div></div>`},
 time(){return head("Minha equipe","Produção, previsão e pagamentos de quem você convidou",1)+`<div class="body" id="team" style="padding-top:12px"><p class="mut">Carregando...</p></div><div class="body" id="teamcfg" style="padding-top:0"><h2>Convidar</h2><button class="wide" data-invite="vendedor">Convidar vendedor</button><button class="ghost wide" data-invite="licenciado" style="margin-top:8px">Convidar licenciado</button><p class="mut" style="margin-top:8px">Cada convite vale para uma pessoa, por 7 dias. Use os dados da equipe só para acompanhar e pagar.</p><h2>Sua regra de pagamento</h2><form id="rule"><label>Ajuda de custo por mês (R$), se tiver<input type="number" min="0" inputmode="numeric" name="fixed" value="${me.def_fixed??0}"></label><details open><summary>R$ por cliente ativado, em cada Conexão</summary><div>${campos("v",me.def_prod||{green:20})}</div></details><label>R$ por novo licenciado<input type="number" min="0" inputmode="numeric" name="lic" value="${me.def_lic??200}"></label><p class="mut" style="margin-bottom:8px">R$ 20 na Green e R$ 200 por licenciado são só uma sugestão. Deixe 0 no que você não paga. Vale para os próximos vendedores que entrarem; quem já está, você ajusta um a um.</p><button class="wide">Salvar regra</button></form>${me.admin?`<h2>Nova senha para alguém</h2><form id="reset"><label>E-mail de cadastro de quem pediu<input type="email" name="email" required autocomplete="off"></label><p class="mut" style="margin-bottom:8px">Serve para qualquer pessoa do app. O link vale uma vez, por 1 hora.</p><button class="ghost wide">Gerar link de nova senha</button></form>`:""}</div>`},
 dias(){const n=DAYS.filter((_,i)=>db.days[i]).length;return head("Meus 10 dias",`${n} de 10 feitos. Meta de referência: 5 clientes.`,1)+`<div class="body"><h2>Cadastre só quem se enquadra</h2><div class="list">${DAYS.map((t,i)=>`<label class="row" style="margin:0"><input type="checkbox" data-day="${i}" ${db.days[i]?"checked":""}><span>Dia ${i+1}<small>${t}</small></span></label>`).join("")}</div></div>`},
-calc(){return head("Calculadora de meta","Exemplo de conta, não é promessa nem garantia.",1)+`<div class="body"><h2>Sua carteira</h2><div class="box"><label>Casas (450 kWh cada)<input type="number" inputmode="numeric" min="0" id="casas" value="20"></label><label>Comércios (3.000 kWh cada)<input type="number" inputmode="numeric" min="0" id="com" value="3"></label><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="pro" checked>Sou PRO (5 conexões no mês)</label><div id="res"></div></div><p class="mut" style="margin-top:10px">Considera 10% de desconto, R$ 0,808 por kWh e clientes ativos e pagando. A comissão começa depois da ativação.</p></div>`},
+calc(){return head("Calculadora de meta","Exemplo de conta, não é promessa nem garantia.",1)+`<div class="body"><h2>Sua carteira</h2><div class="box"><label>Casas (450 kWh cada)<input type="number" inputmode="numeric" min="0" id="casas" value="20"></label><label>Comércios (3.000 kWh cada)<input type="number" inputmode="numeric" min="0" id="com" value="3"></label><label style="display:flex;gap:12px;align-items:center"><input type="checkbox" id="pro" checked>Sou PRO (5 conexões no mês)</label><div id="res"></div></div><p class="mut" style="margin-top:12px">Considera 10% de desconto, R$ 0,808 por kWh e clientes ativos e pagando. A comissão começa depois da ativação.</p></div>`},
 materiais(){return head("Materiais oficiais",seller()?"Use o material oficial com a assinatura que o app põe.":"Use o material oficial com seu nome e ID.",1)+`<div class="body"><h2>Onde baixar</h2><div class="list">${[["Academy","https://academy.igreenenergy.com.br","Material de Apoio, Pasta de Materiais de Marketing"],["YouTube oficial","https://www.youtube.com/@IgreenEnergy","Institucional e depoimentos"],["Instagram oficial","https://www.instagram.com/igreen.energy/","Artes e novidades"],["Apresentação do grupo (PDF)","https://www.igreenenergy.com.br/assets/docs/grupo-igreen-apresentacao.pdf","Para mandar a quem pedir"],["Site da iGreen","https://www.igreenenergy.com.br","Números e soluções"]].filter(m=>!seller()||m[0]!=="Academy").map(m=>`<a class="row" target="_blank" rel="noopener" href="${m[1]}"><span>${m[0]}<small>${m[2]}</small></span>${ic(I.go)}</a>`).join("")}</div><h2>Regra de uso</h2><p class="mut">Não crie arte própria com a marca, não cite distribuidora nem famoso e não mande spam.</p></div>`},
 senha(){return head("Trocar senha","",1)+`<div class="body"><h2>Nova senha</h2><form id="pass"><label>8 caracteres ou mais<input type="password" name="password" required minlength="8" autocomplete="new-password"></label><button class="wide">Trocar senha</button></form></div>`},
 priv(){return head("Privacidade","",1)+`<div class="body" style="padding-top:16px"><div class="box">${PRIV}</div></div>`}};
@@ -641,11 +648,11 @@ function calc(){const h=Math.max(0,+$("#casas").value||0),c=Math.max(0,+$("#com"
 const v=(h*13.09+c*87.26)*(pro?1:.5),k=h*450+c*3000,n=h+c,L=[["Sênior",5,10000],["Gestor",10,50000],["Executivo",20,150000]];
 const got=L.filter(l=>n>=l[1]&&k>=l[2]).pop(),next=L.find(l=>!(n>=l[1]&&k>=l[2]));
 const falta=next?[next[1]>n?(next[1]-n)+" clientes":"",next[2]>k?(next[2]-k).toLocaleString("pt-BR")+" kWh":""].filter(Boolean).join(" e "):"";
-$("#res").innerHTML=`<div class="money">${money(v)}</div><p class="mut">por mês · ${n} clientes · ${k.toLocaleString("pt-BR")} kWh</p><p style="margin-top:10px">Degrau pela carteira: <b>${got?got[0]:"antes de Sênior"}</b></p>${next?`<p class="mut">Para ${next[0]} faltam ${falta}.</p>`:'<p class="mut">De Diretor em diante é preciso ter equipe.</p>'}`}
+$("#res").innerHTML=`<div class="money">${money(v)}</div><p class="mut">por mês · ${n} clientes · ${k.toLocaleString("pt-BR")} kWh</p><p style="margin-top:12px">Degrau pela carteira: <b>${got?got[0]:"antes de Sênior"}</b></p>${next?`<p class="mut">Para ${next[0]} faltam ${falta}.</p>`:'<p class="mut">De Diretor em diante é preciso ter equipe.</p>'}`}
 
 async function novaSenha(email){const{data,error}=await sb.rpc("make_reset",{p_email:email.trim()});if(error||!data||!data[0]){say(error&&/nao encontrado/.test(error.message)?"Não achei esse e-mail no app.":"Não deu para gerar o link. Tente de novo.");return}
 const r=data[0],url=location.origin+location.pathname+"#nova="+r.token,tel=digits(r.phone);
-show(hd("Link de nova senha")+`<p><b>${esc(r.name||email)}</b></p><p class="mut" style="margin-bottom:10px">${tel?"WhatsApp do cadastro: "+esc(r.phone):"Sem WhatsApp no cadastro. Confirme quem é antes de mandar."}</p><label>Link<input id="invurl" readonly value="${url}"></label>${tel?`<a class="btn wide" data-free target="_blank" rel="noopener" href="https://wa.me/55${tel}?text=${encodeURIComponent("Oi"+(r.name?", "+firstName(r.name):"")+"! Aqui é da RB Green Energy. Segue o link para criar a sua nova senha do app. Vale uma vez, por 1 hora:\n"+url)}">${ic(I.wa)}Enviar para o WhatsApp do cadastro</a>`:""}<button class="ghost wide" style="margin-top:8px" data-invcopy>Copiar link</button><p class="mut" style="margin-top:8px">Vale uma vez, por 1 hora. Mande só para o WhatsApp do cadastro, nunca para um número novo que pediu. Você não vê a senha.</p>`)}
+show(hd("Link de nova senha")+`<p><b>${esc(r.name||email)}</b></p><p class="mut" style="margin-bottom:12px">${tel?"WhatsApp do cadastro: "+esc(r.phone):"Sem WhatsApp no cadastro. Confirme quem é antes de mandar."}</p><label>Link<input id="invurl" readonly value="${url}"></label>${tel?`<a class="btn wide" data-free target="_blank" rel="noopener" href="https://wa.me/55${tel}?text=${encodeURIComponent("Oi"+(r.name?", "+firstName(r.name):"")+"! Aqui é da RB Green Energy. Segue o link para criar a sua nova senha do app. Vale uma vez, por 1 hora:\n"+url)}">${ic(I.wa)}Enviar para o WhatsApp do cadastro</a>`:""}<button class="ghost wide" style="margin-top:8px" data-invcopy>Copiar link</button><p class="mut" style="margin-top:8px">Vale uma vez, por 1 hora. Mande só para o WhatsApp do cadastro, nunca para um número novo que pediu. Você não vê a senha.</p>`)}
 async function team(){equipe=await run(sb.rpc("team_summary"))||[];ledger=await run(sb.rpc("entries"))||[];drawTeam()}
 function drawTeam(){const el=$("#team");if(!el)return;const p=equipe.find(x=>x.user_id===quem);el.innerHTML=p?pessoa(p):painel();$("#teamcfg").hidden=!!p}
 
@@ -661,14 +668,14 @@ if(pi>=0&&ni>=0)for(const r of rows.slice(1)){const c=cells(r);out.push({name:[c
 else for(const r of rows){const m=r.match(/\+?\d[\d ().-]{6,}\d/);out.push({name:(m?r.replace(m[0],""):r).replace(/[,;:\t-]+\s*$/,"").replace(/^\s*[,;:\t-]+/,"").trim(),phone:m?m[0].trim():""})}}
 return out}
 function importSheet(){show(hd("Trazer contatos")+`<p class="mut" style="margin-bottom:12px">Só entra quem você marcar.</p>
-${navigator.contacts&&navigator.contacts.select?'<button class="full" data-book style="margin-bottom:10px">Escolher na agenda do celular</button>':""}
+${navigator.contacts&&navigator.contacts.select?'<button class="full" data-book style="margin-bottom:12px">Escolher na agenda do celular</button>':""}
 <label>Arquivo de contatos (.vcf ou .csv)<input type="file" id="file" accept=".vcf,.csv,.txt,text/vcard,text/csv"></label>
 <label>Ou cole a lista, um por linha<textarea id="paste" placeholder="Maria Silva, 21 99999-0000" style="min-height:96px"></textarea></label><button class="ghost full" data-readpaste>Ler a lista</button>
-<details style="margin-top:14px"><summary>E os contatos do WhatsApp?</summary><div><p>O WhatsApp não deixa outro app ler a lista dele. Os contatos dele são os da agenda do celular.</p><p><b>No iPhone:</b> Contatos, Listas, segure em "Todos os contatos", Exportar. Depois escolha o arquivo aqui.</p><p><b>No Android:</b> use o botão da agenda, ou em Contatos, Corrigir e gerenciar, Exportar para arquivo.</p></div></details>`)}
+<details style="margin-top:16px"><summary>E os contatos do WhatsApp?</summary><div><p>O WhatsApp não deixa outro app ler a lista dele. Os contatos dele são os da agenda do celular.</p><p><b>No iPhone:</b> Contatos, Listas, segure em "Todos os contatos", Exportar. Depois escolha o arquivo aqui.</p><p><b>No Android:</b> use o botão da agenda, ou em Contatos, Corrigir e gerenciar, Exportar para arquivo.</p></div></details>`)}
 function preview(raw){const have=new Set(db.contacts.map(c=>digits(c.phone)).filter(Boolean)),seen=new Set();
 found_list=raw.map(x=>({name:String(x.name||x.phone||"").slice(0,80).trim(),phone:digits(x.phone).slice(0,20)})).filter(x=>{if(!x.name||(x.phone&&(have.has(x.phone)||seen.has(x.phone))))return false;seen.add(x.phone);return true}).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
 if(!found_list.length){say("Nenhum contato novo encontrado.");return}
-show(hd("Marque quem entra")+`<p class="mut">${found_list.length} encontrados, sem os que já estão na sua lista.</p><input class="search" id="pq" type="search" placeholder="Buscar por nome" aria-label="Buscar" style="margin:10px 0 0">
+show(hd("Marque quem entra")+`<p class="mut">${found_list.length} encontrados, sem os que já estão na sua lista.</p><input class="search" id="pq" type="search" placeholder="Buscar por nome" aria-label="Buscar" style="margin:12px 0 0">
 <div class="list pick">${found_list.map((x,i)=>`<label data-n="${esc(x.name.toLowerCase())}"><input type="checkbox" value="${i}"><span>${esc(x.name)}<small>${esc(x.phone||"sem número")}</small></span></label>`).join("")}</div>
 <label>Entram como<select id="ptype"><option value="Cliente">Cliente</option><option value="Licenciado">Candidato a licenciado</option></select></label><button class="full" data-import id="pgo" disabled>Marque pelo menos um</button>`)}
 async function doImport(){const pick=[...sheet.querySelectorAll(".pick input:checked")].map(i=>found_list[+i.value]),type=$("#ptype").value;
@@ -692,9 +699,9 @@ const hd=t=>`<div class="hd"><h3>${t}</h3><button class="text" data-close aria-l
 function show(html){sheet.innerHTML=`<div class="sheet">${html}</div>`;if(!sheet.open)sheet.showModal()}
 function form(c){const opt=(a,v,l)=>a.map(t=>`<option value="${t}" ${t===v?"selected":""}>${l?l[t]:t}</option>`).join("");
 return`<form id="f" data-id="${c.id||""}"><label>Nome<input name="name" required maxlength="80" value="${esc(c.name)}"></label><label>WhatsApp com DDD<input name="phone" type="tel" maxlength="20" value="${esc(c.phone)}"></label><div class="two"><label>Tipo<select name="type">${opt(["Cliente","Licenciado"],c.type)}</select></label><label>Etapa<select name="stage">${opt(STAGES,c.stage,LABEL[c.type])}</select></label></div><label>Conexão de interesse<select name="product">${PRODUTOS.map(p=>`<option value="${p[0]}" ${p[0]===(c.product||"green")?"selected":""}>${curto(p)}</option>`).join("")}</select></label><div class="two"><label>Agendar para<input type="date" name="next" value="${esc(c.next||"")}"></label><label>Horário<input type="time" name="hora" value="${esc(c.hora||"")}"></label></div><label>Anotação (sem CPF nem dados da conta)<input name="note" maxlength="200" value="${esc(c.note)}"></label><button class="wide">Salvar</button></form>`}
-function rolou(c){const nx=STAGES[STAGES.indexOf(c.stage)+1],av=active(c)&&nx&&nx!=="Parado";return`<div class="rolou" role="group" aria-label="Resultado do contato"><b>O que rolou com ${esc(firstName(c.name))}?</b><div class="four dois"><button data-rolou="${c.id}" data-o="resp">Respondeu</button><button class="ghost" data-rolou="${c.id}" data-o="nao">Não respondeu</button>${av?`<button class="ghost" data-rolou="${c.id}" data-o="av">Marcar: ${LABEL[c.type][nx]}</button>`:""}<button class="ghost" data-rolou="${c.id}" data-o="quis">Não quis</button></div></div>`}
+function rolou(c){const nx=STAGES[STAGES.indexOf(c.stage)+1],av=active(c)&&nx&&nx!=="Parado";return`<div class="rolou" role="group" aria-label="Resultado do contato"><b>O que rolou com ${esc(firstName(c.name))}?</b><div class="four dois"><button class="ghost" data-rolou="${c.id}" data-o="resp">Respondeu</button><button class="ghost" data-rolou="${c.id}" data-o="nao">Não respondeu</button>${av?`<button class="ghost" data-rolou="${c.id}" data-o="av">Marcar: ${LABEL[c.type][nx]}</button>`:""}<button class="ghost" data-rolou="${c.id}" data-o="quis">Não quis</button></div></div>`}
 function quando(c){const bt=x=>`<button class="ghost" data-done="${c.id}" data-n="${x[0]}">${x[1]}</button>`;return`<div class="four">${[[1,"Amanhã"],[3,"3 dias"],[7,"7 dias"]].map(bt).join("")}<button class="ghost" data-outro>Outro dia</button></div>
-<div id="outro" hidden><div class="four tres" style="margin-top:6px">${[[5,"5 dias"],[15,"15 dias"],[30,"30 dias"]].map(bt).join("")}</div><form id="redia" data-id="${c.id}" class="inline redia"><input type="date" name="dia" required min="${today()}" aria-label="Escolher o dia"><input type="time" name="hora" aria-label="Hora (opcional)"><button>Marcar</button></form></div>`}
+<div id="outro" hidden><div class="four tres" style="margin-top:8px">${[[5,"5 dias"],[15,"15 dias"],[30,"30 dias"]].map(bt).join("")}</div><form id="redia" data-id="${c.id}" class="inline redia"><input type="date" name="dia" required min="${today()}" aria-label="Escolher o dia"><input type="time" name="hora" aria-label="Hora (opcional)"><button>Marcar</button></form></div>`}
 function openContact(c,ask){const i=STAGES.indexOf(c.stage),m=models(c),tel=(c.phone||"").replace(/\D/g,""),L=(c.log||[])[0];sheetLog="";
 show(hd(esc(c.name))+`<p class="mut">${esc(c.type)}${c.phone?" · "+esc(c.phone):""}${when(c)?" · "+when(c):c.stage==="Parado"?" · Encerrado"+(L&&/^Encerrado: /.test(L.x)?" ("+esc(L.x.slice(11))+")":""):active(c)?" · Sem data de retorno":""}${c.note?" · "+esc(c.note):""}</p>
 <div class="go"><a class="btn" id="send" data-id="${c.id}" target="_blank" rel="noopener" href="${esc(wa(c,m[0][1]))}">${ic(I.wa)}WhatsApp</a>${tel.length>=10?`<a class="btn ghost" data-call="${c.id}" href="tel:+${tel.length<=11?"55"+tel:tel}">${ic(I.fone)}Ligar</a>`:'<button class="ghost" disabled>Sem telefone</button>'}</div>
@@ -705,11 +712,11 @@ ${c.next&&active(c)?`<button class="text wide" data-cal="${c.id}" style="margin-
 <details class="fold"><summary>Mensagem<small>Veja ou troque o texto antes de enviar</small></summary><div><div class="chips" role="group" aria-label="Modelo">${m.map((x,k)=>`<button data-model="${k}" data-id="${c.id}" aria-pressed="${k===0}">${x[0]}</button>`).join("")}</div>
 <textarea id="msg" data-id="${c.id}" aria-label="Texto da mensagem">${esc(m[0][1])}</textarea></div></details>
 <details class="fold"><summary>Histórico<small>${L?br(L.d)+" · "+esc(L.x):"Nada anotado ainda"}</small></summary><div><form id="note" data-id="${c.id}" class="inline"><input name="x" required maxlength="140" placeholder="Anotar o que a pessoa disse" aria-label="Nova anotação"><button>Anotar</button></form>
-${L?`<ul class="log" style="margin-top:10px">${c.log.map(l=>`<li><time>${br(l.d)}</time><span>${esc(l.x)}</span></li>`).join("")}</ul>`:""}</div></details>
-${c.type==="Cliente"&&c.stage==="Ativado"?`<button class="wide" data-refer="${c.id}" style="margin-top:14px">Anotar indicação de ${esc(firstName(c.name))}</button>`:""}
+${L?`<ul class="log" style="margin-top:12px">${c.log.map(l=>`<li><time>${br(l.d)}</time><span>${esc(l.x)}</span></li>`).join("")}</ul>`:""}</div></details>
+${c.type==="Cliente"&&c.stage==="Ativado"?`<button class="wide" data-refer="${c.id}" style="margin-top:16px">Anotar indicação de ${esc(firstName(c.name))}</button>`:""}
 ${c.stage!=="Parado"?`<details class="fold"><summary>Não vou mais chamar<small>Já atendi, não quis ou descartar</small></summary><div><div class="four tres">${[["Já atendido","Já atendi"],["Não quis","Não quis"],["Descartado","Descartar"]].map(x=>`<button class="ghost" data-fim="${c.id}" data-r="${x[0]}">${x[1]}</button>`).join("")}</div><div id="fim"></div></div></details>`:""}
 <details class="fold"><summary>Editar dados</summary><div>${form(c)}<button class="text danger wide" style="margin-top:8px" data-del="${c.id}">Apagar contato</button></div></details>`)}
-function newContact(pre={}){show(hd("Novo contato")+(navigator.contacts&&navigator.contacts.select?'<button class="ghost wide" data-pick style="margin-bottom:14px">Puxar da agenda do celular</button>':"")+form({name:"",phone:"",type:tab==="contatos"?kind:"Cliente",stage:"Novo",next:today(),hora:"",note:"",...pre}))}
+function newContact(pre={}){show(hd("Novo contato")+(navigator.contacts&&navigator.contacts.select?'<button class="ghost wide" data-pick style="margin-bottom:16px">Puxar da agenda do celular</button>':"")+form({name:"",phone:"",type:tab==="contatos"?kind:"Cliente",stage:"Novo",next:today(),hora:"",note:"",...pre}))}
 
 async function enter(){logged=true;await load();tab="inicio";page="";render()}
 document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),b=f.querySelector("button:not([type=button])");b.disabled=true;
@@ -791,11 +798,11 @@ else if("pick" in a){try{const[p]=await navigator.contacts.select(["name","tel"]
 else if(a.fim){$("#fim").innerHTML=`<form id="fimf" data-id="${a.fim}" data-r="${a.r}" class="inline"><input name="x" maxlength="120" placeholder="${a.r}. Observação (opcional)" aria-label="Observação"><button>Encerrar</button></form>`;$("#fim input").focus()}
 else if(a.adiar){const c=find(a.adiar);await touch(c,"Adiei para amanhã",{next:addDays(1)});render();say("Adiado para amanhã.")}
 else if("outro" in a){$("#outro").hidden=false;b.setAttribute("aria-pressed","true");$("#redia input").focus()}
-else if("tema" in a){const t=document.documentElement.dataset.tema==="claro"?"escuro":"claro";tema(t);try{localStorage.setItem("rb_tema",t)}catch(e){}render()}
+else if("tema" in a){const t=document.documentElement.dataset.tema==="claro"?"escuro":"claro";tema(t);try{localStorage.setItem("rb_tema",t)}catch(e){}document.querySelectorAll("button.tema").forEach(x=>{x.innerHTML=ic(t==="claro"?I.lua:I.sol);x.setAttribute("aria-label",t==="claro"?"Mudar para o tema escuro":"Mudar para o tema claro")})}
 else if(a.rolou){const c=find(a.rolou),o=a.o;
 if(o==="quis")$("#rolou").innerHTML=`<div class="rolou"><b>Encerrar: não quis</b><form id="fimf" data-id="${c.id}" data-r="Não quis" class="inline"><input name="x" maxlength="120" placeholder="Observação (opcional)" aria-label="Observação"><button>Encerrar</button></form></div>`;
 else{let fim=false;if(o==="av"){const nx=STAGES[STAGES.indexOf(c.stage)+1];await touch(c,"Etapa: "+nx,{stage:nx});render();if(nx==="Ativado"){fim=true;sheet.close();say("Marcado como "+LABEL[c.type][nx].toLowerCase()+".")}else openContact(c)}
-if(!fim){sheetLog=o==="resp"?"Respondeu":o==="nao"?"Não respondeu":"Falei com a pessoa";const rec=o==="resp"?1:3;$("#rolou").innerHTML=`<div class="rolou"><b>Anotado. Quando chamar de novo?</b><span class="mut">Toque num prazo aqui embaixo.</span></div>`;document.querySelectorAll("#sheet [data-done]").forEach(x=>x.classList.toggle("rec",+x.dataset.n===rec))}}}
+if(!fim){sheetLog=o==="resp"?"Respondeu":o==="nao"?"Não respondeu":"Falei com a pessoa";const rec=o==="resp"?1:3;$("#rolou").innerHTML=`<div class="rolou"><b>Anotado. Quando chamar de novo?</b><span class="mut">Toque num prazo aqui embaixo</span></div>`;document.querySelectorAll("#sheet [data-done]").forEach(x=>x.classList.toggle("rec",+x.dataset.n===rec))}}}
 else if(a.done){const c=find(a.done),next=addDays(+a.n);await touch(c,c.stage==="Parado"?"Retomei o contato":sheetLog||"Falei com a pessoa",c.stage==="Parado"?{next,stage:"Conversando"}:{next});sheet.close();render();say("Marcado. Voltar em "+br(next)+".")}
 else if(a.del){if(confirm("Apagar este contato? Não dá para desfazer.")){await run(sb.from("contacts").delete().eq("id",+a.del));db.contacts=db.contacts.filter(c=>c.id!==+a.del);sheet.close();render();say("Contato apagado.")}}
 else if(a.copy){const t=faqs()[+a.copy][2]+"\n\n"+sign();navigator.clipboard?.writeText(t).then(()=>say("Resposta copiada."),()=>say("Não deu para copiar."))}
